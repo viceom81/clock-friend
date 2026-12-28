@@ -74,6 +74,22 @@ ok(L.minutesPool('easy',2,'half').join()==='30'&&L.minutesPool('easy',2,'oclock'
 for(let s=1;s<=100;s++)for(const g of ['oclock','half'])L.makeRound(2,'easy',s,{grp:g}).forEach((q,i)=>ok(q.m===(g==='half'&&i!==3?30:0),'묶음 '+g+i));
 // 바늘 맞추기는 오른쪽으로만: 시작이 목표 분을 지나 있지 않아요
 for(const lv of L.LEVELS)for(let s=1;s<=100;s++)L.makeRound(3,lv,s).forEach(q=>{if(q.type==='set')ok(q.start.m<=q.m,'시작 분 '+lv+' '+q.start.m+'>'+q.m);});
+// 1시부터 12시까지 12문제: 차례대로·섞기·무작위, 읽기·맞추기·쓰기
+const H12='1,2,3,4,5,6,7,8,9,10,11,12',hrs=o=>o.map(q=>q.h),srt=x=>x.slice().sort((a,b)=>a-b).join();
+for(const u of [2,3,4])for(const g of ['oclock','half'])for(let s=1;s<=60;s++){
+  const o={grp:g,help:1,n:12},A=L.makeRound(u,'easy',s,{...o,ord:'seq'}),B=L.makeRound(u,'easy',s,{...o,ord:'mix'}),C=L.makeRound(u,'easy',s,{...o,ord:'rand'});
+  ok(hrs(A).join()===H12,'차례대로');ok(srt(hrs(B))===H12&&hrs(B).slice(0,6).join()==='1,2,3,4,5,6','섞기 '+hrs(B));ok(srt(hrs(C))===H12,'무작위');
+  ok(L.makeRound(u,'easy',s,{...o,n:3,ord:'seq'}).map(q=>q.h).join()==='1,2,3','세 문제');
+}
+ok(new Set([1,2,3,4,5].map(s=>L.hourList('rand',12,s).join())).size===5,'무작위는 판마다 달라요');
+// 답 모양·답 개수
+for(const lv of L.LEVELS)for(const g of lv==='easy'?['oclock','half']:[''])for(const c of [2,3,4,6])for(const an of ['han','digi','both'])for(let s=1;s<=40;s++)
+  L.makeRound(2,lv,s,{grp:g,help:0,n:lv==='easy'?12:10,ord:g?'mix':'',ans:an,cnt:c}).forEach((q,i)=>{
+    ok(q.type==='read'&&q.options.length===c&&new Set(q.options.map(o=>o.id)).size===c&&q.options.filter(o=>L.judgeChoice(q,o.id)).length===1,'답 '+c+'개');
+    ok(q.ans===(an==='both'?(i%2?'digi':'han'):an),'답 모양');});
+ok(L.makeRound(2,'easy',1,{grp:'oclock',help:2,n:12,ans:'turn'}).every(q=>q.type==='set'),'바늘 돌리기');
+// 분바늘 고정: 긴바늘은 처음부터 맞는 자리
+for(const lv of L.LEVELS)for(let s=1;s<=60;s++)L.makeRound(3,lv,s,{n:10,fix:1}).forEach(q=>ok(q.fix&&q.start.m===q.m&&q.start.h!==q.h,'분바늘 고정'));
 // 틀린 까닭 나누기
 const dg=(h,m,a,b)=>L.diagnose({type:'read',h:h,m:m},{h:a,m:b});
 ok(dg(3,0,3,0)==='','맞음');ok(dg(3,0,3,12)==='min12','12분');ok(dg(3,30,3,6)==='num','숫자 그대로');ok(dg(3,30,6,15)==='swap','바늘 바꿈');

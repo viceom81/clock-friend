@@ -1,11 +1,12 @@
-// 화면 시험: node test/ui.pw.js [core|act|count|phone|all] [출력폴더]   (playwright 가 있어야 해요)
+// 화면 시험: node test/ui.pw.js [core|act|count|set|phone|all] [출력폴더]   (playwright 가 있어야 해요)
 // 에이랩과 같은 격리 창(sandbox, allow-same-origin 없음) 안에서 사람처럼 눌러 끝까지 해 봐요. 사진도 실제로 열어 봐요.
 //  core : 6차시 × 쉬움·보통·어려움 × 도움 많이·조금·혼자
 //  act  : 활동 전부 × 도움 많이·조금·혼자(힌트로 반짝이는 것을 눌러요)
 //  count: 활동 전부 × 도움 셋 × 문제 10개를 한 번씩 그려 봐요(빈 화면·화면 오류·안 열린 사진 확인), 차시도 1개·10개
+//  set  : 문제 창 안의 설정(문제 차례·답 모양·답 개수·분바늘 고정)과 힌트 켜고 끄기
 //  phone: 폰 크기에서 활동을 한 번씩, 가로 넘침 확인
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
-const args = process.argv.slice(2), PARTS = ['core', 'act', 'count', 'phone'];
+const args = process.argv.slice(2), PARTS = ['core', 'act', 'count', 'set', 'phone'];
 const part0 = PARTS.includes(args[0]) || args[0] === 'all' ? args[0] : 'all', OUT = args[1] || '/tmp/clock_shots', ONLY = new RegExp(args[2] || '.');
 fs.mkdirSync(OUT, { recursive: true });
 const END = 'renderHome();\n})();';
@@ -127,6 +128,49 @@ async function count(pg, fr, ids) {
     __t.startAct('a35'); o.push(A.n); c('[data-act=cnt]'); c('[data-act=cntV][data-v="2"]'); o.push(A.n); __t.startAct('a4'); o.push(A.n); S.num = 0; S.numL = {}; return o.join(); });
   check(btn === '5,10,3,12,1,1,2,3', '문제 수·빈자리 단추 ' + btn);
 }
+// 문제 창 안의 설정과 힌트 끄기
+async function setup(pg, fr, ids) {
+  const open = (k, h, lv) => fr.evaluate(([k, h, lv]) => { const S = __t.S; S.num = 0; S.numL = {}; S.rd = { ord: 'seq', ans: '', cnt: 0, fix: 0, show: '' }; S.level = lv || 'easy'; S.help = h; S.voice = false; document.getElementById('over')?.remove(); __t.goItem(k); document.querySelector('[data-act=start]').click(); }, [k, h, lv]);
+  const rd = async (k, v) => { if (!await fr.$('#over')) await fr.click('[data-act=rd]'); await fr.click(`[data-act=rdV][data-k=${k}][data-v="${v}"]`); await adv(pg, 100); };
+  const st = () => fr.evaluate(() => { const S = __t.S, q = S.round[S.qi]; return { hs: S.round.map(x => x.h).join(), n: document.querySelectorAll('.opt').length, digi: document.querySelectorAll('.opt .digi').length, type: q.type, pressed: document.querySelectorAll('#over [aria-pressed=true]').length }; });
+  const S12 = '1,2,3,4,5,6,7,8,9,10,11,12';
+  for (const k of ['u2o', 'u2h', 'u3o', 'u3h', 'u4o', 'u4h']) {
+    await open(k, 1); let s = await st(); check(s.hs === S12, k + ' 처음엔 1시부터 12시까지 ' + s.hs);
+    await rd('ord', 'rand'); s = await st(); check(s.hs !== S12 && s.hs.split(',').sort((a, b) => a - b).join() === S12, k + ' 무작위 ' + s.hs);
+    await rd('ord', 'mix'); s = await st(); check(s.hs.startsWith('1,2,3,4,5,6,'), k + ' 섞기 ' + s.hs);
+    await rd('n', 3); s = await st(); check(s.hs === '1,2,' + s.hs.split(',')[2], k + ' 세 문제 ' + s.hs);
+  }
+  await open('u2o', 2);
+  await rd('ans', 'digi'); let s = await st(); check(s.digi === s.n && s.n > 1, '답이 전자시계');
+  for (const c of [2, 3, 4, 6]) { await rd('cnt', c); s = await st(); check(s.n === c && s.digi === c, '답 ' + c + '개 ' + s.n); check(!await fr.evaluate(() => { const p = document.querySelector('#panel').getBoundingClientRect(); return [...document.querySelectorAll('.opt .digi')].some(e => { const b = e.getBoundingClientRect(), o = e.closest('.opt').getBoundingClientRect(); return b.width > o.width || b.right > p.right + 1; }); }), '전자시계 답이 칸 안 ' + c); }
+  await rd('ans', 'turn'); s = await st(); check(s.type === 'set', '답 바늘 돌리기'); await rd('ans', 'han'); s = await st(); check(s.type === 'read' && !s.digi, '답 글자');
+  // 도움이 혼자로 바뀌어도 고르기 문제가 바늘 돌리기로 바뀌지 않아요
+  await open('u2o', 2); await fr.evaluate(() => { __t.S.help = 0; }); await rd('cnt', 4); s = await st(); check(s.type === 'read' && s.n === 4, '도움이 바뀐 뒤 설정');
+  // 분바늘 고정: 긴바늘을 끌어도 안 움직이고, 짧은바늘만으로 풀려요
+  await open('u3o', 1); await rd('fix', 1); await fr.click('[data-act=overX]');
+  const b = await fr.locator('#setSvg').boundingBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+  await pg.mouse.move(cx, cy - b.height * .34); await pg.mouse.down(); await pg.mouse.move(cx + b.width * .34, cy, { steps: 12 }); await pg.mouse.up();
+  let f = await fr.evaluate(() => ({ m: __t.S.cur.m, bs: document.querySelectorAll('[data-act=adjM],[data-act=selm]').length })); check(f.m === 0 && !f.bs, '분바늘 고정 ' + JSON.stringify(f));
+  check(await fr.evaluate(solveCore) === 'ok' && await fr.evaluate(() => __t.S.answered && __t.S.cur.m === 0), '시바늘만으로 풀기');
+  // 힌트 켜고 끄기: 모든 차시. 끄면 처음 화면과 같아요
+  const look = () => fr.evaluate(() => { const c = document.querySelector('.workspace').cloneNode(true); c.querySelectorAll('.mascot-av,defs').forEach(e => e.remove()); return { x: c.innerHTML.replace(/ck\d+/g, 'ck').replace(/ (class|style)="[^"]*"/g, ''), t: document.getElementById('fb').textContent, v: document.querySelectorAll('.workspace .hintring,.workspace .hintglow,[data-part=hintAura],[data-part=minLayer] *,[data-part=skipLayer] *,[data-part=ghostLayer] *').length, r: [...document.querySelectorAll('[data-part=minLayer] text')].map(e => e.textContent).join(), b: document.querySelector('[data-act=hint] span').textContent }; });
+  for (const lv of ['easy', 'normal', 'hard']) for (const h of [2, 1, 0]) for (let u = 1; u <= 6; u++) {
+    const nm = `${lv} ${u}차시 도움${h} 힌트`; await open('u' + u, h, lv); const a = await look(), ty = (await st()).type;
+    for (const w of [1, 2]) {
+      await fr.click('[data-act=hint]'); await adv(pg, 4000); const on = await look(); check(on.b === '힌트 끄기' && on.t !== a.t, nm + ' 켜기' + w);
+      if (['read', 'readBefore', 'set', 'write'].includes(ty)) check(on.r === '00,05,10,15,20,25,30,35,40,45,50,55', nm + ' 5분 숫자 ' + on.r);
+      await fr.click('[data-act=hint]'); await adv(pg, 4000); const off = await look(); check(off.b === '시각 힌트' && !off.v && off.t === a.t && off.x === a.x, nm + ' 끄기' + w + ' ' + off.v);
+    }
+  }
+  // 틀려서 나온 힌트도 꺼져요
+  await open('u2o', 1); await fr.evaluate(() => { for (let i = 0; i < 2; i++) [...document.querySelectorAll('.opt')].find(e => e.dataset.v !== __t.S.round[0].answer).click(); }); await adv(pg, 3000);
+  check((await look()).b === '힌트 끄기', '틀린 뒤 단추'); await fr.click('[data-act=hint]'); check(!(await look()).v, '틀린 뒤 끄기');
+  // 활동: 켜면 보이고, 다시 누르면 없어져요
+  for (const id of ids) for (const h of [2, 1, 0]) {
+    const r = await fr.evaluate(([id, h]) => { const S = __t.S, c = () => document.querySelector('[data-act=actHint]').click(), l = () => document.querySelector('[data-act=actHint] span').textContent, v = () => document.querySelectorAll('#stg .hintring,#stg .glow,#stg .point,#stg .dimmed,#stg [data-part=minLayer] *').length; S.level = 'easy'; S.help = h; __t.startAct(id); c(); const on = l(), n = v(), go = !on.includes('끄기'); if (!go) c(); return { on, n, off: l(), n2: v(), go }; }, [id, h]);
+    if (r.go) { check(!r.n, `${id} 도움${h} 힌트 단추`); console.log(`알림 ${id} 도움${h}: 켜고 끌 힌트 그림이 없음`); } else check(r.off === '힌트' && !r.n2, `${id} 도움${h} 힌트 끄기 ${JSON.stringify(r)}`);
+  }
+}
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r)); const URL0 = 'http://127.0.0.1:' + server.address().port + '/';
   const b = await chromium.launch();
@@ -138,6 +182,7 @@ async function count(pg, fr, ids) {
     const ids = (await fr.evaluate(() => Object.keys(__t.ACTS))).filter(x => ONLY.test(x));
     if (part === 'core') await core(pg, fr);
     else if (part === 'count') await count(pg, fr, ids);
+    else if (part === 'set') await setup(pg, fr, ids);
     else for (const id of ids) for (const h of part === 'act' ? [2, 1, 0] : [1]) await playAct(pg, fr, id, h, part === 'act' ? 'pc' : 'phone');
     await pg.close();
   }
