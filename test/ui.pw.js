@@ -1,19 +1,24 @@
-// 화면 시험: node test/ui.pw.js [core|act|phone|all] [출력폴더]   (playwright 가 있어야 해요)
-// 에이랩과 같은 격리 창(sandbox allow-scripts allow-modals, 같은 CSP, srcdoc) 안에서 사람처럼 눌러 끝까지 해 봐요.
+// 화면 시험: node test/ui.pw.js [core|act|count|phone|all] [출력폴더]   (playwright 가 있어야 해요)
+// 에이랩과 같은 격리 창(sandbox, allow-same-origin 없음) 안에서 사람처럼 눌러 끝까지 해 봐요. 사진도 실제로 열어 봐요.
 //  core : 6차시 × 쉬움·보통·어려움 × 도움 많이·조금·혼자
 //  act  : 활동 전부 × 도움 많이·조금·혼자(힌트로 반짝이는 것을 눌러요)
+//  count: 활동 전부 × 도움 셋 × 문제 10개를 한 번씩 그려 봐요(빈 화면·화면 오류·안 열린 사진 확인), 차시도 1개·10개
 //  phone: 폰 크기에서 활동을 한 번씩, 가로 넘침 확인
-const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
-const args = process.argv.slice(2), PARTS = ['core', 'act', 'phone'];
+const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
+const args = process.argv.slice(2), PARTS = ['core', 'act', 'count', 'phone'];
 const part0 = PARTS.includes(args[0]) || args[0] === 'all' ? args[0] : 'all', OUT = args[1] || '/tmp/clock_shots', ONLY = new RegExp(args[2] || '.');
 fs.mkdirSync(OUT, { recursive: true });
 const END = 'renderHome();\n})();';
 let html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 if (html.split(END).length !== 2) throw Error('시험 연결 자리가 바뀌었어요');
-html = html.replace(END, () => 'window.__t={S:S,A:A,ACTS:ACTS,L:L,startAct:startAct,goItem:goItem};' + END);
-const CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; frame-src 'none'; base-uri 'none'";
-const SRC = `<meta http-equiv="Content-Security-Policy" content="${CSP}">` + html;
-const HOST = '<!doctype html><html><body style="margin:0"><iframe id="f" sandbox="allow-scripts allow-modals" style="border:0;width:100vw;height:100vh"></iframe></body></html>';
+html = html.replace(END, () => 'window.__t={S:S,A:A,ACTS:ACTS,L:L,startAct:startAct,goItem:goItem,renderAct:renderAct,PHO:PHO};' + END);
+const HOST = '<!doctype html><html><body style="margin:0"><iframe id="f" src="app.html" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads" style="border:0;width:100vw;height:100vh"></iframe></body></html>';
+const server = http.createServer((q, r) => {
+  const u = q.url.split('?')[0], m = /^\/img\/clock\/([a-z0-9]+\.webp)$/.exec(u);
+  if (u === '/' || u === '/app.html') { r.setHeader('content-type', 'text/html; charset=utf-8'); return r.end(u === '/' ? HOST : html); }
+  if (m && fs.existsSync(path.join(__dirname, '..', 'img', 'clock', m[1]))) { r.setHeader('content-type', 'image/webp'); return r.end(fs.readFileSync(path.join(__dirname, '..', 'img', 'clock', m[1]))); }
+  r.statusCode = u === '/favicon.ico' ? 204 : 404; r.end();
+});
 let passed = 0; const fails = [], errs = [];
 function check(ok, msg) { if (ok) passed++; else { fails.push(msg); console.log('FAIL', msg); } }
 
@@ -64,7 +69,7 @@ async function adv(pg, ms) { for (let t = 0; t < ms; t += 250) await pg.clock.ru
 async function playAct(pg, fr, id, h, tag) {
   await fr.evaluate(([a, h]) => { const S = __t.S; S.level = 'easy'; S.help = h; S.voice = false; __t.startAct(a); }, [id, h]);
   const name = `${tag} ${id} 도움${h}`;
-  for (let n = 0; n < 170; n++) {
+  for (let n = 0; n < 400; n++) {
     const st = await fr.evaluate(() => ({ s: __t.S.screen, d: __t.A.done, i: __t.A.i }));
     if (st.s === 'actend') { passed++; return; }
     if (st.d) { if (st.i === 0) await pg.screenshot({ path: `${OUT}/${tag}_${id}_${h}.png` }); await fr.click('#nextBtn'); continue; }
@@ -93,19 +98,49 @@ async function core(pg, fr) {
     if (i === n) check(/참 잘했어요/.test(await fr.innerText('#app')), name + ' 끝 화면');
   }
 }
+// 문제 수 1~10개
+async function count(pg, fr, ids) {
+  for (const id of ids) for (const h of [2, 1, 0]) {
+    const r = await fr.evaluate(async ([id, h]) => {
+      const { S, A, ACTS } = __t, bad = [], sig = new Set(); S.level = 'easy'; S.help = h; S.voice = false; S.num = 10; S.numL = { [id]: 10 }; __t.startAct(id);
+      if (A.n !== 10 + (ACTS[id].plus || 0)) bad.push('문제 수 ' + A.n);
+      for (let i = 0; i < A.n; i++) {
+        A.i = i; __t.renderAct(); const g = document.getElementById('stg');
+        if (!g.children.length || !document.getElementById('aq').textContent) bad.push(i + 1 + '번 빈 화면');
+        if (/undefined|NaN/.test(g.innerHTML + document.getElementById('aq').textContent)) bad.push(i + 1 + '번 빈 값');
+        for (const m of g.querySelectorAll('img')) { try { await m.decode(); } catch (e) { bad.push(i + 1 + '번 사진 ' + m.dataset.p); } }
+        const v = document.getElementById('stg').getBoundingClientRect(); if ([...g.querySelectorAll('.cho,.pt,.crd,.slot')].some(e => { const b = e.getBoundingClientRect(); return b.width < 30 || b.height < 30 || b.right > innerWidth + 2; })) bad.push(i + 1 + '번 너무 작거나 넘침');
+        sig.add(document.getElementById('aq').textContent + [...g.querySelectorAll('img')].map(m => m.dataset.p) + g.innerHTML.length);
+      }
+      return { bad, kinds: sig.size };
+    }, [id, h]);
+    check(!r.bad.length, `${id} 도움${h} 문제 10개: ${r.bad}`); if (r.kinds < 3) console.log(`알림 ${id} 도움${h}: 서로 다른 문제 ${r.kinds}가지`);
+  }
+  for (const n of [1, 10]) for (let u = 1; u <= 6; u++) {
+    const got = await fr.evaluate(([n, u]) => { const S = __t.S; S.num = n; S.level = 'easy'; S.help = 1; __t.goItem('u' + u); document.querySelector('[data-act=start]').click(); return S.round.length; }, [n, u]);
+    check(got === n, `${u}차시 문제 ${n}개 (${got})`);
+  }
+  // 단추로 고르기: 10개 → 3개, 빈자리 12개 → 1개
+  const btn = await fr.evaluate(() => { const S = __t.S, A = __t.A, c = s => document.querySelector(s).click(), o = []; S.num = 0; S.blank = 0; S.help = 1; __t.startAct('a5'); o.push(A.n);
+    for (const v of [10, 3]) { c('[data-act=cnt]'); c('[data-act=cntV][data-v="' + v + '"]'); o.push(A.n); }
+    for (const v of [12, 1]) { c('[data-act=blank]'); c('[data-act=blankV][data-v="' + v + '"]'); o.push(document.querySelectorAll('#stg .slot').length); }
+    __t.startAct('a35'); o.push(A.n); c('[data-act=cnt]'); c('[data-act=cntV][data-v="2"]'); o.push(A.n); __t.startAct('a4'); o.push(A.n); S.num = 0; S.numL = {}; return o.join(); });
+  check(btn === '5,10,3,12,1,1,2,3', '문제 수·빈자리 단추 ' + btn);
+}
 (async () => {
+  await new Promise(r => server.listen(0, '127.0.0.1', r)); const URL0 = 'http://127.0.0.1:' + server.address().port + '/';
   const b = await chromium.launch();
   for (const part of part0 === 'all' ? PARTS : [part0]) {
     const pg = await (await b.newContext({ viewport: part === 'phone' ? { width: 390, height: 844 } : { width: 1280, height: 720 } })).newPage();
     pg.on('console', m => m.type() === 'error' && errs.push(m.text())); pg.on('pageerror', e => errs.push('pageerror ' + e.message));
-    await pg.clock.install(); await pg.setContent(HOST);
-    await pg.evaluate(s => { document.getElementById('f').srcdoc = s; }, SRC);
+    await pg.clock.install(); await pg.goto(URL0);
     const fr = await (await pg.waitForSelector('#f')).contentFrame(); await fr.waitForSelector('.lv-card');
     const ids = (await fr.evaluate(() => Object.keys(__t.ACTS))).filter(x => ONLY.test(x));
     if (part === 'core') await core(pg, fr);
+    else if (part === 'count') await count(pg, fr, ids);
     else for (const id of ids) for (const h of part === 'act' ? [2, 1, 0] : [1]) await playAct(pg, fr, id, h, part === 'act' ? 'pc' : 'phone');
     await pg.close();
   }
-  check(!errs.length, '화면 오류 ' + errs.slice(0, 3)); await b.close();
+  check(!errs.length, '화면 오류 ' + errs.slice(0, 3)); await b.close(); server.close();
   console.log(`${part0}: 통과 ${passed} · 실패 ${fails.length}`); process.exit(fails.length ? 1 : 0);
 })();

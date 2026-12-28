@@ -419,10 +419,20 @@ button.scene{border-color:rgba(0,122,255,.4);box-shadow:0 5px 0 rgba(0,82,204,.1
 .fr{display:flex;gap:clamp(8px,1.4vw,20px);height:100%;min-height:0;align-items:stretch}.frs{flex:0 0 clamp(96px,14vw,190px);display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:center;min-height:0}.frs>b{font-size:clamp(14px,2.2vh,22px);font-weight:900}
 .frs span{position:relative;flex:0 1 190px;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;background:#fff;border:4px solid #C3CEDD;border-radius:20px;padding:6px}.frs .pic{width:100%;height:100%;min-height:0}.frs .now{border-color:var(--blue);box-shadow:0 0 0 5px rgba(0,122,255,.2)}.frs .y{border-color:var(--green-deep);background:#ECFDF5}.frs i{position:absolute;right:4px;top:4px;width:30px;height:30px;border-radius:50%;background:var(--green-deep);color:#fff;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center}
 .fr>.room{flex:1;min-width:0}.room{width:100%;height:100%;display:block;border-radius:18px}.find{cursor:pointer;outline:none}.find>rect:first-child{fill:transparent;stroke:transparent;stroke-width:8}.find:focus-visible>rect:first-child{stroke:#007AFF}.fobj{transform-box:fill-box;transform-origin:50% 60%;transition:opacity .4s}
-.room.h2 .noc .fobj{opacity:.6;filter:saturate(.45)}.room.h1 .noc .fobj{filter:saturate(.7)}.room .noc.off .fobj,.room.dimmed .noc .fobj{opacity:.16}
 .find.glow>rect:first-child{stroke:#F59E0B;fill:#fff}.find.glow .fobj,.act .bigp.hintring .pic{animation:shk 1s ease-in-out infinite}.find.got>rect:first-child{stroke:#059669;fill:#ECFDF5}.fok,.fpt{display:none;pointer-events:none}.find.got .fok{display:block}.find.point .fpt{display:block;animation:ptr 1.1s ease-in-out infinite}@keyframes ptr{50%{transform:translateX(10px)}}
 @media (max-width:780px){.fr{flex-direction:column}.frs{flex:none;flex-direction:row}.frs span{flex:none;width:68px;height:68px}}
-.sechand{animation:sech 60s steps(60) -22s infinite}@keyframes sech{to{transform:rotate(360deg)}}.colon{animation:goldF 2s steps(2) infinite}.cho.bigp>.pic{max-height:none}.cho.bigp .cap{font-size:clamp(20px,3.6vh,38px)}
+.cnt-g{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:14px 0}.cnt-g.six{grid-template-columns:repeat(6,1fr)}.cnt-g button{min-height:84px;border:3px solid var(--hair-strong);border-radius:20px;background:var(--surface);font-size:20px;font-weight:800;color:var(--ink)}.cnt-g button b{font-size:36px;font-weight:900;margin-right:2px}.cnt-g button[aria-pressed=true]{background:var(--blue-tint);border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,122,255,.2)}@media (max-width:560px){.phow .cho-g{grid-template-columns:1fr}.phow>#x1{flex:1.6!important}.cnt-g{gap:7px}.cnt-g.six{grid-template-columns:repeat(4,1fr)}.cnt-g button{min-height:62px;font-size:14px}.cnt-g button b{font-size:25px}}
+.pho{object-fit:contain;display:block;border-radius:12px;-webkit-user-drag:none;user-select:none}.crd>.pho,.slot .pho,.cho>.pho{width:100%}.slot .in .pho{height:auto}.act .bigp.hintring .pho{animation:shk 1s ease-in-out infinite}.cho.bigp>.pho{max-height:100%}
+.pgrid{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(8px,1.4vh,16px)}
+.pt{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff;border:4px solid #C3CEDD;border-radius:22px;padding:clamp(5px,1vh,12px)}.pt .pho,.pt .pic{width:100%;height:100%;min-height:0}
+.pt.glow{border-color:#F59E0B;box-shadow:0 0 0 6px rgba(245,158,11,.35)}.pt.glow .pic{animation:shk 1s ease-in-out infinite}.pt.got{border-color:#059669;background:#ECFDF5}.pt.got::after{content:'✓';position:absolute;right:8px;top:8px;width:44px;height:44px;line-height:44px;border-radius:50%;background:#059669;color:#fff;font-size:28px;font-weight:900;text-align:center}.pt.off{opacity:.45;border-style:dashed}.pgrid.dimmed .pt:not(.glow):not(.got){opacity:.25}
+.pt.point::before{content:'▼';position:absolute;z-index:2;left:50%;top:2px;margin-left:-26px;width:52px;font-size:46px;line-height:1;color:#F59E0B;-webkit-text-stroke:2px #172033;text-align:center;animation:ptd 1.1s ease-in-out infinite}@keyframes ptd{50%{transform:translateY(10px)}}
+.phob:not(.one) .slot{flex-flow:row wrap;align-content:stretch}.phob:not(.one) .slot>.pho{flex:0 0 36%;height:36%;padding:6px 0 0}.phob:not(.one) .slot>b{flex:0 1 auto;align-self:center;margin:0;font-size:clamp(17px,3.6vh,38px)}.phob:not(.one) .slot .in{flex:0 0 100%;height:62%}
+.frs span:empty{border-style:dashed;background:transparent;aspect-ratio:1/1;max-width:120px}
+.dn{display:none;font-weight:900;font-size:17px;white-space:nowrap}
+.cred{max-height:56vh;overflow:auto;font-size:15px;line-height:1.7}.cred a{color:var(--blue-deep)}
+@media (max-width:780px){.pgrid{grid-template-columns:repeat(var(--m),minmax(0,1fr))}.frs span,.frs span:empty{flex:0 1 60px;width:60px;height:60px;min-width:0;padding:3px}.frs>b{white-space:nowrap}.phob:not(.one) .slot>b{font-size:19px;white-space:nowrap;padding:2px 8px}.phob:not(.one) .slot .in{height:46%}.frs:has(span:nth-of-type(4))>b{display:none}.dots.many .dot{display:none}.dots.many .dn{display:block}}
+.cho.bigp>.pic{max-height:none}.cho.bigp .cap{font-size:clamp(20px,3.6vh,38px)}
 @keyframes goldF{50%{opacity:.55}}
 .glassbox{display:flex;align-items:center;justify-content:center;min-height:0;height:100%;width:100%}.glass{height:100%;max-width:100%}.glassbox.sm{height:80%}
 .bigdig{display:flex;align-items:center;justify-content:center;gap:14px;background:#0F172A;border-radius:28px;padding:clamp(12px,3vh,30px) clamp(14px,2.4vw,36px);max-width:100%;max-height:60vh;margin:auto;flex:none!important}
@@ -484,7 +494,7 @@ body.hc :is(.apb,.slot.num,.scene .pic,.cho .pic,.crd .pic,.tt .pic){--ink:#1720
 @media (max-width:780px){
   .lv-grid.four{grid-template-columns:1fr;grid-auto-rows:minmax(110px,1fr)}.lv-card>div:nth-of-type(2){flex:1}.lv-foot{width:auto;border:0;flex-direction:column}.lv-foot .digi{display:none}.lv-tag{position:absolute;right:12px;top:10px}.pre-pic{width:84px;height:84px}
   .tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.tab{font-size:12.5px;padding:3px 2px}
-  .it-grid,.it-grid.n6,.it-grid.n10,.it-grid.n14{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(142px,1fr);overflow-y:auto;padding-bottom:6px}
+  .it-grid,.it-grid.n6,.it-grid.n10,.it-grid.n14{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(176px,1fr);overflow-y:auto;padding-bottom:6px}
   .two,.two.w21{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1.1fr)}.apw{grid-template-columns:1fr 1fr;grid-template-rows:1.6fr 1fr}.apw .deck{grid-column:1/-1;order:-1}
   .pg-free{flex-direction:column}.nums .crd{flex-basis:50px;height:50px}.nums .pg-c{flex:none}.hands .crd{flex:0 0 46%;height:86px}.pg-s{gap:6px}.days .pg-s .slot>.sky{flex:.8}
   .ttw,.ttw.six{gap:5px}.ttw.six{grid-template-columns:repeat(3,1fr)}.gd{overflow-y:auto}.gd-r{flex:none;grid-template-columns:auto 1fr}.gd-s,.gd-a{grid-column:1/-1}.gd-b{height:58px}
@@ -589,7 +599,7 @@ var ClockLogic=(function(){
   /* opt.grp: 쉬움 묶음, opt.help: 0이면 쉬움 읽기를 보기 없이 바늘로 답해요 */
   function makeQuestion(unit,level,r,idx,used,opt){
     var t,grp=opt&&opt.grp;
-    if(grp==='half'&&idx===3)grp='oclock';
+    if(grp==='half'&&idx%5===3)grp='oclock';
     if(unit===1){
       var seq=['hour','minute','dir','hour','minute'];
       var w=seq[idx%5];
@@ -615,7 +625,7 @@ var ClockLogic=(function(){
       var seen={};ts=ts.filter(function(x){var k=key(x);if(seen[k])return false;seen[k]=1;return true;});
       while(ts.length<n){var x=randTime(r,level,5,null);if(!seen[key(x)]){seen[key(x)]=1;ts.push(x);}}
       var right=shuffle(r,ts.map(function(_,i){return i;}));
-      var mode=idx===2?'d2h':'a2d';
+      var mode=idx%3===2?'d2h':'a2d';
       return {type:'pair',mode:mode,unit:unit,level:level,pairs:ts,right:right,answer:'all',say:mode==='a2d'?'바늘 시계와 같은 전자시계를 찾아요.':'전자시계와 같은 한글 시각을 찾아요.'};
     }
     var kind=level==='hard'?['before','pickClock','before','pickClock','life'][idx%5]:'life';
@@ -643,8 +653,9 @@ var ClockLogic=(function(){
     co=shuffle(r,co);
     return {type:'pickClock',unit:unit,level:level,text:text,h:bh,m:bm,options:co,answer:key({h:bh,m:bm}),say:text+'. 어느 시계일까요?'};
   }
+  /* opt.n: 선생님이 고른 문제 수(1~10). 없으면 짝 찾기 3, 나머지 5 */
   function makeRound(unit,level,seed,opt){
-    var r=rng(seed),n=unit===5?3:5,out=[],used={};
+    var r=rng(seed),n=opt&&opt.n?Math.max(1,Math.min(10,Math.round(opt.n))):(unit===5?3:5),out=[],used={};
     for(var i=0;i<n;i++)out.push(makeQuestion(unit,level,r,i,used,opt));
     return out;
   }
@@ -738,6 +749,7 @@ var LVINFO={
  hard:{tag:'심화 · 1분과 몇 분 전',d:'1분 단위 · 몇 시 몇 분 전까지',h:2,m:55,help:0}
 };
 var S={
+ num:0,numL:{},blank:0,
  screen:'home',prevScreen:'home',level:null,unit:null,round:[],qi:0,stars:0,help:1,streak:0,sloppy:0,wrong:0,hintStage:0,
  tab:'p1',grp:'',item:'u1',act:'',hc:false,err:{},chk:[],talkN:0,
  cfg:{vol:1,toilet:[{n:'학교에 온 뒤',h:9,m:0},{n:'점심 먹은 뒤',h:12,m:30}],meal:{morning:{h:8,m:0},lunch:{h:12,m:0},dinner:{h:6,m:0}}},
@@ -868,7 +880,72 @@ var PIC={
  t2:function(){return gTeeth('front');},t3:function(){return gTeeth('outer');},t4:function(){return gTeeth('inner');},t5:function(){return gTeeth('chew');},t6:function(){return gTeeth('tongue');}
 };
 var NM={wake:'일어나요',sleep:'잠을 자요',morning:'아침밥을 먹어요',lunch:'점심을 먹어요',dinner:'저녁밥을 먹어요',school:'학교에 가요',home:'집에 와요',play:'놀이터에서 놀아요',book:'책을 읽어요',ball:'공놀이를 해요',brush:'이를 닦아요',wash:'손을 씻어요',bath:'목욕을 해요',clothes:'옷을 입어요',shoes:'신발을 신어요',moon:'달이 떠요',sun:'해가 떠요',music:'노래를 해요',homework:'숙제를 해요',exercise:'운동을 해요',puzzle:'퍼즐을 해요'};
-function P(k,a,b){return '<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">'+(PIC[k]||PIC.sun)(a,b)+'</svg>';}
+/* === 진짜 사진 ===
+   img/clock/<열쇠>.webp. g: a 바늘 시계 · d 전자시계 · s 해시계 · n 시계가 아닌 것. by·u 는 찍은 사람과 원본(모두 CC BY 2.0, 자르고 줄였어요).
+   사진이 안 열리면 그림으로 바꿔 보여 줘요. */
+var PHO={
+ w1:{t:"벽시계",g:'a',by:"Relampague",u:"https://www.flickr.com/photos/relampague/4868939429/"},
+ w2:{t:"벽시계",g:'a',by:"Chris Dlugosz",u:"https://www.flickr.com/photos/chrisdlugosz/5323362995"},
+ w3:{t:"벽시계",g:'a',by:"Infinity Instruments",u:"https://www.flickr.com/photos/75680924@N08/6976338187"},
+ w4:{t:"벽시계",g:'a',by:"Mark Morgan",u:"https://www.flickr.com/photos/markmorgantrinidad/5294883757"},
+ w5:{t:"벽시계",g:'a',by:"Musée de l'horlogerie",u:"https://www.flickr.com/photos/49531439@N02/12366749595"},
+ w6:{t:"벽시계",g:'a',by:"Edward Webb",u:"https://www.flickr.com/photos/crazyeddie/1464829212"},
+ al1:{t:"알람 시계",g:'a',by:"Alan Kleina Mendes",u:"https://www.flickr.com/photos/a_laan/5599638464"},
+ al2:{t:"알람 시계",g:'a',by:"lin zhizhao",u:"https://www.flickr.com/photos/quasimo/247205213"},
+ al3:{t:"알람 시계",g:'a',by:"Henrique Simplicio",u:"https://www.flickr.com/photos/henriquesimplicio/9197295814"},
+ al4:{t:"알람 시계",g:'a',by:"Maryam Abdulghaffar مريم عبدالغفار",u:"https://www.flickr.com/photos/mel7ares/6315764782"},
+ t1:{t:"탁상시계",g:'a',by:"Jaume Escofet",u:"https://www.flickr.com/photos/jaumescar/5443993280"},
+ t2:{t:"탁상시계",g:'a',by:"Sherry Venegas",u:"https://www.flickr.com/photos/paperfacets/3773718538"},
+ t3:{t:"탁상시계",g:'a',by:"Simon Shek",u:"https://www.flickr.com/photos/simon_shek/63217989"},
+ t4:{t:"탁상시계",g:'a',by:"Phil Parker",u:"https://www.flickr.com/photos/45131642@N00/10514937206"},
+ t5:{t:"탁상시계",g:'a',by:"RobertG NL",u:"https://www.flickr.com/photos/blueace/8288366073"},
+ h1:{t:"손목시계",g:'a',by:"MIKI Yoshihito",u:"https://www.flickr.com/photos/mujitra/3881282902"},
+ h2:{t:"손목시계",g:'a',by:"flippinyank",u:"https://www.flickr.com/photos/26326001@N08/4075957902"},
+ h3:{t:"손목시계",g:'a',by:"DaraKero_F",u:"https://www.flickr.com/photos/darakero/10080043863"},
+ p1:{t:"회중시계",g:'a',by:"usehung",u:"https://www.flickr.com/photos/13639809@N03/6870192327"},
+ g1:{t:"괘종시계",g:'a',by:"David Shane",u:"https://www.flickr.com/photos/david_shane/5468448319"},
+ g2:{t:"괘종시계",g:'a',by:"amanderson2",u:"https://www.flickr.com/photos/amanderson/18827731330"},
+ s1:{t:"역 시계",g:'a',by:"Enrique Dans",u:"https://www.flickr.com/photos/edans/8707718846"},
+ s2:{t:"양면 벽시계",g:'a',by:"Wicker Paradise",u:"https://www.flickr.com/photos/wicker-furniture/8684735343"},
+ d1:{t:"전자시계",g:'d',by:"Kazuhiro Keino",u:"https://www.flickr.com/photos/djkeino/7802435052"},
+ d2:{t:"전자시계",g:'d',by:"Julio Latorre",u:"https://www.flickr.com/photos/hulius/4448538123/"},
+ d3:{t:"전자시계",g:'d',by:"Jonathan Aquino",u:"https://www.flickr.com/photos/jonathanaquino/2933901292"},
+ d4:{t:"전자시계",g:'d',by:"Sarah Reid",u:"https://www.flickr.com/photos/sarahreido/4360329097"},
+ d5:{t:"전자시계",g:'d',by:"Alan_D",u:"https://www.flickr.com/photos/adspackman/3859606991"},
+ d6:{t:"전자시계",g:'d',by:"John Liu",u:"https://www.flickr.com/photos/8047705@N02/5797308813"},
+ d7:{t:"전자시계",g:'d',by:"Dmitry Baranovskiy",u:"https://www.flickr.com/photos/dmitry-baranovskiy/3044028355"},
+ d9:{t:"전자시계",g:'d',by:"Remko van Dokkum",u:"https://www.flickr.com/photos/remkovandokkum/198008446"},
+ dw1:{t:"전자 손목시계",g:'d',by:"Per Åström",u:"https://www.flickr.com/photos/perkovich/9874554594"},
+ dw2:{t:"전자 손목시계",g:'d',by:"MIKI Yoshihito",u:"https://www.flickr.com/photos/mujitra/4082989888/"},
+ dw3:{t:"전자 손목시계",g:'d',by:"MIKI Yoshihito",u:"https://www.flickr.com/photos/mujitra/2856118184"},
+ dw4:{t:"전자 손목시계",g:'d',by:"Hajime NAKANO",u:"https://www.flickr.com/photos/jetalone/4848302466"},
+ dp1:{t:"휴대전화 시계",g:'d',by:"porcupiny",u:"https://www.flickr.com/photos/porcupiny/4522178391"},
+ dt1:{t:"태블릿 시계",g:'d',by:"VIA Gallery",u:"https://www.flickr.com/photos/viagallery/4644288774"},
+ n1:{t:"사과",g:'n',by:"Brian Snelson",u:"https://www.flickr.com/photos/exfordy/415917305"},
+ n2:{t:"사과",g:'n',by:"Black Zero",u:"https://www.flickr.com/photos/zillay/6633779563"},
+ n3:{t:"컵",g:'n',by:"Feeling My Age",u:"https://www.flickr.com/photos/feelingmyage/8234413508"},
+ n4:{t:"공",g:'n',by:"mrwynd",u:"https://www.flickr.com/photos/mrwynd/11332823063"},
+ n5:{t:"주전자",g:'n',by:"The Living Room",u:"https://www.flickr.com/photos/thelivingroominkenmore/4547312678"},
+ n6:{t:"책",g:'n',by:"BiblioArchives / LibraryArchives",u:"https://www.flickr.com/photos/lac-bac/8569616160"},
+ n7:{t:"접시",g:'n',by:"Prudence Styles",u:"https://www.flickr.com/photos/71738633@N02/6481652169"},
+ n8:{t:"신발",g:'n',by:"Prat PR",u:"https://www.flickr.com/photos/pratpr/10166476136/"},
+ n9:{t:"계산기",g:'n',by:"Bonnie Brown",u:"https://www.flickr.com/photos/bonnie-brown/4341480021"},
+ n10:{t:"판다 인형",g:'n',by:"Aspa",u:"https://www.flickr.com/photos/aspaonline/15942858582"},
+ n11:{t:"화분",g:'n',by:"Birgitta Eriksson",u:"https://www.flickr.com/photos/24370600@N08/8015544710/"},
+ n12:{t:"가방",g:'n',by:"Bernardo Chang",u:"https://www.flickr.com/photos/negative13/4057331617/"},
+ n13:{t:"모자",g:'n',by:"James Creegan",u:"https://www.flickr.com/photos/lostseouls/3662135140"},
+ sd1:{t:"해시계",g:'s',by:"Jim, the Photographer",u:"https://www.flickr.com/photos/jcapaldi/2615212986"}
+};
+var PDIR='img/clock/',PFB={a:'wallclock',d:'digiclock',s:'sundial'},PFN={'사과':'apple','컵':'cup','공':'ball','책':'book','신발':'shoes','화분':'plant'};
+function photo(k){return '<img class="pic pho" src="'+PDIR+k+'.webp" data-p="'+k+'" alt="'+PHO[k].t+'" draggable="false" decoding="async">';}
+document.addEventListener('error',function(e){
+  var i=e.target;if(!i||!i.classList||!i.classList.contains('pho'))return;
+  var q=PHO[i.dataset.p],d=document.createElement('div');d.innerHTML=P(PFB[q.g]||PFN[q.t]||'puzzle');i.replaceWith(d.firstChild);
+},true);
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function phoKeys(g){return Object.keys(PHO).filter(function(k){return PHO[k].g===g;});}
+function phoCard(k){return photo(k)+'<span class="cap">'+PHO[k].t+'</span>';}
+function P(k,a,b){if(k.charAt(0)==='@')return photo(k.slice(1));return '<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">'+(PIC[k]||PIC.sun)(a,b)+'</svg>';}
 
 /* === 자체 제작 시계 친구 캐릭터 '째깍이' SVG (감정: idle / happy / hint) === */
 function mascotSVG(mood){
@@ -1237,7 +1314,7 @@ var TABS=[
  {k:'more',t:'놀이와 더 배우기',d:'놀이, 확인, 다음 단계',a:['a15a','a15b','a15c','a17','a19','a20','a32']}
 ];
 var P2={easy:['u2o','u3o','u4o','a9','u2h','u3h','u4h','a12','a40','u5'],etc:['u2','u3','u4','u5','a9','a12','a40']};
-var UIC={1:'wallclock',2:'wallclock',3:'alarm',4:'digiclock',5:'cards',6:'wake'};
+var UIC={1:'@w2',2:'@w2',3:'@al2',4:'@d3',5:'cards',6:'wake'};
 function tabItems(k){return k==='p2'?(S.level==='easy'?P2.easy:P2.etc):TABS.filter(function(t){return t.k===k;})[0].a;}
 function itemInfo(k){
   if(k.charAt(0)==='a')return ACTS[k];
@@ -1272,7 +1349,7 @@ function renderHome(){
       '<div><div class="lv-name">'+L.LEVEL_NAME[lv]+'</div><div class="lv-desc">'+i.d+'</div></div>'+
       '<div class="lv-foot">'+digitalHTML(i.h,i.m,'sm')+'<span class="star-pill">★ '+n+'</span></div></button>';
   });
-  h+='</div></main>'+footHTML('전자칠판 · 태블릿 · 모든 창 크기 자동 맞춤');
+  h+='</div></main>'+footHTML('<button class="pill-btn" data-act="cred">사진 출처</button>');
   app.innerHTML=h;
 }
 function renderMap(){
@@ -1280,7 +1357,7 @@ function renderMap(){
   var T=TABS.filter(function(t){return t.k===S.tab;})[0],it=tabItems(S.tab);
   var h=navHTML('home','시계 친구 · '+L.LEVEL_NAME[S.level],LVINFO[S.level].d);
   h+='<main class="stage-wrap"><div class="tabs" role="tablist">'+TABS.map(function(t){return '<button role="tab" class="tab '+t.k+'" data-act="tab" data-v="'+t.k+'" aria-selected="'+(t.k===S.tab)+'">'+t.t+'</button>';}).join('')+'</div>'+
-    '<div class="tab-d"><b>'+T.d+'</b><button class="pill-btn dark" data-act="lab">'+IC.lab+'<span>자유 시계 실험실</span></button></div>'+
+    '<div class="tab-d"><b>'+T.d+'</b>'+cntBtn().replace('btn cntb','pill-btn cntb')+'<button class="pill-btn dark" data-act="lab">'+IC.lab+'<span>자유 시계 실험실</span></button></div>'+
     '<div class="it-grid '+S.tab+' n'+it.length+'">'+it.map(function(k,x){var i=itemInfo(k),dn=S.done[S.level][k];return '<button class="it" data-act="go" data-v="'+k+'"><span class="it-n">'+(x+1)+'</span>'+(dn?'<span class="it-s">★</span>':'')+
       (k==='u1'?'<span class="it-c">'+clockSVG({h:10,m:10,labels:true})+'</span>':i.u&&(i.u.n===2||i.u.n===3)?'<span class="it-c">'+clk(k.charAt(2)==='h'?3:4,S.level==='easy'?(k.charAt(2)==='h'?30:0):(S.level==='normal'?25:52))+'</span>':P(i.ic))+'<span class="it-t"><b>'+i.t+'</b><small>'+i.d+'</small></span></button>';}).join('')+'</div></main>'+footHTML('1번부터 차례대로 하면 더 쉬워요');
   app.innerHTML=h;
@@ -1416,7 +1493,7 @@ function actRow(extra,withLoupe){
   return '<div class="acts">'+(extra||'')+
     (withLoupe?'<button class="btn" data-act="loupe" data-v="hour">'+IC.zoom+'<span>돋보기</span></button>':'')+
     '<button class="btn amber" data-act="hint">'+IC.hint+'<span>시각 힌트</span></button>'+
-    '<button class="btn" data-act="helpcycle">도움: '+helpName()+'</button>'+
+    '<button class="btn" data-act="helpcycle">도움: '+helpName()+'</button>'+cntBtn()+
     '<span class="sp"></span>'+
     '<button class="btn green" data-act="next" id="nextBtn" style="display:none"><span>다음</span>'+IC.next+'</button></div>';
 }
@@ -1744,7 +1821,7 @@ function renderEnd(){
   h+='<main class="stage-wrap"><div class="focus-card">'+
     '<div style="width:92px;height:92px">'+mascotSVG('happy')+'</div>'+
     '<h2>참 잘했어요!</h2>'+
-    '<div style="font-size:clamp(34px,6.5vh,58px);color:var(--amber);letter-spacing:6px">'+starsStr(S.round.length,S.round.length)+'</div>'+
+    '<div style="font-size:clamp(34px,6.5vh,58px);color:var(--amber);letter-spacing:6px;word-break:break-all">'+starsStr(S.round.length,S.round.length)+'</div>'+
     '<p><b>'+nm+'</b> 별 '+S.round.length+'개를 모두 모았어요!</p>'+
     '<div class="acts"><button class="btn" data-act="again">한 번 더</button>'+
     (nx?'<button class="btn green" data-act="go" data-v="'+nx+'"><span>다음: '+itemInfo(nx).t+'</span>'+IC.next+'</button>':'')+
@@ -1977,10 +2054,33 @@ function startAct(id,keep){
   if(!keep){S.seedN=(S.seedN*7919+Date.now()%100000)>>>0;A.score=[0,0];A.turn=0;}
   renderAct();
 }
+/* === 문제 수(1~10개) ===
+   고르지 않으면 활동에 맞는 수(기본), 고르면 모든 활동에 같이 써요.
+   한 번이 긴 활동(long)은 그 활동에만 따로 써요. 저장하지 않아요. */
+function cntKey(){return S.screen==='act'||S.screen==='actend'?S.act:'';}
+function cntDef(){
+  var k=cntKey();if(!k)return S.screen!=='map'&&S.unit===5?3:5;
+  var a=ACTS[k];return a.long?a.n[S.help]:Math.max(5,a.n[S.help]);
+}
+function cntN(){var k=cntKey(),l=k&&ACTS[k].long;return (l?S.numL[k]:S.num)||cntDef();}
+function cntBtn(){return '<button class="btn cntb" data-act="cnt" aria-label="문제 수 고르기">문제 '+cntN()+'개</button>';}
+function openCnt(){
+  var k=cntKey(),l=k&&ACTS[k].long,v=l?S.numL[k]:S.num,n=cntN();
+  over('<div class="ov-h"><b>문제를 몇 개 풀까요?</b><button class="pill-btn" data-act="overX">닫기</button></div>'+
+    '<div class="cnt-g">'+[1,2,3,4,5,6,7,8,9,10].map(function(x){return '<button data-act="cntV" data-v="'+x+'" aria-pressed="'+(n===x)+'"><b>'+x+'</b>개</button>';}).join('')+'</div>'+
+    '<div class="cf-r"><button class="btn" data-act="cntV" data-v="0" aria-pressed="'+!v+'">기본 ('+cntDef()+'개)</button></div>'+
+    '<p>'+(l?'이 활동은 한 번이 길어서, 고른 수를 이 활동에만 써요.':'고른 수는 다른 활동에도 같이 써요.')+' 창을 닫으면 기본으로 돌아가요.</p>');
+}
+function setCnt(v){
+  var k=cntKey();if(k&&ACTS[k].long)S.numL[k]=v;else S.num=v;closeOver();
+  if(S.screen==='act'){if(A.i>=cntN()){A.i=0;S.seedN++;}renderAct();}
+  else if(S.screen==='play'){if(S.qi>=cntN())S.qi=0;S.round=L.makeRound(S.unit,S.level,S.seedN,{grp:S.grp,help:S.help,n:cntN()});renderPlay();}
+  else redraw();
+}
 function renderAct(){
   leave();stopSpeak();
   var a=ACTS[S.act],h;
-  A.n=a.n[S.help];if(A.i>=A.n)A.i=0;
+  A.n=cntN()+(a.plus||0);if(A.i>=A.n)A.i=0;
   A.wrong=0;A.done=false;A.r=L.rng(S.seedN+A.i*101+S.help*7);
   h=navHTML('map',a.t,a.d);
   h+='<main class="stage-wrap act" id="act">'+
@@ -1988,14 +2088,15 @@ function renderAct(){
     '<div class="dots" id="adots"></div><button class="ico-btn" data-act="actSay" aria-label="문제 듣기">'+IC.speak+'</button></div>'+
     '<div class="stg" id="stg"></div>'+
     '<div class="acts"><button class="btn amber" data-act="actHint">'+IC.hint+'<span>힌트</span></button>'+
-    '<button class="btn" data-act="helpcycle">도움: '+helpName()+'</button>'+
+    '<button class="btn" data-act="helpcycle">도움: '+helpName()+'</button>'+cntBtn()+(a.btns?a.btns():'')+
     '<button class="btn" data-act="actAgain">'+IC.redo+'<span>처음부터</span></button>'+
     (a.cfg?'<button class="btn" data-act="cfg">'+IC.gear+'<span>선생님 설정</span></button>':'')+
     (a.team?'<button class="btn" data-act="team" aria-pressed="'+A.team+'">두 편 놀이</button><span class="team" id="team"></span>':'')+
     '<span class="sp"></span><button class="btn green" data-act="actNext" id="nextBtn" style="display:none"><span>다음</span>'+IC.next+'</button></div></main>'+
     footHTML('도움 단추로 많이 · 조금 · 혼자를 바꿔요');
   app.innerHTML=h;
-  if(A.n>1)$('adots').innerHTML=Array.apply(null,Array(A.n)).map(function(_,k){return '<span class="dot '+(k<A.i?'done':(k===A.i?'cur':''))+'">'+(k<A.i?'★':k+1)+'</span>';}).join('');
+  if(A.n>1)$('adots').innerHTML=Array.apply(null,Array(A.n)).map(function(_,k){return '<span class="dot '+(k<A.i?'done':(k===A.i?'cur':''))+'">'+(k<A.i?'★':k+1)+'</span>';}).join('')+'<span class="dn">'+(A.i+1)+' / '+A.n+'</span>';
+  $('adots').classList.toggle('many',A.n>4);
   drawTeam();
   a.run(A.i,S.help,$('stg'));
 }
@@ -2181,7 +2282,7 @@ function segSVG(txt,c){txt=''+txt;var s='',i;for(i=0;i<txt.length;i++)s+=segD(tx
 ACTS.a1={t:'낮과 밤',d:'해가 있으면 낮, 달이 있으면 밤',ic:'moon',n:[1,3,1],run:function(i,h,g){
   var bins=[{id:'d',h:skySVG(12)+'<b>낮</b>',ok:['sun','school','play','lunch'],many:true},{id:'n',h:skySVG(23)+'<b>밤</b>',ok:['moon','sleep'],many:true}];
   var why=function(c){return ['moon','sleep'].indexOf(c.id)>=0?'하늘을 봐요. 달이 떴어요. 밤이에요.':'하늘을 봐요. 해가 있어요. 낮이에요.';};
-  if(h===2){
+  if(h===2&&i%5===0){
     ask('하늘을 눌러요. <b>해와 달</b>이 바뀌어요!','하늘을 옆으로 밀어도 돼요.');
     g.innerHTML='<button class="bigsky" id="sk">'+skySVG(12)+'<b class="sky-t" id="skT">낮이에요</b></button>';
     var now=12,c=0,busy=false,x0=null,b=$('sk'),flip=function(){
@@ -2191,9 +2292,9 @@ ACTS.a1={t:'낮과 밤',d:'해가 있으면 낮, 달이 있으면 밤',ic:'moon'
     };
     b.addEventListener('pointerdown',function(e){x0=e.clientX;});b.addEventListener('pointermove',function(e){if(x0!=null&&Math.abs(e.clientX-x0)>60){x0=null;flip();}});b.addEventListener('click',flip);A.hint=flip;
   }else{
-    var ks=h===1?[L.pick(A.r,i===1?['moon','sleep']:(i===0?['sun','play']:['school','lunch','moon']))]:L.shuffle(A.r,[L.pick(A.r,['sun','school']),L.pick(A.r,['play','lunch']),'moon','sleep']);
-    ask(h===1?'이 그림은 <b>낮</b>일까요, <b>밤</b>일까요?':'그림 네 장을 <b>낮</b>과 <b>밤</b>으로 나눠요.','그림을 끌어다 놓거나, 자리를 눌러요.');
-    place(g,{cls:'bins',slots:bins,cards:ks.map(function(k){return {id:k,h:picCard(k),say:NM[k],put:P(k)};}),why:why,done:function(){good(h===1?(ks[0]==='moon'||ks[0]==='sleep'?'맞아요. 밤이에요.':'맞아요. 낮이에요.'):'낮과 밤을 잘 나눴어요!');}});
+    var ks=h?[L.shuffle(L.rng(S.seedN+Math.floor(i/6)),['sun','moon','play','sleep','school','lunch'])[i%6]]:L.shuffle(A.r,[L.pick(A.r,['sun','school']),L.pick(A.r,['play','lunch']),'moon','sleep']);
+    ask(h?'이 그림은 <b>낮</b>일까요, <b>밤</b>일까요?':'그림 네 장을 <b>낮</b>과 <b>밤</b>으로 나눠요.','그림을 끌어다 놓거나, 자리를 눌러요.');
+    place(g,{cls:'bins',slots:bins,cards:ks.map(function(k){return {id:k,h:picCard(k),say:NM[k],put:P(k)};}),why:why,done:function(){good(h?(ks[0]==='moon'||ks[0]==='sleep'?'맞아요. 밤이에요.':'맞아요. 낮이에요.'):'낮과 밤을 잘 나눴어요!');}});
   }
 }};
 /* 2 아침·점심·저녁 */
@@ -2210,116 +2311,106 @@ ACTS.a2={t:'아침, 점심, 저녁',d:'하루의 차례 놓기',ic:'morning',n:[
 function glassSVG(){return '<svg class="glass" viewBox="0 0 100 140"><defs><clipPath id="gt"><path d="M20 14h60q0 34-26 54h-8Q20 48 20 14z"/></clipPath><clipPath id="gb"><path d="M20 126h60q0-34-26-54h-8Q20 92 20 126z"/></clipPath></defs><path d="M20 14h60q0 34-26 56 26 22 26 56H20q0-34 26-56Q20 48 20 14z" fill="#E0F2FE" stroke="#8CC8F5" stroke-width="3"/><g clip-path="url(#gt)"><rect data-p="t" x="10" y="26" width="80" height="50" fill="#F5B041"/></g><g clip-path="url(#gb)"><rect data-p="b" x="10" y="126" width="80" height="60" fill="#F5B041"/></g><rect data-p="s" x="48.6" y="66" width="2.8" height="58" fill="#F5B041" opacity="0"/><rect x="10" y="4" width="80" height="11" rx="5" fill="#B07A4B"/><rect x="10" y="125" width="80" height="11" rx="5" fill="#B07A4B"/></svg>';}
 function runGlass(svg,sec,done){var q=function(k){return svg.querySelector('[data-p='+k+']');};q('s').setAttribute('opacity',1);countdown(sec,function(l){var k=1-l/sec;q('t').setAttribute('y',26+44*k);q('b').setAttribute('y',126-34*k);},function(){q('s').setAttribute('opacity',0);done();});}
 ACTS.a3={t:'먼저와 나중',d:'시간이 흐르는 것 느끼기',ic:'hourglass',n:[2,3,1],run:function(i,h,g){
-  if(h===2){
+  if(h===2&&i%5===0){
     ask('<b>모래시계</b>를 눌러요. 모래가 다 내려올 때까지 봐요.','기다리는 동안 시간이 흘러요.');
     g.innerHTML='<button class="glassbox" id="gb0">'+glassSVG()+'</button>';var on1=false,go=function(){if(on1)return;on1=true;note('모래가 내려와요. 시간이 흐르고 있어요.',true);runGlass(g.querySelector('.glass'),10,function(){bellSoft();good('모래가 다 내려왔어요! 시간이 지났어요.');});};
     $('gb0').addEventListener('click',go);A.hint=go;return;
   }
-  if(h===1){
-    var p=L.shuffle(L.rng(S.seedN),[['clothes','shoes'],['wash','lunch'],['morning','brush'],['bath','sleep']])[i];
+  if(h){
+    var p=L.shuffle(L.rng(S.seedN),[['clothes','shoes'],['wash','lunch'],['morning','brush'],['bath','sleep'],['wake','morning'],['morning','school'],['school','home'],['home','dinner'],['dinner','sleep'],['lunch','home']])[i%10];
     ask('<b>먼저</b> 할 일은 무엇일까요?','그림 두 개 가운데 먼저 하는 일을 골라요.');
     g.innerHTML='<div class="two w21"><div id="x1" class="pane"></div><div class="pane"><div class="glassbox sm">'+glassSVG()+'</div></div></div>';
     choose($('x1'),L.shuffle(A.r,p).map(function(k){return {h:picCard(k),ok:k===p[0],k:k,why:'그 일은 나중에 해요. 무엇을 먼저 해야 할까요?'};}),{done:function(c,b){
       A.busy=true;b.insertAdjacentHTML('beforeend','<i class="ord">먼저</i>');note('먼저 '+NM[p[0]]+'. 모래가 다 내려오면 나중에 할 일이에요.',true);
       runGlass(g.querySelector('.glass'),4,function(){A.busy=false;g.querySelectorAll('.cho').forEach(function(x){if(x!==b){x.classList.remove('tried');x.classList.add('right');x.insertAdjacentHTML('beforeend','<i class="ord">나중</i>');}});good('먼저 '+NM[p[0]]+', 나중에 '+NM[p[1]]+'.');});}});A.busy=false;return;
   }
-  var t=[['wake','clothes','school'],['wash','lunch','brush']][i],lb=['먼저','그다음','나중'];
+  var t=[['wake','clothes','school'],['wash','lunch','brush'],['wake','morning','brush'],['school','lunch','home'],['home','bath','sleep'],['clothes','shoes','school'],['home','wash','dinner'],['dinner','brush','sleep'],['morning','school','lunch'],['home','homework','dinner']][i%10],lb=['먼저','그다음','나중'];
   ask('세 가지 일을 <b>차례대로</b> 놓아요.','먼저, 그다음, 나중');
   place(g,{slots:t.map(function(k,x){return {h:'<b>'+lb[x]+'</b>',ok:[k]};}),cards:pickN(t,3).map(function(k){return {id:k,h:picCard(k),say:NM[k]};}),why:function(){return '차례를 다시 생각해 봐요. 무엇을 먼저 할까요?';},done:function(){good('먼저 '+NM[t[0]]+', 그다음 '+NM[t[1]]+', 나중에 '+NM[t[2]]+'.');}});
 }};
 /* 4 시계 찾기 */
-var CLN={wallclock:'벽시계',alarm:'알람 시계',watch:'손목시계',phone:'휴대전화 시계',digiclock:'전자시계',frame:'액자',plant:'화분',cup:'컵',book:'책',apple:'사과',shoes:'신발',ball:'공'};
-/* 시계 찾기 전용 큰 시계 그림: 테두리가 진하고 숫자가 있고 초바늘이 똑딱똑딱 움직여요 */
-function faceBig(x,y,r,h,m){
-  var s=gC(x,y,r,'#fff'),i,p;
-  for(i=0;i<12;i++)if(i%3){p=polar(r*.84,i*30);s+=gC(x+p[0],y+p[1],r*.045,'#4B5972');}
-  [12,3,6,9].forEach(function(n){p=polar(r*.76,n*30);s+='<text x="'+(x+p[0])+'" y="'+(y+p[1]+r*.12)+'" text-anchor="middle" font-size="'+r*.34+'" font-weight="900" fill="#172033">'+n+'</text>';});
-  p=polar(r*.4,h*30+m/2);s+=gL('M'+x+' '+y+'l'+p,'#FF3B5C',r*.15);
-  p=polar(r*.58,m*6);s+=gL('M'+x+' '+y+'l'+p,'#007AFF',r*.1);
-  return s+'<g class="sechand" style="transform-origin:'+x+'px '+y+'px">'+gL('M'+x+' '+y+'v'+(-r*.62),'#172033',r*.035)+'</g>'+gC(x,y,r*.09,'#172033');
-}
-var BIGP={
- wallclock:function(){return gC(50,50,46,'#17427F')+gC(50,50,42,'#2E7DE1')+faceBig(50,50,36,10,10);},
- alarm:function(){return gC(24,18,13,'#A61430')+gC(76,18,13,'#A61430')+gL('M27 84l-7 10M73 84l7 10','#A61430',7)+gC(50,53,39,'#A61430')+gC(50,53,36,'#E2574C')+faceBig(50,53,30,7,0);},
- watch:function(){return gR(33,0,34,100,9,'#6B4226')+gL('M50 6v8M50 86v8','#C98B4F',3)+gR(81,45,8,10,3,'#24344B')+gC(50,50,34,'#24344B')+faceBig(50,50,29,9,0);},
- phone:function(){return gR(20,1,60,98,11,'#24344B')+gR(26,9,48,80,4,'#fff')+'<text x="50" y="56" text-anchor="middle" font-size="21" font-weight="900" fill="#172033">8<tspan class="colon">:</tspan>30</text>';}
-};
-function PB(k){return '<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">'+(BIGP[k]||PIC[k])()+'</svg>';}
 /* 한동안 안 누르면 힌트를 스스로 보여 줘요(혼자 할 때는 안 해요) */
 function idleHint(g,ms){
   var last=Date.now();g.addEventListener('pointerdown',function(){last=Date.now();});
   every(500,function(){if(!A.done&&A.hint&&Date.now()-last>ms){last=Date.now();A.hint();}});
 }
 function tickTock(){tone(1150,0,.05,.09,'square');tone(820,.45,.05,.09,'square');tone(1150,.9,.05,.09,'square');tone(820,1.35,.05,.09,'square');}
-/* 고르기 카드: 시계 하나와 시계가 아닌 것 */
+/* 사진 고르기 카드: 시계 하나와 시계가 아닌 것 */
 function clockCards(g,h,keys){
-  choose(g,L.shuffle(A.r,keys).map(function(k){var c=!!BIGP[k];return {h:PB(k)+'<span class="cap">'+(c?(k==='phone'?'휴대전화':'시계'):CLN[k])+'</span>',ok:c,say:k==='phone'?'휴대전화에도 시계가 있어요!':'시계예요! '+CLN[k]+'.',why:jo(CLN[k],'이에요','예요')+'. 시계를 찾아요.'};}),{cls:'bigp'});
+  choose(g,L.shuffle(A.r,keys).map(function(k){var q=PHO[k],c=q.g!=='n';return {h:photo(k)+(h?'<span class="cap">'+(c?'시계':q.t)+'</span>':''),ok:c,say:'시계예요! '+q.t+'.',why:jo(q.t,'이에요','예요')+'. 시계를 찾아요.'};}),{cls:'bigp'});
   var hint=A.hint;A.hint=function(){hint();tickTock();};
   if(h)idleHint(g,h===2?6000:12000);
 }
-/* 방에서 찾기. 자리는 여섯 곳: 벽 둘(w1 w2), 탁자 위 넷(t1~t4) */
-var SPOT={w1:[365,14,176],w2:[90,24,150],t1:[50,212,158],t2:[262,212,158],t3:[474,212,158],t4:[686,212,158]};
-function findRoom(g,h,o){
-  var ck=o.find,got={},step=0,its=ck.map(function(k){return [k,o.at[k]];}).concat(o.other);
-  /* 시계가 아닌 것을 먼저 그려서 시계가 가려지지 않아요 */
-  its.sort(function(a,b){return (BIGP[a[0]]?1:0)-(BIGP[b[0]]?1:0);});
-  g.innerHTML='<div class="fr"><div class="frs" id="ty"></div><svg class="room h'+h+'" viewBox="0 0 900 430"><rect width="900" height="430" fill="#EEF2F7"/><rect y="352" width="900" height="78" fill="#DCE3EC"/><rect x="24" y="366" width="852" height="20" rx="8" fill="#B9C4D3"/><rect x="70" y="386" width="20" height="44" fill="#A7B4C6"/><rect x="810" y="386" width="20" height="44" fill="#A7B4C6"/>'+
-    its.map(function(t){var c=BIGP[t[0]],p=SPOT[t[1]],z=p[2];return '<g class="find '+(c?'isc':'noc')+'" data-k="'+t[0]+'" role="button" tabindex="0" aria-label="'+CLN[t[0]]+'"><rect x="'+(p[0]-8)+'" y="'+(p[1]-8)+'" width="'+(z+16)+'" height="'+(z+16)+'" rx="26"/><g class="fobj"><svg x="'+p[0]+'" y="'+p[1]+'" width="'+z+'" height="'+z+'" viewBox="0 0 100 100">'+(c||PIC[t[0]])()+'</svg></g>'+
-      (c?'<g class="fok">'+gC(p[0]+z-8,p[1]+18,24,'#059669')+gL('M'+(p[0]+z-19)+' '+(p[1]+18)+'l8 9 15-17','#fff',7)+'</g><g class="fpt"><path d="M'+(p[0]+z+34)+' '+(p[1]+z*.5)+'l-42-26v15h-34v22h34v15z" transform="rotate(180 '+(p[0]+z+4)+' '+(p[1]+z*.5)+')" fill="#F59E0B" stroke="#172033" stroke-width="4" stroke-linejoin="round"/></g>':'')+'</g>';}).join('')+'</svg></div>';
-  var rm=g.querySelector('.room');
-  function now(){for(var k=0;k<ck.length;k++)if(!got[ck[k]])return ck[k];return null;}
-  function el(k){return g.querySelector('.find[data-k='+k+']');}
-  function clear(){step=0;rm.classList.remove('dimmed');g.querySelectorAll('.find').forEach(function(e){e.classList.remove('glow','point');});}
-  function tl(){var n=now();$('ty').innerHTML='<b>'+(ck.length>1?'찾을 시계':'이 시계')+'</b>'+ck.map(function(k){return '<span class="'+(got[k]?'y':(k===n&&h?'now':''))+'">'+PB(k)+(got[k]?'<i>✓</i>':'')+'</span>';}).join('');}
-  function tell(){var n=now();ask(ck.length===1?'<b>시계</b>를 찾아요.':(h?'<b>'+CLN[n]+'</b>를 찾아요.':'<b>시계 '+['','한','두','세','네'][ck.length]+' 개</b>를 찾아요.'),h?'보기 그림과 같은 것을 눌러요.':'시계를 찾으면 눌러요.');}
+/* 사진 여러 장에서 시계를 모두 찾아요. find: 시계, other: 시계가 아닌 것 */
+function findPhotos(g,h,find,other){
+  var got=[],step=0,its=L.shuffle(A.r,find.concat(other)),n=its.length,c=n<=4?n:(n<=6?3:(n<=8?4:5));
+  g.innerHTML='<div class="fr"><div class="frs" id="ty"></div><div class="pgrid" style="--c:'+c+';--m:'+(n>6?3:2)+'">'+its.map(function(k){return '<button class="pt" data-k="'+k+'" aria-label="'+PHO[k].t+'">'+photo(k)+'</button>';}).join('')+'</div></div>';
+  var gr=g.querySelector('.pgrid');
+  function el(k){return g.querySelector('.pt[data-k='+k+']');}
+  function left(){return find.filter(function(k){return got.indexOf(k)<0;});}
+  function clear(){step=0;gr.classList.remove('dimmed');g.querySelectorAll('.pt').forEach(function(e){e.classList.remove('glow','point');});}
+  function tl(){$('ty').innerHTML='<b>찾은 시계</b>'+find.map(function(_,x){return got[x]?'<span class="y">'+photo(got[x])+'<i>✓</i></span>':'<span></span>';}).join('');}
   /* 힌트 세 걸음: ① 시계가 흔들려요 ② 다른 것이 흐려져요 ③ 화살표가 가리켜요 */
-  A.hint=function(){var n=now();if(!n)return;step=Math.min(3,step+1);var e=el(n);e.classList.add('glow');tickTock();
-    if(step>=2)rm.classList.add('dimmed');if(step>=3)e.classList.add('point');
+  A.hint=function(){var k=left()[0];if(!k)return;step=Math.min(3,step+1);var e=el(k);e.classList.add('glow');tickTock();
+    if(step>=2)gr.classList.add('dimmed');if(step>=3)e.classList.add('point');
     note(['똑딱똑딱! 흔들리는 것을 봐요.','밝게 보이는 것을 눌러요.','화살표가 가리키는 것을 눌러요.'][step-1],step===1);};
-  tl();tell();if(h)idleHint(g,h===2?6000:12000);
-  function tap(b,k){
-    if(A.done||got[k])return;
-    if(!BIGP[k]){b.classList.add('off');bad(jo(CLN[k],'이에요','예요')+'. 시계를 찾아요.');return;}
-    got[k]=1;clear();b.classList.add('got');tickTock();tl();
-    if(!now())good(ck.length>1?'시계를 모두 찾았어요!':'시계를 찾았어요!');
-    else{var s=CLN[k]+'! 찾았어요.';if(h)later(1300,function(){if(!A.done&&!got[now()])tell();});note(s,true);}
-  }
-  on(g,'.find',tap);
-  g.querySelectorAll('.find').forEach(function(b){b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();b.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});});
+  tl();ask('<b>시계 '+['','한','두','세','네','다섯'][find.length]+' 개</b>를 찾아요.','바늘 시계도 있고, 숫자로 된 전자시계도 있어요.');if(h)idleHint(g,h===2?6000:12000);
+  on(g,'.pt',function(b,k){
+    if(A.done||got.indexOf(k)>=0)return;
+    if(PHO[k].g==='n'){b.classList.add('off');bad(jo(PHO[k].t,'이에요','예요')+'. 시계를 찾아요.');return;}
+    got.push(k);clear();b.classList.add('got');tickTock();tl();
+    if(!left().length)good('시계를 모두 찾았어요!');else note(PHO[k].t+'! 찾았어요.',true);
+  });
 }
-/* 많이: 만나기 → 둘 중 하나 → 셋 중 하나 → 방에서 하나 → 방에서 둘 / 조금: 셋 중 하나 → 방에서 둘 → 방에서 셋 → 휴대전화 / 혼자: 방에서 넷 → 비슷한 모양 → 언제 볼까 */
-ACTS.a4={t:'시계는 어디에?',d:'시계 만나고 찾기',ic:'wallclock',n:[3,4,5],run:function(i,h,g){
-  if(h===2){
-    if(i===0){
-      ask('이것은 <b>시계</b>예요. 눌러 봐요.','똑딱똑딱, 시각을 알려 줘요.');
-      choose(g,[{h:PB('wallclock')+'<span class="cap">시계</span>',ok:1,say:'시계! 똑딱똑딱.'}],{cls:'bigp',done:function(){tickTock();good('시계! 똑딱똑딱.');}});idleHint(g,6000);return;
-    }
-    if(i<3){ask('<b>시계</b>를 눌러요.','똑딱똑딱 움직이는 것이 시계예요.');clockCards(g,h,i===1?['wallclock','book']:['alarm','cup','shoes']);return;}
-    if(i===3)return findRoom(g,h,{find:['wallclock'],at:{wallclock:'w1'},other:[['book','t1'],['plant','t4']]});
-    return findRoom(g,h,{find:['wallclock','alarm'],at:{wallclock:'w1',alarm:'t2'},other:[['plant','t4']]});
+/* 문제마다: m 만나기 · c 고르기(모두 몇 장) · f 여러 장에서 찾기(시계 수/모두) · r 동그란 것 가운데 · q 숫자 보이는 것 가운데 · w 언제 볼까. a 바늘, d 전자 */
+var A4P={
+ 2:['m a','c a 2','c d 2','c a 3','f 2 4','m d','c d 3','c a 3','f 2 4','f 3 6'],
+ 1:['c a 3','c d 3','f 2 4','f 3 6','c a 4','f 2 6','c d 4','f 3 6','f 4 8','f 3 8'],
+ 0:['f 3 6','f 4 8','r','q','w','f 5 10','f 3 8','r','f 4 10','f 5 10']
+};
+ACTS.a4={t:'시계는 어디에?',d:'진짜 시계 만나고 찾기',ic:'@w1',n:[5,5,5],run:function(i,h,g){
+  var R=L.rng(S.seedN+17),an=L.shuffle(R,phoKeys('a')),di=L.shuffle(R,phoKeys('d')),no=L.shuffle(R,phoKeys('n').filter(function(k){return k!=='n9';}));
+  var pl=A4P[h][i%10].split(' '),t=pl[0],mine=function(x){return x==='a'?an[i%an.length]:di[i%di.length];};
+  /* 같은 물건(사과 두 장)이 한 문제에 같이 나오지 않게 */
+  var seen={},ot=no.slice(i%no.length).concat(no).filter(function(k){var y=PHO[k].t;if(seen[y])return false;seen[y]=1;return true;});
+  if(t==='m'){
+    var k=mine(pl[1]);ask('이것은 <b>시계</b>예요. 눌러 봐요.',PHO[k].g==='a'?'바늘이 시각을 알려 줘요.':'숫자가 시각을 알려 줘요.');
+    choose(g,[{h:photo(k)+'<span class="cap">시계</span>',ok:1}],{cls:'bigp',done:function(){tickTock();good('시계! '+PHO[k].t+'예요.');}});idleHint(g,6000);return;
   }
-  if(h===1){
-    if(i===0){ask('<b>시계</b>를 눌러요.','손목에 차는 시계도 있어요.');clockCards(g,h,['watch','apple','book']);return;}
-    if(i===1)return findRoom(g,h,{find:['wallclock','alarm'],at:{wallclock:'w1',alarm:'t1'},other:[['cup','t3'],['plant','t4']]});
-    if(i===2)return findRoom(g,h,{find:['wallclock','alarm','watch'],at:{wallclock:'w1',alarm:'t4',watch:'t2'},other:[['frame','w2'],['book','t1']]});
-    ask('숫자로 시각을 알려 주는 <b>시계</b>를 찾아요.','숫자 8:30이 보여요.');clockCards(g,h,['phone','cup','book']);return;
+  if(t==='c'){
+    ask('<b>시계</b>를 눌러요.',pl[1]==='a'?'바늘이 있는 것을 찾아요.':'숫자로 시각을 알려 주는 것을 찾아요.');
+    clockCards(g,h,[mine(pl[1])].concat(ot.slice(0,+pl[2]-1)));return;
   }
-  if(i===0)return findRoom(g,h,{find:['wallclock','alarm','watch','phone'],at:{wallclock:'w1',alarm:'t1',watch:'t3',phone:'t4'},other:[['frame','w2'],['plant','t2']]});
-  if(i===1){ask('동그란 것 가운데 <b>시계</b>를 찾아요.','바늘과 숫자가 있어요.');clockCards(g,h,['wallclock','ball','apple']);return;}
+  if(t==='r'){ask('동그란 것 가운데 <b>시계</b>를 찾아요.','바늘이 있나요?');clockCards(g,h,[['w4','w1','w2','w3'][(S.seedN+i)%4],'n7',i%2?'n1':'n2','n4']);return;}
+  if(t==='q'){ask('숫자가 보이는 것 가운데 <b>시계</b>를 찾아요.','무엇이 시각을 알려 주나요?');clockCards(g,h,[['d3','d1','d4','dw1'][(S.seedN+i)%4],'n9','n6']);return;}
+  if(t==='f'){
+    var f=+pl[1],nd=Math.floor(f/2),pickW=function(l,n){var o=[];for(var z=0;z<n;z++)o.push(l[(i*2+z)%l.length]);return o;};
+    return findPhotos(g,h,pickW(an,f-nd).concat(pickW(di,nd)),ot.slice(0,+pl[2]-f));
+  }
   ask('<b>늦지 않으려면</b> 언제 시계를 볼까요?','그림을 골라요.');
   choose(g,L.shuffle(A.r,[{h:picCard('school'),ok:1,say:'맞아요. 학교에 갈 때 시계를 봐요.'},{h:picCard('apple','사과를 먹을 때'),why:'사과는 아무 때나 먹어도 돼요. 늦으면 안 되는 일을 찾아요.'},{h:picCard('ball','공을 찰 때'),why:'늦으면 안 되는 일을 찾아봐요.'}]));
 }};
 /* 5 숫자 넣기 */
-ACTS.a5={t:'시계에 숫자 넣기',d:'1부터 12까지 자리 찾기',ic:'math',n:[1,1,3],run:function(i,h,g){
-  var bl=h===2?[pickN([1,2,4,5,7,8,10,11],1)[0]]:(h===1?[12,3,6,9]:[1,2,3,4,5,6,7,8,9,10,11,12]);
-  ask(h===2?'빈자리에 <b>숫자</b>를 넣어요.':'빈자리 '+bl.length+'개에 <b>숫자</b>를 넣어요.','숫자를 끌거나, 숫자를 누르고 자리를 눌러요.');
+/* 빈자리 수: 고르지 않으면(0) 문제가 갈수록 조금씩 많아져요 */
+var BLK={2:[1,1,2,2,3,3,4,4,5,6],1:[2,3,4,5,6,6,8,8,10,12],0:[6,8,10,12,12,12,12,12,12,12]};
+function openBlank(){
+  over('<div class="ov-h"><b>숫자 자리를 몇 개 비울까요?</b><button class="pill-btn" data-act="overX">닫기</button></div><div class="cnt-g six">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(x){return '<button data-act="blankV" data-v="'+x+'" aria-pressed="'+(S.blank===x)+'"><b>'+x+'</b>개</button>';}).join('')+'</div>'+
+    '<div class="cf-r"><button class="btn" data-act="blankV" data-v="0" aria-pressed="'+!S.blank+'">점점 많이 ('+BLK[S.help][0]+'개부터)</button></div><p>한 문제에서 비우는 자리 수예요. 12개는 숫자가 모두 비어요. 문제 수는 「문제」 단추로 따로 골라요.</p>');
+}
+ACTS.a5={t:'시계에 숫자 넣기',d:'1부터 12까지 자리 찾기',ic:'math',n:[5,5,5],btns:function(){return '<button class="btn" data-act="blank" aria-label="빈자리 수 고르기">빈자리: '+(S.blank?S.blank+'개':'점점 많이')+'</button>';},run:function(i,h,g){
+  var c=S.blank||BLK[h][i%10],o=L.shuffle(L.rng(S.seedN),[1,2,3,4,5,6,7,8,9,10,11,12]),bl,x;
+  /* 조금: 12·6·3·9 부터 비워요. 그 밖에는 문제마다 다른 자리를 비워요 */
+  if(h===1)o=[12,6,3,9].concat(o.filter(function(n){return n%3;}));
+  else{x=i*5%12;o=o.slice(x).concat(o.slice(0,x));}
+  bl=o.slice(0,c).sort(function(a,b){return a-b;});
+  ask(c===1?'빈자리에 <b>숫자</b>를 넣어요.':(c===12?'숫자 <b>12개</b>를 모두 넣어요.':'빈자리 '+c+'개에 <b>숫자</b>를 넣어요.'),'숫자를 끌거나, 숫자를 누르고 자리를 눌러요.');
   place(g,{cls:'nums',free:clockSVG({h:10,m:10,noH:1,noM:1,blank:bl,allNum:1}),slots:bl.map(function(n){var p=polar(115,n*30);return {x:50+p[0]/4.08,y:50+p[1]/4.08,ok:[n],aria:'숫자 자리',cls:'num'};}),
     cards:L.shuffle(A.r,bl).map(function(n){return {id:n,h:'<b class="n">'+n+'</b>',say:L.sino(n),good:L.sino(n)};}),
     why:function(c){return L.sino(c.id)+'의 자리를 찾아요. 앞 숫자는 '+(c.id===1?12:c.id-1)+'예요.';},done:function(){good('숫자 자리를 모두 찾았어요!');}});
 }};
 /* 7 전자시계 앞뒤 숫자 */
-ACTS.a7={t:'전자시계 앞 숫자, 뒤 숫자',d:'앞은 시, 뒤는 분',ic:'digiclock',n:[4,4,2],run:function(i,h,g){
-  var t=h===2?[{h:7,m:0},{h:8,m:30}][i]:{h:1+Math.floor(A.r()*12),m:0};
+ACTS.a7={t:'전자시계 앞 숫자, 뒤 숫자',d:'앞은 시, 뒤는 분',ic:'@d2',n:[4,4,2],run:function(i,h,g){
+  var t=h===2?[{h:7,m:0},{h:8,m:30},{h:3,m:0},{h:10,m:30},{h:12,m:0},{h:5,m:30},{h:9,m:0},{h:1,m:30},{h:11,m:0},{h:6,m:30}][i%10]:{h:1+Math.floor(A.r()*12),m:0};
   if(h===2){
     ask('<b>앞 칸</b>과 <b>뒤 칸</b>을 눌러 이름을 들어요.','왼쪽은 시, 오른쪽은 분이에요.');
     var seen={};g.innerHTML='<div class="bigdig"><button data-k="h">'+segSVG(t.h,'#FF6B81')+'<b class="ch">시</b></button><i>:</i><button data-k="m">'+segSVG(L.pad(t.m),'#60C5FF')+'<b class="cm">분</b></button></div>';
@@ -2336,8 +2427,8 @@ ACTS.a7={t:'전자시계 앞 숫자, 뒤 숫자',d:'앞은 시, 뒤는 분',ic:'
   choose($('x1'),L.shuffle(A.r,[t].concat(otherTimes(t,2))).map(function(x){return {h:'<b class="t">'+L.say(x.h,x.m)+'</b>',ok:x===t,say:hs(t.h,t.m)+'!',why:x.h!==t.h?'앞 숫자를 다시 봐요. 앞은 시예요.':'뒤 숫자를 다시 봐요. 뒤는 분이에요.'};}),{cols:1});
 }};
 /* 9 긴바늘이 6으로 가면 */
-ACTS.a9={t:'긴바늘이 6으로 가면?',d:'짧은바늘은 가운데로',ic:'wallclock',n:[3,2,2],run:function(i,h,g){
-  var H=[11,3,8][i],N=L.norm12(H+1),end=hs(H,30)+'이에요. 짧은바늘이 '+jo(''+H,'과','와')+' '+N+' 가운데 있어요. 아직 '+N+'시가 아니에요.';
+ACTS.a9={t:'긴바늘이 6으로 가면?',d:'짧은바늘은 가운데로',ic:'@w3',n:[3,2,2],run:function(i,h,g){
+  var H=[11,3,8,1,5,9,2,7,10,4][i%10],N=L.norm12(H+1),end=hs(H,30)+'이에요. 짧은바늘이 '+jo(''+H,'과','와')+' '+N+' 가운데 있어요. 아직 '+N+'시가 아니에요.';
   function trail(svg){var n=svg.querySelector('[data-n="'+H+'"]');if(n)n.setAttribute('fill','#FF3B5C');}
   function run(svg,fn){trail(svg);tween(4200,function(k){updateClockLive(svg,H,k*30,{sector:true,mArc:true});},function(){bead(svg,180,'30분','#007AFF');good(end);if(fn)fn();});}
   if(h===2){
@@ -2372,9 +2463,9 @@ ACTS.a12={t:'바늘 붙이기',d:'바늘을 골라 시계에 톡',ic:'puzzle',n:
     done:function(){good(hs(t.h,t.m)+'! 시각을 만들었어요.');}});
 }};
 /* 13 알람, 영화, 버스 */
-var LIFE=[{k:'alarm',h:7,m:0,t:'알람은 7시에 울려요',e:'띠리링! 일어나요!'},{k:'movie',h:2,m:0,t:'영화는 2시에 시작해요',e:'영화가 시작돼요!'},{k:'bus',h:8,m:30,t:'버스는 8시 30분에 와요',e:'버스가 왔어요!'},{k:'train',h:4,m:30,t:'기차는 4시 30분에 떠나요',e:'기차가 떠나요!'}];
+var LIFE=[{k:'alarm',h:7,m:0,t:'알람은 7시에 울려요',e:'띠리링! 일어나요!'},{k:'movie',h:2,m:0,t:'영화는 2시에 시작해요',e:'영화가 시작돼요!'},{k:'bus',h:8,m:30,t:'버스는 8시 30분에 와요',e:'버스가 왔어요!'},{k:'train',h:4,m:30,t:'기차는 4시 30분에 떠나요',e:'기차가 떠나요!'},{k:'school',h:9,m:0,t:'수업은 9시에 시작해요',e:'수업이 시작돼요!'},{k:'lunch',h:12,m:0,t:'점심은 12시에 먹어요',e:'점심시간이에요!'},{k:'puppet',h:3,m:30,t:'인형극은 3시 30분에 시작해요',e:'인형극이 시작돼요!'},{k:'dinner',h:6,m:0,t:'저녁은 6시에 먹어요',e:'저녁 먹을 시간이에요!'},{k:'music',h:10,m:30,t:'노래 모임은 10시 30분에 시작해요',e:'노래를 시작해요!'},{k:'sleep',h:9,m:30,t:'잠은 9시 30분에 자요',e:'안녕히 주무세요!'}];
 ACTS.a13={t:'알람, 영화, 버스',d:'생활에서 시각 보기',ic:'bus',n:[3,3,4],run:function(i,h,g){
-  var c=h===2?LIFE[i]:L.shuffle(L.rng(S.seedN),LIFE)[i],fin=function(){var e=g.querySelector('.scene');if(e)e.classList.add('go');if(c.k==='alarm')for(var z=0;z<4;z++)tone(988,z*.3,.16,.08,'triangle');good(c.e,hs(c.h,c.m)+'. '+c.e);};
+  var c=h===2?LIFE[i%10]:L.shuffle(L.rng(S.seedN),LIFE)[i%10],fin=function(){var e=g.querySelector('.scene');if(e)e.classList.add('go');if(c.k==='alarm')for(var z=0;z<4;z++)tone(988,z*.3,.16,.08,'triangle');good(c.e,hs(c.h,c.m)+'. '+c.e);};
   var sc='<button class="scene" id="sc">'+P(c.k)+'<b>'+c.t+'</b></button>';
   if(h===2){
     ask('그림을 눌러 <b>시각</b>을 들어요.','시계도 같이 움직여요.');
@@ -2389,7 +2480,7 @@ ACTS.a13={t:'알람, 영화, 버스',d:'생활에서 시각 보기',ic:'bus',n:[
 }};
 /* 14 놀이공원 */
 var PARK=[{k:'parade',t:'행진',h:10,m:0},{k:'carousel',t:'회전목마',h:11,m:0},{k:'puppet',t:'인형극',h:1,m:0},{k:'fountain',t:'분수 쇼',h:2,m:30},{k:'balloon',t:'풍선 놀이',h:3,m:0},{k:'train',t:'꼬마 기차',h:4,m:30}];
-ACTS.a14={t:'놀이공원 계획',d:'하고 싶은 것 고르고 순서대로',ic:'park',n:[1,1,1],run:function(i,h,g){
+ACTS.a14={t:'놀이공원 계획',d:'하고 싶은 것 고르고 순서대로',ic:'park',n:[1,1,1],long:1,run:function(i,h,g){
   var need=h===2?1:3,sel=[];
   ask(need===1?'하고 싶은 것을 <b>하나</b> 골라요.':'하고 싶은 것을 <b>세 개</b> 골라요.','무엇을 골라도 좋아요!');
   g.innerHTML='<div class="cho-g" style="--c:3">'+PARK.map(function(p,k){return '<button class="cho" data-k="'+k+'">'+P(p.k)+'<span class="cap">'+p.t+' · '+L.say(p.h,p.m)+'</span></button>';}).join('')+'</div>';
@@ -2424,7 +2515,7 @@ ACTS.a14={t:'놀이공원 계획',d:'하고 싶은 것 고르고 순서대로',i
   }
 }};
 /* 15 놀이 세 가지 */
-ACTS.a15a={t:'카드 뒤집기',d:'같은 시각 두 장 찾기',ic:'cards',team:1,n:[1,1,1],run:function(i,h,g){
+ACTS.a15a={t:'카드 뒤집기',d:'같은 시각 두 장 찾기',ic:'cards',team:1,n:[1,1,1],long:1,run:function(i,h,g){
   var np=h===0?4:2,ts=[],seen={},x;
   while(ts.length<np){x=someTime();if(!seen[L.key(x)]&&!ts.some(function(y){return y.h===x.h;})){seen[L.key(x)]=1;ts.push(x);}}
   var c=[];ts.forEach(function(t,k){c.push({p:k,h:clk(t.h,t.m)});c.push({p:k,h:digitalHTML(t.h,t.m,'md')});});c=L.shuffle(A.r,c);
@@ -2460,7 +2551,7 @@ ACTS.a15b={t:'시계 주사위',d:'주사위를 굴려 시각 만들기',ic:'dic
 }};
 function pendBig(h,m){return PIC.pend().replace(/<circle cx="50" cy="28" r="17"[\s\S]*?(?=<g class="an-pend")/,gClock(50,28,17,h,m));}
 ACTS.a15c={t:'추시계 땡 땡 땡',d:'종소리를 세어 시각 맞히기',ic:'pend',team:1,n:[4,4,3],run:function(i,h,g){
-  var H=h===2?1+i:(h===1?2+Math.floor(A.r()*4):3+Math.floor(A.r()*7)),playing=false;
+  var H=h===2?[1,2,3,4,5,6,3,2,5,4][i%10]:(h===1?2+Math.floor(A.r()*4):3+Math.floor(A.r()*7)),playing=false;
   ask('추시계를 눌러 <b>종소리</b>를 세어요.','땡 한 번에 한 시예요.');
   g.innerHTML='<div class="two"><div class="pane"><button class="scene" id="pd"><svg class="pic big" viewBox="0 0 100 100">'+pendBig(12,0)+'</svg><b id="pc">눌러요</b></button></div><div class="pane" id="x1"></div></div>';
   function ring(){
@@ -2482,6 +2573,7 @@ function bandSVG(){
 }
 var DAY=[{k:'wake',h:7},{k:'school',h:9},{k:'lunch',h:12},{k:'home',h:15},{k:'dinner',h:18},{k:'sleep',h:21}];
 ACTS.a16={t:'하루에 두 번 오는 8시',d:'아침 8시와 저녁 8시',ic:'moon',n:[1,3,1],run:function(i,h,g){
+  if(h===2&&i%5)h=1;
   var band=function(inn){return '<div class="bandbox"><div class="bandw">'+bandSVG()+inn+'</div><div class="ticks">'+[0,3,6,9,12,15,18,21,24].map(function(x){return '<span style="left:'+x/24*100+'%">'+(x===0||x===24?'밤 12':(x===12?'낮 12':(x%12)))+'</span>';}).join('')+'<b style="left:25%">오전</b><b style="left:75%">오후</b></div></div>';};
   if(h===2){
     ask('<b>8시</b>를 눌러요. 하루에 8시는 두 번 있어요!','하늘색이 어떻게 다른지 봐요.');
@@ -2492,10 +2584,10 @@ ACTS.a16={t:'하루에 두 번 오는 8시',d:'아침 8시와 저녁 8시',ic:'m
     return;
   }
   if(h===1){
-    var q=[{k:'morning',am:1},{k:'sleep',am:0},{k:'school',am:1}][i];
-    ask(NM[q.k]+'. <b>아침 8시</b>일까요, <b>저녁 8시</b>일까요?','하늘을 보고 골라요.');
-    g.innerHTML='<div class="two"><div class="pane"><div class="scene">'+P(q.k)+'<b>8시 · '+NM[q.k]+'</b></div></div><div class="pane" id="x1"></div></div>';
-    choose($('x1'),[1,0].map(function(a){return {h:'<span class="skyw">'+skySVG(a?8:20)+'</span><b class="t">'+(a?'아침 8시':'저녁 8시')+'</b>',ok:a===q.am,why:a?'아침에는 해가 떠 있어요. 다시 봐요.':'저녁에는 밖이 깜깜해요. 다시 봐요.',say:(a?'아침':'저녁')+' 8시! '+NM[q.k]};}),{cols:1});return;
+    var q=[{k:'morning',am:1},{k:'sleep',am:0},{k:'school',am:1},{k:'bath',am:0},{k:'clothes',am:1},{k:'book',am:0},{k:'brush',am:1,t:'일어나서 이를 닦아요'},{k:'homework',am:0},{k:'wake',am:1},{k:'music',am:0,t:'저녁을 먹고 노래를 해요'}][i%10],qt=q.t||NM[q.k];
+    ask(qt+'. <b>아침 8시</b>일까요, <b>저녁 8시</b>일까요?','하늘을 보고 골라요.');
+    g.innerHTML='<div class="two"><div class="pane"><div class="scene">'+P(q.k)+'<b>8시 · '+qt+'</b></div></div><div class="pane" id="x1"></div></div>';
+    choose($('x1'),[1,0].map(function(a){return {h:'<span class="skyw">'+skySVG(a?8:20)+'</span><b class="t">'+(a?'아침 8시':'저녁 8시')+'</b>',ok:a===q.am,why:a?'아침에는 해가 떠 있어요. 다시 봐요.':'저녁에는 밖이 깜깜해요. 다시 봐요.',say:(a?'아침':'저녁')+' 8시! '+qt};}),{cols:1});return;
   }
   var ds=pickN(DAY,3);
   ask('내 하루를 <b>시간 띠</b>에 놓아요.','하늘색과 시각을 같이 봐요.');
@@ -2503,9 +2595,10 @@ ACTS.a16={t:'하루에 두 번 오는 8시',d:'아침 8시와 저녁 8시',ic:'m
 }};
 /* 17 확인해요 + 선생님이 보는 표 */
 var CK=['숫자 채우기','시각 말하기','짝 잇기','바늘 맞추기'];
-ACTS.a17={t:'확인해요',d:'네 가지로 확인하고 표 보기',ic:'done',n:[5,5,5],run:function(i,h,g){
-  if(i===0){S.chk=[];}
-  A.ck=i;var rec=function(t){S.chk[i]={w:A.wrong,h:h,hint:!!A.hinted};good(t);};A.hinted=false;
+ACTS.a17={t:'확인해요',d:'네 가지로 확인하고 표 보기',ic:'done',n:[4,4,4],plus:1,run:function(i0,h,g){
+  if(i0===0){S.chk=[];}
+  var i=i0===A.n-1?4:i0%4;
+  A.ck=i;var rec=function(t){var c=S.chk[i]||{w:0,h:0,hint:false};S.chk[i]={w:c.w+A.wrong,h:Math.max(c.h,h),hint:c.hint||!!A.hinted};good(t);};A.hinted=false;
   if(i===0){
     var bl=h===2?[12,6]:(h===1?[12,3,6,9]:[1,4,6,9,11,12]);
     ask('빈자리에 <b>숫자</b>를 넣어요.','숫자를 누르고 자리를 눌러요.');
@@ -2523,7 +2616,7 @@ ACTS.a17={t:'확인해요',d:'네 가지로 확인하고 표 보기',ic:'done',n
   }else{
     ask('모두 끝났어요! <b>선생님이 보는 표</b>예요.','이름은 적지 않아요. 이 창을 닫으면 지워져요.');
     var er={min12:'정각을 「12분」으로 읽음',num:'긴바늘 숫자를 그대로 분으로 읽음',swap:'시와 분을 바꿔 읽음',next:'다음 시로 읽음 (11시 30분을 12시 30분)',hour:'시를 틀림',minute:'분을 틀림',both:'시와 분을 모두 틀림'},ek=Object.keys(S.err).sort(function(a,b){return S.err[b]-S.err[a];}).slice(0,3);
-    g.innerHTML='<div class="rep"><table><tr><th>확인한 것</th><th>결과</th><th>다시 한 횟수</th><th>다음에 하면 좋은 활동</th></tr>'+CK.map(function(n,k){var c=S.chk[k]||{w:0,h:0},r=c.w===0&&!c.hint&&c.h===0?0:(c.w<=1?1:2),go=['a5','a9','u5','a12'][k];return '<tr><td>'+n+'</td><td><b class="r'+r+'">'+['혼자 했어요','도움 받고 했어요','더 연습해요'][r]+'</b></td><td>'+c.w+'번</td><td><button class="pill-btn" data-act="go" data-v="'+go+'">'+itemInfo(go).t+'</button></td></tr>';}).join('')+'</table><p>자주 한 실수: '+(ek.length?ek.map(function(k){return er[k]+' '+S.err[k]+'번';}).join(' · '):'아직 없어요')+'</p></div>';
+    g.innerHTML='<div class="rep"><table><tr><th>확인한 것</th><th>결과</th><th>다시 한 횟수</th><th>다음에 하면 좋은 활동</th></tr>'+CK.map(function(n,k){var c=S.chk[k];if(!c)return '';var r=c.w===0&&!c.hint&&c.h===0?0:(c.w<=1?1:2),go=['a5','a9','u5','a12'][k];return '<tr><td>'+n+'</td><td><b class="r'+r+'">'+['혼자 했어요','도움 받고 했어요','더 연습해요'][r]+'</b></td><td>'+c.w+'번</td><td><button class="pill-btn" data-act="go" data-v="'+go+'">'+itemInfo(go).t+'</button></td></tr>';}).join('')+'</table><p>자주 한 실수: '+(ek.length?ek.map(function(k){return er[k]+' '+S.err[k]+'번';}).join(' · '):'아직 없어요')+'</p></div>';
     A.done=false;good('끝까지 해냈어요!');
   }
 }};
@@ -2534,13 +2627,13 @@ ACTS.a19={t:'얼마나 지났을까?',d:'1시간은 60분',ic:'hourglass',n:[4,4
     g.innerHTML='<div class="dialbox"><div class="clock-box">'+clockSVG({h:3,m:0,labels:true,ring:true,sector:true})+'</div><div class="dial-b"><button class="btn blue" id="go">'+IC.play+'<span>한 바퀴 돌리기</span></button></div></div>';
     var st=false;$('go').addEventListener('click',function(){if(st)return;st=true;tween(6000,function(k){var m=k*60;updateClockLive(g.querySelector('svg.clock'),m>=60?4:3,m%60,{sector:true,mArc:true});},function(){good('긴바늘 한 바퀴는 60분, 1시간이에요!');});});A.hint=function(){$('go').classList.add('hintring');};return;
   }
-  if(h===2){
+  if(h===2&&i===1){
     ask('<b>1분</b>을 직접 기다려 봐요.','빨간 부분이 다 없어지면 1분이에요.');
     timerUI(g,[60],function(){good('1분이 지났어요!');});return;
   }
-  var d=[0,5,10,30][h===1?i:1+Math.floor(A.r()*3)],H=1+Math.floor(A.r()*11),M=L.pick(A.r,d===30?[0,10,20]:[0,10,20,30]);
+  var d=h?[30,5,10][i%3]:[5,10,30][Math.floor(A.r()*3)],H=1+Math.floor(A.r()*11),M=L.pick(A.r,d===30?[0,10,20]:[0,10,20,30]);
   var two=function(end){return '<div class="two"><div class="pane"><b class="t">시작 '+L.say(H,M)+'</b><div class="clock-box">'+clockSVG({h:H,m:M,ring:true})+'</div></div><div class="pane">'+(end?'<b class="t">끝 '+L.say(H,M+d)+'</b><div class="clock-box">'+clockSVG({h:H,m:M+d,ring:true}).replace('<g data-part="ghostLayer"','<path d="'+sectorPath(158,M*6,(M+d)*6)+'" fill="#F59E0B" opacity=".45"/><g data-part="ghostLayer"')+'</div>':'<b class="t">'+d+'분이 지났어요</b><div id="x1" class="pane"></div>')+'</div></div>';};
-  if(h===1){
+  if(h){
     ask('시작에서 끝까지 <b>몇 분</b> 지났을까요?','긴바늘이 지나간 노란 곳을 봐요.');
     g.innerHTML='<div class="col">'+two(1)+'<div id="x2"></div></div>';
     choose($('x2'),[5,10,30].map(function(n){return {h:'<b class="t">'+n+'분</b>',ok:n===d,say:n+'분이 지났어요!',why:'노란 곳의 숫자 칸을 5씩 세어 봐요.'};}));
@@ -2550,7 +2643,7 @@ ACTS.a19={t:'얼마나 지났을까?',d:'1시간은 60분',ic:'hourglass',n:[4,4
   }
 }};
 /* 20 내 하루에 시각 붙이기 */
-ACTS.a20={t:'오늘 할 일 계획',d:'할 일에 시각 붙이기',ic:'week',n:[1,1,1],run:function(i,h,g){
+ACTS.a20={t:'오늘 할 일 계획',d:'할 일에 시각 붙이기',ic:'week',n:[1,1,1],long:1,run:function(i,h,g){
   var all=['homework','exercise','book','play','bath','music'],need=h===2?1:3,plan=[],sel=[];
   ask('오늘 할 일을 <b>'+(need===1?'하나':'세 가지')+'</b> 골라요.','무엇을 골라도 좋아요.');
   g.innerHTML='<div class="cho-g" style="--c:3">'+all.map(function(k){return '<button class="cho" data-k="'+k+'">'+picCard(k)+'</button>';}).join('')+'</div>';A.hint=function(){note('마음에 드는 그림을 눌러요.',true);};
@@ -2573,7 +2666,7 @@ ACTS.a20={t:'오늘 할 일 계획',d:'할 일에 시각 붙이기',ic:'week',n:
 }};
 /* 22 오전·오후 카드 뒤집기 */
 var APC=[{k:'wake',h:7},{k:'morning',h:8},{k:'school',h:9},{k:'home',h:15},{k:'play',h:16},{k:'dinner',h:18}];
-ACTS.a22={t:'오전과 오후',d:'카드를 뒤집어 나누기',ic:'cards',team:1,n:[4,1,1],run:function(i,h,g){
+ACTS.a22={t:'오전과 오후',d:'카드를 뒤집어 나누기',ic:'cards',team:1,n:[4,1,1],long:1,run:function(i,h,g){
   if(h===0){
     var am=i%2===0,o=pickN(APC.filter(function(c){return c.h<12===am;}),1).concat(pickN(APC.filter(function(c){return c.h<12!==am;}),2));
     ask('<b>'+(am?'오전':'오후')+'</b>에 하는 일을 골라요.','점심때 앞은 오전, 뒤는 오후예요.');
@@ -2593,6 +2686,7 @@ ACTS.a22={t:'오전과 오후',d:'카드를 뒤집어 나누기',ic:'cards',team
 }};
 /* 23 그림으로 나의 하루 */
 ACTS.a23={t:'그림으로 나의 하루',d:'하는 일과 시각 잇기',ic:'wake',n:[3,1,1],run:function(i,h,g){
+  var h0=h;if(h===2&&i%5)h=1;
   var lab=function(d){return apSay(d.h);};
   if(h===2){
     ask('그림을 하나씩 눌러요. <b>시계</b>가 움직여요!','하루에 하는 일이 차례대로 있어요.');
@@ -2602,16 +2696,18 @@ ACTS.a23={t:'그림으로 나의 하루',d:'하는 일과 시각 잇기',ic:'wak
     on(g,'.cho',function(b,k){if(busy||A.done)return;busy=true;var d=DAY[k],f=now,t=d.h*60;while(t<f)t+=720;b.classList.remove('hintring');speak(NM[d.k]);tween(1300,function(z){var v=f+(t-f)*z;updateClockLive(sv,Math.floor(v/60)%12||12,v%60,{sector:true});},function(){now=t%720;busy=false;seen[k]=1;b.classList.add('right');$('lt').textContent=lab(d);if(Object.keys(seen).length===6)good('하루를 모두 봤어요!',ap(d.h)+' '+hs(d.h)+'. 하루를 모두 봤어요!');else speak(ap(d.h)+' '+hs(d.h));});});return;
   }
   if(h===1){
-    var hole=pickN([0,1,2,3,4,5],3);
+    var hole=pickN([0,1,2,3,4,5],h0===2?1:2+i%3);
     ask('빈칸에 알맞은 <b>그림</b>을 놓아요.','시각과 하늘을 같이 봐요.');
     place(g,{cls:'six',cols:6,slots:DAY.map(function(d,k){return {h:'<span class="skyw">'+skySVG(d.h)+'</span>'+clk(d.h,0)+'<b>'+lab(d)+'</b>',ok:[d.k],fill:hole.indexOf(k)<0?'<span>'+picCard(d.k)+'</span>':''};}),cards:hole.map(function(k){return {id:DAY[k].k,h:picCard(DAY[k].k),say:NM[DAY[k].k]};}),why:function(c){return NM[c.id]+'. 오전일까요, 오후일까요? 하늘을 봐요.';},done:function(){good('나의 하루를 완성했어요!');}});return;
   }
-  var d=pickN(DAY,6)[i];ask(NM[d.k]+'. 시계를 <b>'+lab(d)+'</b>에 맞춰요.','바늘을 돌려요.');
+  var d=L.shuffle(L.rng(S.seedN),DAY)[i%6];ask(NM[d.k]+'. 시계를 <b>'+lab(d)+'</b>에 맞춰요.','바늘을 돌려요.');
   g.innerHTML='<div class="two"><div class="pane"><div class="scene">'+P(d.k)+'<b>'+NM[d.k]+'</b></div></div><div class="pane" id="x1"></div></div>';dial($('x1'),{h:d.h%12===3?10:3,m:0,th:L.norm12(d.h),tm:0,step:30,done:function(){good(ap(d.h)+' '+hs(d.h)+', '+NM[d.k]+'!');}});
 }};
 /* 24 지금 할 일, 다음 할 일 */
 var TT=[{k:'book',t:'국어',h:9},{k:'ball',t:'체육',h:10},{k:'math',t:'수학',h:11},{k:'lunch',t:'점심',h:12}];
+var TTS=[TT,[{k:'music',t:'음악',h:9},{k:'book',t:'국어',h:10},{k:'exercise',t:'체육',h:11},{k:'lunch',t:'점심',h:12}],[{k:'math',t:'수학',h:9},{k:'puzzle',t:'놀이',h:10},{k:'music',t:'음악',h:11},{k:'lunch',t:'점심',h:12}]];
 ACTS.a24={t:'지금 할 일, 다음 할 일',d:'끝난 카드 떼기',ic:'bell',n:[3,3,3],run:function(i,h,g){
+  var TT=TTS[Math.floor(i/3)%3];i%=3;
   var now=TT[i],nx=TT[i+1],row=function(){return '<div class="ttw">'+TT.map(function(c,k){return '<button class="tt'+(k<i?' off':(k===i?' now':''))+'" data-k="'+k+'"><i>'+(k<i?'끝':(k===i?'지금':(k===i+1?'다음':'')))+'</i>'+P(c.k)+'<b>'+c.t+'</b><small>'+c.h+'시</small></button>';}).join('')+'</div>';};
   g.innerHTML='<div class="col">'+row()+'<div class="two"><div class="pane"><div class="clock-box">'+clockSVG({h:now.h,m:0,sector:true})+'</div></div><div class="pane" id="x1"></div></div></div>';
   var sv=g.querySelector('svg.clock'),rang=false,E=g.querySelectorAll('.tt');
@@ -2630,6 +2726,7 @@ ACTS.a24={t:'지금 할 일, 다음 할 일',d:'끝난 카드 떼기',ic:'bell',
 /* 25 하루 돌림판 */
 var GR={wake:'안녕히 주무셨어요?',school:'다녀오겠습니다.',lunch:'잘 먹겠습니다.',home:'다녀왔습니다.',dinner:'잘 먹었습니다.',sleep:'안녕히 주무세요.'};
 ACTS.a25={t:'하루 돌림판',d:'돌려서 하루를 만나요',ic:'park',n:[4,3,1],run:function(i,h,g){
+  if(h===2&&i%5)h=1;
   var col=['#FFF1CC','#E2F0FF','#DFF7E8','#FFE9D6','#FFE0E4','#D9DDF7'],rot=0,seen={},busy=false,ord=L.shuffle(L.rng(S.seedN),[0,1,2,3,4,5]),want=ord[i%6];
   if(h===0){
     var d=DAY[want];ask('이때 하는 <b>인사말</b>을 골라요.',NM[d.k]);var ot=['wake','school','home','sleep',d.k==='lunch'||d.k==='dinner'?'':'lunch'].filter(function(k){return k&&k!==d.k;});
@@ -2656,7 +2753,7 @@ ACTS.a25={t:'하루 돌림판',d:'돌려서 하루를 만나요',ic:'park',n:[4,
 }};
 /* 26 달라진 하루 */
 ACTS.a26={t:'달라진 하루',d:'바뀐 일 미리 알기',ic:'party',n:[2,2,2],run:function(i,h,g){
-  var bs=[{k:'book',t:'국어'},{k:'math',t:'수학'},{k:'music',t:'음악'},{k:'lunch',t:'점심'}],ch=i%2?{at:2,k:'ball',t:'체육'}:{at:1,k:'party',t:'방학식'},o=bs[ch.at];
+  var bs=[{k:'book',t:'국어'},{k:'math',t:'수학'},{k:'music',t:'음악'},{k:'lunch',t:'점심'}],ch=[{at:1,k:'party',t:'방학식'},{at:2,k:'ball',t:'체육'},{at:0,k:'exercise',t:'체조'},{at:1,k:'puzzle',t:'놀이'},{at:2,k:'movie',t:'영화 보기'},{at:0,k:'bus',t:'현장 학습'},{at:1,k:'ball',t:'공놀이'},{at:2,k:'puppet',t:'인형극'},{at:0,k:'party',t:'생일잔치'},{at:1,k:'plant',t:'화분 가꾸기'}][i%10],o=bs[ch.at];
   var row=function(c,cls){return '<div class="ttw '+cls+'"><em>'+(cls==='yes'?'늘 하던 날':'오늘')+'</em>'+bs.map(function(b,k){var z=c&&k===ch.at?ch:b;return '<button class="tt" data-k="'+k+'">'+P(z.k)+'<b>'+z.t+'</b><small>'+(k===3?'':(k+1)+'교시')+'</small></button>';}).join('')+'</div>';};
   g.innerHTML='<div class="col">'+row(0,'yes')+row(1,'today')+'<div id="x1"></div></div>';
   var T=g.querySelectorAll('.today .tt'),say=o.t+' 대신 '+jo(ch.t,'을','를')+' 해요. 나머지는 그대로예요.';
@@ -2668,22 +2765,31 @@ ACTS.a26={t:'달라진 하루',d:'바뀐 일 미리 알기',ic:'party',n:[2,2,2]
   if(h===2){T[ch.at].classList.add('hintring');ask('오늘은 <b>하나가 바뀌었어요.</b> 반짝이는 카드를 눌러요.','늘 하던 날과 오늘을 견줘 봐요.');}
   else if(h===1)ask('오늘 <b>바뀐 카드</b>를 찾아 눌러요.','위와 아래를 견줘 봐요.');
   else{ask('무엇이 바뀌었나요? <b>알맞은 말</b>을 골라요.','위와 아래를 견줘 봐요.');
-    choose($('x1'),L.shuffle(A.r,[[say.split('.')[0]+'.',1],[bs[0].t+' 대신 '+jo(ch.t,'을','를')+' 해요.'],['바뀐 것이 없어요.']]).map(function(s){return {h:'<b class="t">'+s[0]+'</b>',ok:s[1],why:'위와 아래 카드를 하나씩 견줘 봐요.'};}),{done:function(){chimeOk();mood();}});return;}
+    choose($('x1'),L.shuffle(A.r,[[say.split('.')[0]+'.',1],[bs[(ch.at+1)%3].t+' 대신 '+jo(ch.t,'을','를')+' 해요.'],['바뀐 것이 없어요.']]).map(function(s){return {h:'<b class="t">'+s[0]+'</b>',ok:s[1],why:'위와 아래 카드를 하나씩 견줘 봐요.'};}),{done:function(){chimeOk();mood();}});return;}
   var dn=false;A.hint=function(){T[ch.at].classList.add('hintring');};
   on(g,'.today .tt',function(b,k){if(dn)return;if(+k===ch.at){dn=true;b.classList.remove('hintring');chimeOk();mood();}else bad('이 카드는 그대로예요. 다시 찾아봐요.');});
 }};
 /* 27 모두 시계 */
-ACTS.a27={t:'모양은 달라도 모두 시계',d:'시계 상자에 모으기',ic:'watch',n:[2,1,1],run:function(i,h,g){
-  if(i===1){ask('이것들은 <b>왜</b> 모두 시계일까요?','까닭을 골라요.');g.innerHTML='<div class="col"><div class="rowp">'+['wallclock','watch','digiclock','phone'].map(function(k){return P(k);}).join('')+'</div><div id="x1"></div></div>';choose($('x1'),L.shuffle(A.r,[{h:'<b class="t">시각을 알려 줘요</b>',ok:1,say:'맞아요. 시각을 알려 주면 모두 시계예요!'},{h:'<b class="t">모두 동그래요</b>',why:'네모난 시계도 있어요. 다시 생각해 봐요.'},{h:'<b class="t">모두 빨간색이에요</b>',why:'색은 서로 달라요. 다시 생각해 봐요.'}]));return;}
-  if(h===2){
+/* s 바늘·전자 나누기(카드 수) · b 시계만 담기(시계 수) · w 까닭 */
+var A27P={2:['s 2','s 4','s 4','s 4','s 6','s 4','b 3','s 6','s 4','s 6'],1:['s 4','b 3','s 6','b 4','w','s 6','b 4','s 6','b 4','s 8'],0:['s 6','s 8','b 4','s 8','w','s 8','b 5','s 8','b 5','s 8']};
+ACTS.a27={t:'모양은 달라도 모두 시계',d:'진짜 시계를 종류끼리 모으기',ic:'@al1',n:[5,5,5],run:function(i,h,g){
+  var pl=A27P[h][i%10].split(' '),t=pl[0],n=+pl[1],R=L.rng(S.seedN+27),EX={w2:1,d1:1};
+  var an=L.shuffle(R,phoKeys('a').filter(function(k){return !EX[k];})),di=L.shuffle(R,phoKeys('d').filter(function(k){return !EX[k];})),pickW=function(l,c){var o=[];for(var z=0;z<c;z++)o.push(l[(i*3+z)%l.length]);return o;};
+  var card=function(k){return {id:k,h:phoCard(k),put:photo(k),say:PHO[k].t};};
+  if(t==='w'){ask('이것들은 <b>왜</b> 모두 시계일까요?','까닭을 골라요.');g.innerHTML='<div class="col phow"><div class="rowp">'+['w2','h1','d3','dp1'].map(photo).join('')+'</div><div id="x1"></div></div>';choose($('x1'),L.shuffle(A.r,[{h:'<b class="t">시각을 알려 줘요</b>',ok:1,say:'맞아요. 시각을 알려 주면 모두 시계예요!'},{h:'<b class="t">모두 동그래요</b>',why:'네모난 시계도 있어요. 다시 생각해 봐요.'},{h:'<b class="t">모두 빨간색이에요</b>',why:'색은 서로 달라요. 다시 생각해 봐요.'}]));return;}
+  if(t==='s'){
+    var a=pickW(an,n/2),d=pickW(di,n/2);
     ask('<b>같은 종류</b>끼리 모아요.','바늘이 있나요, 숫자만 있나요?');
-    place(g,{cls:'bins',slots:[{h:P('wallclock')+'<b>바늘 시계</b>',ok:['alarm','watch','wallclock'],many:true},{h:P('digiclock')+'<b>전자시계</b>',ok:['digiclock','phone'],many:true}],cards:L.shuffle(A.r,['alarm','watch','phone','digiclock']).map(function(k){return {id:k,h:picCard(k,CLN[k]),put:P(k),say:CLN[k]};}),why:function(c){return c.id==='phone'||c.id==='digiclock'?'바늘이 없고 숫자만 있어요. 전자시계예요.':'바늘이 있어요. 바늘 시계예요.';},done:function(){good('모양은 달라도 모두 시계예요!');}});return;
+    place(g,{cls:'bins phob',slots:[{h:photo('w2')+'<b>바늘 시계</b>',ok:a,many:true},{h:photo('d1')+'<b>전자시계</b>',ok:d,many:true}],cards:L.shuffle(A.r,a.concat(d)).map(card),why:function(c){return PHO[c.id].g==='d'?'바늘이 없고 숫자만 있어요. 전자시계예요.':'바늘이 있어요. 바늘 시계예요.';},done:function(){good('모양은 달라도 모두 시계예요!');}});return;
   }
+  var cs=pickW(an,Math.ceil(n/2)).concat(pickW(di,Math.floor(n/2))),ot=[['n3','n2','n8'],['n6','n4','n12'],['n5','n13','n1'],['n7','n10','n11']][i%4];
   ask('<b>시계만</b> 골라 상자에 담아요.','시각을 알려 주는 것을 찾아요.');
-  place(g,{cls:'bins one',extra:3,slots:[{h:'<b>시계 상자</b>',ok:['wallclock','watch','digiclock','phone','alarm'],many:true}],cards:L.shuffle(A.r,['wallclock','watch','digiclock','phone','cup','apple','shoes']).map(function(k){return {id:k,h:picCard(k,CLN[k]),put:P(k),say:CLN[k]};}),why:function(c){return jo(CLN[c.id],'은','는')+' 시각을 알려 주지 않아요.';},done:function(){good('시계 네 개를 모두 담았어요!');}});
+  place(g,{cls:'bins one phob',extra:3,slots:[{h:'<b>시계 상자</b>',ok:cs,many:true}],cards:L.shuffle(A.r,cs.concat(ot)).map(card),why:function(c){return jo(PHO[c.id].t,'은','는')+' 시각을 알려 주지 않아요.';},done:function(){good('시계를 모두 담았어요!');}});
 }};
 /* 28 시계추 */
 ACTS.a28={t:'시계추는 왔다 갔다',d:'추와 바늘의 움직임',ic:'pend',n:[2,1,1],run:function(i,h,g){
+  if(h&&i%2){h=0;i=(i-1)/2;}
+  i%=2;
   var big='<svg class="pic big" viewBox="0 0 100 100" id="pb">'+pendBig(3,0)+'<rect id="pt" x="32" y="48" width="36" height="42" fill="transparent"/></svg>';
   if(h===0){
     ask(i===0?'<b>왔다 갔다</b> 하는 것은 무엇일까요?':'<b>빙글빙글</b> 도는 것은 무엇일까요?','시계를 잘 봐요.');
@@ -2696,7 +2802,7 @@ ACTS.a28={t:'시계추는 왔다 갔다',d:'추와 바늘의 움직임',ic:'pend
 }};
 /* 29 똑딱 소리 맞추기: 소리는 새로 만들었어요 */
 function tock(k){tone(k%2?620:900,0,.09,.13,'triangle');tone(k%2?310:450,0,.05,.07,'square');}
-ACTS.a29={t:'똑딱 소리 맞추기',d:'같은 빠르기로 톡톡',ic:'music',n:[1,1,1],run:function(i,h,g){
+ACTS.a29={t:'똑딱 소리 맞추기',d:'같은 빠르기로 톡톡',ic:'music',n:[1,1,1],long:1,run:function(i,h,g){
   ask(h===2?'동그라미를 눌러요. <b>똑딱</b> 소리가 나요!':(h===1?'<b>불이 들어온 곳</b>을 눌러요.':'소리만 듣고 <b>똑딱</b>에 맞춰 눌러요.'),'틀려도 멈추지 않아요. 여덟 번 눌러요.');
   g.innerHTML='<div class="col"><div class="beat">'+[0,1,2,3].map(function(k){return '<button data-k="'+k+'">'+(k%2?'딱':'똑')+'</button>';}).join('')+'</div><div class="bcount" id="bc"></div></div>';
   var E=g.querySelectorAll('.beat button'),b=-1,n=0,hit=false,draw=function(){$('bc').innerHTML='★'.repeat(n)+'☆'.repeat(8-n);};draw();
@@ -2706,7 +2812,7 @@ ACTS.a29={t:'똑딱 소리 맞추기',d:'같은 빠르기로 톡톡',ic:'music',
 }};
 /* 30 크고 또렷한 시계 */
 ACTS.a30={t:'크고 또렷한 시계',d:'위 12, 오른쪽 3, 아래 6, 왼쪽 9',ic:'bear',n:[4,4,4],run:function(i,h,g){
-  var Q=[{n:12,t:'위쪽'},{n:3,t:'오른쪽'},{n:6,t:'아래쪽'},{n:9,t:'왼쪽'}],q=(h===2?Q:L.shuffle(L.rng(S.seedN),Q))[i],bs={12:[50,7],3:[93,50],6:[50,93],9:[7,50]};
+  var Q=[{n:12,t:'위쪽'},{n:3,t:'오른쪽'},{n:6,t:'아래쪽'},{n:9,t:'왼쪽'}],q=(h===2?Q:L.shuffle(L.rng(S.seedN+Math.floor(i/4)),Q))[i%4],bs={12:[50,7],3:[93,50],6:[50,93],9:[7,50]};
   var sp=function(n){return '<span class="bearp" style="left:'+bs[n][0]+'%;top:'+bs[n][1]+'%">'+P('bear')+'</span>';};
   if(h===2)ask('<b>곰</b>을 눌러요. 어느 쪽에 있나요?','곰의 자리를 소리로 들어요.');
   else if(h===1)ask('곰이 있는 쪽의 <b>숫자</b>를 눌러요.','12, 3, 6, 9 가운데 하나예요.');
@@ -2719,7 +2825,8 @@ ACTS.a30={t:'크고 또렷한 시계',d:'위 12, 오른쪽 3, 아래 6, 왼쪽 9
 }};
 /* 31 해의 자리와 시각 */
 ACTS.a31={t:'해의 자리와 시각',d:'아침 해는 낮고, 낮 해는 높아요',ic:'sun',n:[3,3,2],run:function(i,h,g){
-  var Q=[{h:7,t:'아침 7시',s:'아침 해는 낮고 붉어요.'},{h:12,t:'낮 12시',s:'낮 해는 높고 환해요.'},{h:18,t:'저녁 6시',s:'저녁 해는 다시 낮아져요.'}],q=(h===2?Q:L.shuffle(L.rng(S.seedN),Q))[i%3],se=h===2&&i===1?'winter':'mid';
+  if(h===2&&i>1)h=0;
+  var Q=[{h:7,t:'아침 7시',s:'아침 해는 낮고 붉어요.'},{h:12,t:'낮 12시',s:'낮 해는 높고 환해요.'},{h:18,t:'저녁 6시',s:'저녁 해는 다시 낮아져요.'}],q=(h===2?Q:L.shuffle(L.rng(S.seedN+Math.floor(i/3)),Q))[i%3],se=h===2&&i===1?'winter':'mid';
   if(h===0){ask('<b>'+q.t+'</b>의 해는 어디에 있을까요?','해가 높은지 낮은지, 어느 쪽인지 봐요.');
     choose(g,L.shuffle(A.r,Q).map(function(x){return {h:'<span class="skyw">'+skySVG(x.h)+'</span>',ok:x===q,say:q.t+'! '+q.s,why:'여기는 '+x.t+'예요. '+x.s};}),{cls:'skyc'});return;}
   g.innerHTML='<div class="two w21"><div class="pane"><div class="bigsky" id="sk" style="touch-action:none">'+skySVG(h===2?6:9.5,se)+'<b class="sky-t" id="skT"></b></div></div><div class="pane"><div class="clock-box">'+clockSVG({h:6,m:0,sector:true})+'</div>'+(h===2?'<button class="btn blue" id="go">'+IC.play+'<span>해 움직이기</span></button>':'<button class="btn green" id="go">'+IC.check+'<span>여기예요</span></button>')+'</div></div>';
@@ -2737,8 +2844,8 @@ ACTS.a31={t:'해의 자리와 시각',d:'아침 해는 낮고, 낮 해는 높아
   A.hint=function(){note(q.s+' '+(now<q.h?'오른쪽으로 옮겨요.':'왼쪽으로 옮겨요.'),true);};
 }};
 /* 32 해시계 */
-ACTS.a32={t:'그림자로 때를 아는 해시계',d:'옛날 사람들의 시계',ic:'sundial',n:[2,1,1],run:function(i,h,g){
-  if(h===0){var old=i===0;ask('<b>'+(old?'옛날':'요즘')+' 사람들</b>이 쓰는 시계는 무엇일까요?','그림을 골라요.');choose(g,L.shuffle(A.r,[{h:picCard('sundial','해시계'),ok:old,say:'옛날에는 해시계의 그림자로 때를 알았어요.',why:'해시계는 옛날 시계예요.'},{h:picCard('phone','휴대전화'),ok:!old,say:'요즘에는 휴대전화로도 시각을 봐요.',why:'휴대전화는 요즘 시계예요.'},{h:picCard('cup','컵'),why:'컵은 시계가 아니에요.'}]));return;}
+ACTS.a32={t:'그림자로 때를 아는 해시계',d:'옛날 사람들의 시계',ic:'@sd1',n:[2,1,1],run:function(i,h,g){
+  if(h===0||i%2){var old=(h?(i-1)/2:i)%2===0;ask('<b>'+(old?'옛날':'요즘')+' 사람들</b>이 쓰는 시계는 무엇일까요?','그림을 골라요.');choose(g,L.shuffle(A.r,[{h:phoCard('sd1'),ok:old,say:'옛날에는 해시계의 그림자로 때를 알았어요.',why:'해시계는 옛날 시계예요.'},{h:photo('dp1')+'<span class="cap">휴대전화</span>',ok:!old,say:'요즘에는 휴대전화로도 시각을 봐요.',why:'휴대전화는 요즘 시계예요.'},{h:phoCard('n3'),why:'컵은 시계가 아니에요.'}]));return;}
   var Q=[[8,'아침 8시'],[12,'낮 12시'],[16,'오후 4시']],seen={},now=8;
   ask(h===2?'<b>해</b>를 눌러요. 그림자가 움직여요!':'해를 옮겨서 <b>세 때</b>의 그림자를 찾아요.',h===2?'해 세 개를 차례대로 눌러요.':'아침, 낮, 오후를 모두 찾아요.');
   function xy(v){var p=(v-6)/12;return [60+p*680,150-Math.sin(p*Math.PI)*110];}
@@ -2766,7 +2873,7 @@ ACTS.a33={t:'비는 몇 시에 올까?',d:'연습용 날씨에서 비 찾기',ic
 }};
 /* 34 약속 읽고 맞추기 */
 ACTS.a34={t:'약속을 읽고 시계 맞추기',d:'말풍선에서 시각 찾기',ic:'talk',n:[3,3,2],run:function(i,h,g){
-  var t=someTime(),pl=L.shuffle(L.rng(S.seedN),[['운동장','공놀이','ball'],['도서관','책 읽기','book'],['놀이터','미끄럼틀','play'],['버스 정류장','버스 타기','bus']])[i],ts=L.say(t.h,t.m),m=function(x){return h===2?'<mark>'+x+'</mark>':x;};
+  var t=someTime(),pl=L.shuffle(L.rng(S.seedN),[['운동장','공놀이','ball'],['도서관','책 읽기','book'],['놀이터','미끄럼틀','play'],['버스 정류장','버스 타기','bus'],['음악실','노래','music'],['체육관','줄넘기','exercise'],['극장','영화 보기','movie'],['교실','퍼즐 맞추기','puzzle'],['공원','산책','park'],['미술실','그림 그리기','homework']])[i%10],ts=L.say(t.h,t.m),m=function(x){return h===2?'<mark>'+x+'</mark>':x;};
   ask('두 친구가 <b>몇 시</b>에 만나기로 했나요?','말풍선을 누르면 다시 들려요.');
   g.innerHTML='<div class="two"><div class="pane chat"><button class="bub l" data-k="0"><svg class="pic" viewBox="0 0 100 100">'+gHead(50,46,30,1)+'</svg><span>내일 '+pl[0]+'에서 '+pl[1]+' 할래?</span></button><button class="bub r" data-k="1"><span>좋아! '+m(ts)+'에 '+pl[0]+'에서 만나자.</span><svg class="pic" viewBox="0 0 100 100">'+gHead(50,46,30,1)+gR(28,14,44,12,6,'#7C3AED')+'</svg></button></div><div class="pane" id="x1"></div></div>';
   var lines=['내일 '+pl[0]+'에서 '+pl[1]+' 할래?','좋아! '+hs(t.h,t.m)+'에 '+pl[0]+'에서 만나자.'];on(g,'.bub',function(b,k){speak(lines[k]);});A.say=lines.join(' ')+' 몇 시에 만날까요?';speak(A.say);
@@ -2789,13 +2896,13 @@ function timerUI(g,opts,done){
   }
   menu();
 }
-ACTS.a35={t:'1분, 2분, 3분은 얼마나 길까?',d:'남은 시간이 눈에 보여요',ic:'hourglass',n:[1,1,1],run:function(i,h,g){
+ACTS.a35={t:'1분, 2분, 3분은 얼마나 길까?',d:'남은 시간이 눈에 보여요',ic:'hourglass',n:[1,1,1],long:1,run:function(i,h,g){
   ask(h===2?'<b>1분</b> 동안 함께 지켜봐요.':(h===1?'<b>1분</b> 도전을 해요!':'<b>2분</b>이나 <b>3분</b>에 도전해요!'),'빨간 부분이 줄어들어요. 다 없어지면 종이 울려요.');
   timerUI(g,h===0?[120,180,60]:[60],function(s){good(s/60+'분이 지났어요! 끝까지 해냈어요.');});
 }};
 /* 36 알람이 울리면 */
-ACTS.a36={t:'알람이 울리면 약속한 일',d:'멈추고, 끄고, 약속한 일',ic:'alarm',cfg:1,n:[3,3,2],run:function(i,h,g){
-  var Q=L.shuffle(L.rng(S.seedN),[{k:'wake',h:7,m:0},{k:'lunch',h:12,m:0},{k:'brush',h:12,m:30},{k:'sleep',h:9,m:0}]),q=Q[i],rung=false;
+ACTS.a36={t:'알람이 울리면 약속한 일',d:'멈추고, 끄고, 약속한 일',ic:'@al3',cfg:1,n:[3,3,2],run:function(i,h,g){
+  var Q=L.shuffle(L.rng(S.seedN),[{k:'wake',h:7,m:0},{k:'lunch',h:12,m:0},{k:'brush',h:12,m:30},{k:'sleep',h:9,m:0},{k:'school',h:8,m:0},{k:'homework',h:4,m:0},{k:'bath',h:8,m:30},{k:'exercise',h:5,m:0},{k:'dinner',h:6,m:0},{k:'book',h:7,m:30}]),q=Q[i%10],rung=false;
   function ringUI(){
     ask('<b>약속:</b> 알람이 울리면 '+NM[q.k]+'.','먼저 「알람 울리기」를 눌러요.');
     g.innerHTML='<div class="two"><div class="pane"><div class="scene" id="al">'+P('alarm',q.h,q.m)+'<b>'+L.say(q.h,q.m)+'</b></div><div class="dial-b"><button class="btn blue" id="go">'+IC.play+'<span>알람 울리기</span></button></div></div><div class="pane" id="x1"><div class="scene sm">'+P(q.k)+'<b>약속: '+NM[q.k]+'</b></div></div></div>';
@@ -2817,7 +2924,7 @@ ACTS.a36={t:'알람이 울리면 약속한 일',d:'멈추고, 끄고, 약속한 
 ACTS.a37={t:'화장실 가는 시각',d:'때를 정해서 다녀와요',ic:'toilet',cfg:1,n:[3,2,2],run:function(i,h,g){
   var W=S.cfg.toilet,q=W[i%W.length];
   if(h===0){
-    var yes=i!==1,t=yes?W[i===0?0:1]:{h:L.norm12(q.h+1),m:q.m};ask('시계를 봐요. <b>화장실 갈 시간</b>일까요?','화장실 시각: '+W.map(function(w){return w.n+' '+L.say(w.h,w.m);}).join(' · '));
+    var yes=i%2===0,t=yes?W[(i/2)%2]:{h:L.norm12(q.h+1),m:q.m};ask('시계를 봐요. <b>화장실 갈 시간</b>일까요?','화장실 시각: '+W.map(function(w){return w.n+' '+L.say(w.h,w.m);}).join(' · '));
     g.innerHTML='<div class="two"><div class="pane"><div class="clock-box">'+clockSVG({h:t.h,m:t.m,sector:true})+'</div>'+digitalHTML(t.h,t.m,'md')+'</div><div class="pane" id="x1"></div></div>';
     choose($('x1'),[{h:picCard('toilet','갈 시간이에요'),ok:yes,say:'화장실에 갈 시간이에요. 다녀와요!',why:'시계를 다시 봐요. 아직 그 시각이 아니에요.'},{h:picCard('no','아직이에요'),ok:!yes,say:'맞아요. 아직이에요. 그래도 급하면 언제든 말해요!',why:'시계를 다시 봐요. 정한 시각이에요.'}]);return;
   }
@@ -2835,23 +2942,29 @@ ACTS.a37={t:'화장실 가는 시각',d:'때를 정해서 다녀와요',ic:'toil
 /* 38 제때 밥 먹기 */
 ACTS.a38={t:'제때 밥 먹기',d:'아침, 점심, 저녁 시각',ic:'dinner',cfg:1,n:[3,1,1],run:function(i,h,g){
   var M=S.cfg.meal,K=['morning','lunch','dinner'],nm={morning:'아침밥',lunch:'점심밥',dinner:'저녁밥'},sk={morning:7.6,lunch:12,dinner:18.5};
-  if(h===2){
+  if(h===2&&i%5===0){
     ask('<b>밥 그림</b>을 눌러 먹는 시각을 들어요.','날마다 같은 때에 먹으면 몸이 튼튼해져요.');var seen={};
     g.innerHTML='<div class="cho-g" style="--c:3">'+K.map(function(k){return '<button class="cho" data-k="'+k+'">'+P(k)+'<span class="mcl">'+clk(12,0)+'</span><b class="t">'+nm[k]+'</b></button>';}).join('')+'</div>';
     A.hint=function(){K.some(function(k,x){if(!seen[k]){g.querySelectorAll('.cho')[x].classList.add('hintring');return true;}});};
     on(g,'.cho',function(b,k){if(seen[k]||A.done)return;seen[k]=1;var t=M[k],T=(t.h%12)*60+t.m||720;b.classList.remove('hintring');b.classList.add('right');b.querySelector('.t').textContent=nm[k]+' '+L.say(t.h,t.m);var s=nm[k]+'은 '+hs(t.h,t.m)+'에 먹어요.';tween(1300,function(z){var v=T*z;updateClockLive(b.querySelector('svg.clock'),Math.floor(v/60)%12||12,v%60,{});},function(){if(Object.keys(seen).length===3)later(1200,function(){good('하루 세 번, 제때 먹어요!');});});speak(s);note(s);});return;
   }
+  if(h===2||(h===1&&i%2)){
+    var kk=K[i%3],tt=M[kk];
+    ask('<b>'+nm[kk]+'</b>은 몇 시에 먹나요?','먹는 시각은 '+jo(L.say(tt.h,tt.m),'이에요','예요')+'. 같은 시계를 골라요.');
+    g.innerHTML='<div class="two"><div class="pane"><div class="scene">'+P(kk)+'<b>'+nm[kk]+' '+L.say(tt.h,tt.m)+'</b></div></div><div class="pane" id="x1"></div></div>';
+    choose($('x1'),L.shuffle(A.r,[tt].concat(otherTimes(tt,h===2?1:2))).map(function(z){return {h:clk(z.h,z.m),ok:z===tt,say:nm[kk]+'은 '+hs(tt.h,tt.m)+'에 먹어요!',why:jo(L.say(z.h,z.m),'이에요','예요')+'. 먹는 시각을 다시 봐요.'};}));return;
+  }
   if(h===1){
     ask('밥과 <b>먹는 시각</b>을 짝지어요.','하늘을 보면 도움이 돼요.');
     place(g,{cls:'bins days',slots:K.map(function(k){var t=M[k];return {h:skySVG(sk[k])+'<span class="mcl">'+clk(t.h,t.m)+'</span><b>'+L.say(t.h,t.m)+'</b>',ok:[k]};}),cards:pickN(K,3).map(function(k){return {id:k,h:picCard(k,nm[k]),say:nm[k],good:nm[k]+', '+hs(M[k].h,M[k].m)};}),why:function(){return '하늘을 다시 봐요. 해가 어디에 있나요?';},done:function(){good('하루 세 번, 제때 먹어요!');}});return;
   }
-  var k=K[i],t=M[k];ask(nm[k]+' 먹는 시각 <b>'+L.say(t.h,t.m)+'</b>에 맞춰요.','바늘을 돌려요.');
+  var k=K[i%3],t=M[k];ask(nm[k]+' 먹는 시각 <b>'+L.say(t.h,t.m)+'</b>에 맞춰요.','바늘을 돌려요.');
   g.innerHTML='<div class="two"><div class="pane"><div class="scene">'+P(k)+'<b>'+nm[k]+'</b></div></div><div class="pane" id="x1"></div></div>';dial($('x1'),{h:t.h===3?6:3,m:0,th:t.h,tm:t.m,step:t.m%30?10:30,done:function(){good(hs(t.h,t.m)+', '+nm[k]+' 먹을 시간이에요!');}});
 }};
 /* 39 손 씻기 30초, 이 닦기 3분 */
 var WASH={w:{t:'손 씻기',sec:30,s:[['h1','손바닥끼리 문질러요'],['h2','손등을 문질러요'],['h3','손가락 사이를 닦아요'],['h4','손가락을 모아 문질러요'],['h5','엄지손가락을 돌려 닦아요'],['h6','손끝과 손톱 밑을 닦아요']]},
   b:{t:'이 닦기',sec:180,s:[['t1','칫솔에 치약을 짜요'],['t2','앞니를 닦아요'],['t3','옆니 바깥쪽을 닦아요'],['t4','이 안쪽을 닦아요'],['t5','씹는 쪽을 닦아요'],['t6','혀를 닦고 헹궈요']]}};
-ACTS.a39={t:'손 씻기 30초, 이 닦기 3분',d:'순서대로 따라 하기',ic:'brush',n:[1,1,1],run:function(i,h,g){
+ACTS.a39={t:'손 씻기 30초, 이 닦기 3분',d:'순서대로 따라 하기',ic:'brush',n:[1,1,1],long:1,run:function(i,h,g){
   ask('무엇을 할까요? <b>하나</b>를 골라요.','남은 시간이 눈에 보여요.');
   g.innerHTML='<div class="cho-g" style="--c:2"><button class="cho" data-k="w">'+P('wash')+'<b class="t">손 씻기 30초</b></button><button class="cho" data-k="b">'+P('t1')+'<b class="t">이 닦기 3분</b></button></div>';
   A.hint=function(){note('하고 싶은 그림을 눌러요.',true);};
@@ -2924,6 +3037,11 @@ document.addEventListener('click',function(e){
     case 'talkN':openTalk(+v);break;
     case 'talkSay':sayLoud(TALK[+v][1]);b.classList.add('said');setTimeout(function(){b.classList.remove('said');},1200);break;
     case 'overX':closeOver();break;
+    case 'cred':over('<div class="ov-h"><b>사진 출처</b><button class="pill-btn" data-act="overX">닫기</button></div><div class="cred"><p>모든 사진은 <a href="https://creativecommons.org/licenses/by/2.0/deed.ko" target="_blank" rel="noopener">CC BY 2.0</a> 이에요. 필요한 곳만 자르고 크기를 줄였어요.</p>'+Object.keys(PHO).map(function(k){var q=PHO[k];return '<div>'+q.t+' · '+esc(q.by)+' · <a href="'+esc(q.u)+'" target="_blank" rel="noopener">원본</a></div>';}).join('')+'</div>');break;
+    case 'cnt':openCnt();break;
+    case 'cntV':setCnt(+v);break;
+    case 'blank':openBlank();break;
+    case 'blankV':S.blank=+v;closeOver();renderAct();break;
     case 'cfg':openCfg();break;
     case 'cfT':cfgT(v);break;
     case 'cfV':S.cfg.vol=+v;openCfg();break;
@@ -2932,7 +3050,7 @@ document.addEventListener('click',function(e){
     case 'map':stopSpeak();S.screen='map';renderMap();break;
     case 'lab':stopSpeak();S.prevScreen=S.screen;S.screen='lab';S.sel='minute';renderLab();break;
     case 'level':var lvWas=S.level;S.level=v;S.help=LVINFO[v].help;S.streak=0;S.sloppy=0;if(S.tab==='pre'||lvWas!==v)S.tab='p1';S.screen='map';renderMap();break;
-    case 'start':case 'again':S.seedN=(S.seedN*7919+Date.now()%100000)>>>0;S.round=L.makeRound(S.unit,S.level,S.seedN,{grp:S.grp,help:S.help});S.qi=0;S.stars=0;S.screen='play';renderPlay();break;
+    case 'start':case 'again':S.seedN=(S.seedN*7919+Date.now()%100000)>>>0;S.round=L.makeRound(S.unit,S.level,S.seedN,{grp:S.grp,help:S.help,n:cntN()});S.qi=0;S.stars=0;S.screen='play';renderPlay();break;
     case 'sayintro':sayLoud(unitTip(UNITS[S.unit-1]));break;
     case 'sayq':var q=curQ();if(q){var was=S.voice;S.voice=true;speak(q.say);S.voice=was;}break;
     case 'snd':S.sound=!S.sound;b.setAttribute('aria-pressed',S.sound);b.innerHTML=(S.sound?IC.sndOn:IC.sndOff)+'<span>'+(S.sound?'소리':'무음')+'</span>';break;
