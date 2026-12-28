@@ -1,6 +1,6 @@
 // 화면 시험: node test/ui.pw.js [core|act|count|set|phone|all] [출력폴더]   (playwright 가 있어야 해요)
 // 에이랩과 같은 격리 창(sandbox, allow-same-origin 없음) 안에서 사람처럼 눌러 끝까지 해 봐요. 사진도 실제로 열어 봐요.
-//  core : 6차시 × 쉬움·보통·어려움 × 도움 많이·조금·혼자
+//  core : 7차시 × 쉬움·보통·어려움 × 도움 많이·조금·혼자
 //  act  : 활동 전부 × 도움 많이·조금·혼자(힌트로 반짝이는 것을 눌러요)
 //  count: 활동 전부 × 도움 셋 × 문제 10개를 한 번씩 그려 봐요(빈 화면·화면 오류·안 열린 사진 확인), 차시도 1개·10개
 //  set  : 문제 창 안의 설정(문제 차례·답 모양·답 개수·분바늘 고정)과 힌트 켜고 끄기
@@ -12,7 +12,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const END = 'renderHome();\n})();';
 let html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 if (html.split(END).length !== 2) throw Error('시험 연결 자리가 바뀌었어요');
-html = html.replace(END, () => 'window.__t={S:S,A:A,ACTS:ACTS,L:L,startAct:startAct,goItem:goItem,renderAct:renderAct,PHO:PHO};' + END);
+html = html.replace(END, () => 'window.__t={S:S,A:A,ACTS:ACTS,L:L,startAct:startAct,goItem:goItem,renderAct:renderAct,renderMap:renderMap,PHO:PHO};' + END);
 const HOST = '<!doctype html><html><body style="margin:0"><iframe id="f" src="app.html" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads" style="border:0;width:100vw;height:100vh"></iframe></body></html>';
 const server = http.createServer((q, r) => {
   const u = q.url.split('?')[0], m = /^\/img\/clock\/([a-z0-9]+\.webp)$/.exec(u);
@@ -82,7 +82,7 @@ async function playAct(pg, fr, id, h, tag) {
   check(false, name + ' 끝까지 못 감: ' + await fr.innerText('#aq'));
 }
 async function core(pg, fr) {
-  for (const lv of ['easy', 'normal', 'hard']) for (const h of [2, 1, 0]) for (let u = 1; u <= 6; u++) {
+  for (const lv of ['easy', 'normal', 'hard']) for (const h of [2, 1, 0]) for (let u = 1; u <= 7; u++) {
     const name = `${lv} ${u}차시 도움${h}`;
     await fr.evaluate(([l, h, u]) => { const S = __t.S; S.level = l; S.help = h; S.voice = false; __t.goItem('u' + u); }, [lv, h, u]);
     await fr.click('[data-act=start]');
@@ -117,7 +117,7 @@ async function count(pg, fr, ids) {
     }, [id, h]);
     check(!r.bad.length, `${id} 도움${h} 문제 10개: ${r.bad}`); if (r.kinds < 3) console.log(`알림 ${id} 도움${h}: 서로 다른 문제 ${r.kinds}가지`);
   }
-  for (const n of [1, 10]) for (let u = 1; u <= 6; u++) {
+  for (const n of [1, 10]) for (let u = 1; u <= 7; u++) {
     const got = await fr.evaluate(([n, u]) => { const S = __t.S; S.num = n; S.level = 'easy'; S.help = 1; __t.goItem('u' + u); document.querySelector('[data-act=start]').click(); return S.round.length; }, [n, u]);
     check(got === n, `${u}차시 문제 ${n}개 (${got})`);
   }
@@ -134,7 +134,7 @@ async function setup(pg, fr, ids) {
   const rd = async (k, v) => { if (!await fr.$('#over')) await fr.click('[data-act=rd]'); await fr.click(`[data-act=rdV][data-k=${k}][data-v="${v}"]`); await adv(pg, 100); };
   const st = () => fr.evaluate(() => { const S = __t.S, q = S.round[S.qi]; return { hs: S.round.map(x => x.h).join(), n: document.querySelectorAll('.opt').length, digi: document.querySelectorAll('.opt .digi').length, type: q.type, pressed: document.querySelectorAll('#over [aria-pressed=true]').length }; });
   const S12 = '1,2,3,4,5,6,7,8,9,10,11,12';
-  for (const k of ['u2o', 'u2h', 'u3o', 'u3h', 'u4o', 'u4h']) {
+  for (const k of ['u2o', 'u2h', 'u7o', 'u7h', 'u3o', 'u3h', 'u4o', 'u4h']) {
     await open(k, 1); let s = await st(); check(s.hs === S12, k + ' 처음엔 1시부터 12시까지 ' + s.hs);
     await rd('ord', 'rand'); s = await st(); check(s.hs !== S12 && s.hs.split(',').sort((a, b) => a - b).join() === S12, k + ' 무작위 ' + s.hs);
     await rd('ord', 'mix'); s = await st(); check(s.hs.startsWith('1,2,3,4,5,6,'), k + ' 섞기 ' + s.hs);
@@ -144,6 +144,12 @@ async function setup(pg, fr, ids) {
   await rd('ans', 'digi'); let s = await st(); check(s.digi === s.n && s.n > 1, '답이 전자시계');
   for (const c of [2, 3, 4, 6]) { await rd('cnt', c); s = await st(); check(s.n === c && s.digi === c, '답 ' + c + '개 ' + s.n); check(!await fr.evaluate(() => { const p = document.querySelector('#panel').getBoundingClientRect(); return [...document.querySelectorAll('.opt .digi')].some(e => { const b = e.getBoundingClientRect(), o = e.closest('.opt').getBoundingClientRect(); return b.width > o.width || b.right > p.right + 1; }); }), '전자시계 답이 칸 안 ' + c); }
   await rd('ans', 'turn'); s = await st(); check(s.type === 'set', '답 바늘 돌리기'); await rd('ans', 'han'); s = await st(); check(s.type === 'read' && !s.digi, '답 글자');
+  // 같은 시각 찾기: 시계 개수·모양·바늘 색
+  await open('u7o', 1); const lk = () => fr.evaluate(() => { const e = [...document.querySelectorAll('.opt .lk')]; return { n: e.length, kinds: new Set(e.map(x => x.getAttribute('aria-label'))).size, red: e[0].innerHTML.includes('#FF3B5C') }; });
+  for (const c of [2, 3, 4, 6]) { await rd('cnt', c); const r = await lk(); check(r.n === c && r.kinds === c && r.red, '같은 시각 ' + JSON.stringify(r)); }
+  await rd('look', 'one'); await rd('hand', 'real'); const r1 = await lk(); check(r1.kinds === 1 && !r1.red, '한 가지 모양·검은 바늘 ' + JSON.stringify(r1));
+  // 목록 그림이 한 화면에서 겹치지 않아요
+  for (const lv of ['easy', 'normal', 'hard']) for (const t of ['pre', 'p1', 'p2', 'p3', 'more']) check(await fr.evaluate(([lv, t]) => { document.getElementById('over')?.remove(); const S = __t.S; S.level = lv; S.tab = t; S.screen = 'map'; __t.renderMap(); const a = [...document.querySelectorAll('.it')].map(e => (e.querySelector('.pic,.it-c') || e).outerHTML.replace(/ck\d+/g, '')); return new Set(a).size === a.length && a.length > 2; }, [lv, t]), `${lv} ${t} 목록 그림이 서로 달라요`);
   // 도움이 혼자로 바뀌어도 고르기 문제가 바늘 돌리기로 바뀌지 않아요
   await open('u2o', 2); await fr.evaluate(() => { __t.S.help = 0; }); await rd('cnt', 4); s = await st(); check(s.type === 'read' && s.n === 4, '도움이 바뀐 뒤 설정');
   // 분바늘 고정: 긴바늘을 끌어도 안 움직이고, 짧은바늘만으로 풀려요
@@ -154,11 +160,11 @@ async function setup(pg, fr, ids) {
   check(await fr.evaluate(solveCore) === 'ok' && await fr.evaluate(() => __t.S.answered && __t.S.cur.m === 0), '시바늘만으로 풀기');
   // 힌트 켜고 끄기: 모든 차시. 끄면 처음 화면과 같아요
   const look = () => fr.evaluate(() => { const c = document.querySelector('.workspace').cloneNode(true); c.querySelectorAll('.mascot-av,defs').forEach(e => e.remove()); return { x: c.innerHTML.replace(/ck\d+/g, 'ck').replace(/ (class|style)="[^"]*"/g, ''), t: document.getElementById('fb').textContent, v: document.querySelectorAll('.workspace .hintring,.workspace .hintglow,[data-part=hintAura],[data-part=minLayer] *,[data-part=skipLayer] *,[data-part=ghostLayer] *').length, r: [...document.querySelectorAll('[data-part=minLayer] text')].map(e => e.textContent).join(), b: document.querySelector('[data-act=hint] span').textContent }; });
-  for (const lv of ['easy', 'normal', 'hard']) for (const h of [2, 1, 0]) for (let u = 1; u <= 6; u++) {
+  for (const lv of ['easy', 'normal', 'hard']) for (const h of [2, 1, 0]) for (let u = 1; u <= 7; u++) {
     const nm = `${lv} ${u}차시 도움${h} 힌트`; await open('u' + u, h, lv); const a = await look(), ty = (await st()).type;
     for (const w of [1, 2]) {
       await fr.click('[data-act=hint]'); await adv(pg, 4000); const on = await look(); check(on.b === '힌트 끄기' && on.t !== a.t, nm + ' 켜기' + w);
-      if (['read', 'readBefore', 'set', 'write'].includes(ty)) check(on.r === '00,05,10,15,20,25,30,35,40,45,50,55', nm + ' 5분 숫자 ' + on.r);
+      if (['read', 'same', 'readBefore', 'set', 'write'].includes(ty)) check(on.r === '00,05,10,15,20,25,30,35,40,45,50,55', nm + ' 5분 숫자 ' + on.r);
       await fr.click('[data-act=hint]'); await adv(pg, 4000); const off = await look(); check(off.b === '시각 힌트' && !off.v && off.t === a.t && off.x === a.x, nm + ' 끄기' + w + ' ' + off.v);
     }
   }
