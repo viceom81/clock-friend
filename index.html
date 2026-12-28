@@ -270,11 +270,11 @@ button[disabled]{opacity:.4;cursor:default;pointer-events:none}
 .pcol{display:flex;flex-direction:column;gap:clamp(6px,1vh,10px);min-height:0}
 .pcard{flex:1;min-height:0;background:var(--surface-2);border:2px solid var(--hair-strong);border-radius:18px;
   padding:4px 8px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:0 3px 0 rgba(23,32,51,.08)}
-.pcard svg{max-height:100%;max-width:100%;height:min(100%,118px);width:auto}
+.pcard svg{max-height:100%;max-width:100%;height:100%;width:auto}
 .pcard:hover:not(.ok){border-color:var(--blue);background:var(--blue-tint)}
 .pcard.sel{border-color:var(--blue);background:var(--blue-tint);box-shadow:0 3px 0 var(--blue-dark),0 0 0 4px rgba(0,122,255,.22)}
-.pcard.ok{border-color:var(--green-deep);background:var(--green-tint)}
-.pcard.ok::after{content:"✓";position:absolute;top:4px;right:10px;font-size:18px;font-weight:900;color:var(--green-deep)}
+.pcard.ok{overflow:visible}.pcard.ok{border:4px solid var(--pc);background:color-mix(in srgb,var(--pc) 10%,#fff)}.pcol+.pcol .pcard.ok::before{content:"";position:absolute;right:100%;top:50%;width:calc(clamp(8px,1.4vw,14px) + 8px);height:14px;margin-top:-7px;background:var(--pc)}
+.pcard.ok::after{content:"✓";position:absolute;top:4px;right:10px;font-size:22px;font-weight:900;color:var(--pc,var(--green-deep))}
 .pcard.hintring{border-color:var(--amber);background:var(--amber-tint);box-shadow:0 0 0 4px rgba(245,158,11,.35)}
 
 .sky-pill{display:inline-flex;align-items:center;gap:7px;padding:4px 14px;border-radius:999px;font-size:clamp(12px,1.6vh,15px);font-weight:900}
@@ -426,7 +426,12 @@ button.scene{border-color:rgba(0,122,255,.4);box-shadow:0 5px 0 rgba(0,82,204,.1
 svg.mins [data-mmark],svg.mins .cw-arrow{display:none}@media (max-width:780px){.compare-card{flex-direction:row!important;flex-wrap:wrap;gap:4px 14px!important;padding:6px 10px!important}.compare-card .cmp-lbl,.compare-card .cmp-sub{display:none}.compare-card .digi.hero{font-size:30px;padding:3px 14px;border-radius:14px;border-width:2px}.compare-card .cmp-han{font-size:22px}.opts .digi.xl{font-size:36px;padding:5px 12px}.opts.c3 .digi.md{font-size:24px;padding:4px 8px}.opts .opt{min-width:0}.prog-strip .dots{flex:1;gap:3px}.prog-strip .dot{flex:0 1 24px;min-width:0;width:auto;aspect-ratio:1;height:auto;font-size:11px}.prog-txt{white-space:nowrap}}svg.fixed-m [data-grab=minute]{pointer-events:none}svg.fixed-m .knob[data-grab=minute],svg.fixed-m .knob[data-grab=minute]+circle,svg.fixed-m [data-part=mRing]{display:none}
 .opts.same{align-content:stretch;grid-auto-rows:minmax(0,1fr)}.opts.same .opt{min-height:0;padding:8px}.lk{width:100%;height:100%;max-height:300px;min-height:0;display:block;filter:drop-shadow(0 3px 4px rgba(23,32,51,.22))}
 .it .pic.ip .go{animation-play-state:running}.turnh{animation:turnh 4.5s ease-in-out infinite}@keyframes turnh{0%{transform:rotate(0);opacity:0}8%{opacity:1}65%,90%{transform:rotate(90deg);opacity:1}100%{transform:rotate(90deg);opacity:0}}
-.it-grid.n11,.it-grid.n12{grid-template-columns:repeat(6,1fr)}
+.it-grid.n9,.it-grid.n15{grid-template-columns:repeat(5,1fr)}
+.it-rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px)}.it-r{flex:1;min-height:0;display:grid;grid-template-columns:clamp(110px,11vw,170px) minmax(0,1fr);gap:10px;background:rgba(255,255,255,.45);border-radius:24px;padding:8px}.it-r h2{align-self:center;text-align:center;font-size:clamp(17px,2.9vh,27px);font-weight:900;word-break:keep-all}.it-r h2 small{display:block;font-size:clamp(12px,2vh,18px);font-weight:700;color:var(--ink-2)}
+.it-c5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;min-height:0;grid-auto-rows:minmax(0,1fr)}.it-r .it{padding:6px}.it-r .it-t b{font-size:clamp(14px,2.3vh,23px)}.it-r .it-t small{font-size:clamp(11px,1.75vh,17px)}
+@media (max-width:780px){.it-rows{overflow-y:auto}.it-r{flex:none;grid-template-columns:1fr}.it-r h2 small{display:inline;margin-left:8px}.it-c5{grid-template-columns:1fr 1fr;grid-auto-rows:168px}}
+@media (max-width:560px){.workspace:has(.pairs){grid-template-rows:minmax(0,1.9fr) minmax(0,1fr)}.workspace:has(.pad-wrap){grid-template-rows:minmax(0,.5fr) minmax(0,1.3fr)}.pad-wrap{overflow-y:auto}.workspace:has(.dial-panel){grid-template-rows:minmax(0,.8fr) minmax(0,1.1fr)}.acts .hb svg,.ctrl-col .acts [data-act=loupe] span,.acts [data-act=setReset] span{display:none}}
+svg.hrs [data-n]{fill:#D61F42}body.hc svg.hrs [data-n]{fill:#FF9AAA}.btn.hb svg{color:inherit}
 .cnt-g{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:14px 0}.cnt-g.six{grid-template-columns:repeat(6,1fr)}.cnt-g button{min-height:84px;border:3px solid var(--hair-strong);border-radius:20px;background:var(--surface);font-size:20px;font-weight:800;color:var(--ink)}.cnt-g button b{font-size:36px;font-weight:900;margin-right:2px}.cnt-g button[aria-pressed=true]{background:var(--blue-tint);border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,122,255,.2)}@media (max-width:560px){.phow .cho-g{grid-template-columns:1fr}.phow>#x1{flex:1.6!important}.cnt-g{gap:7px}.cnt-g.six{grid-template-columns:repeat(4,1fr)}.cnt-g button{min-height:62px;font-size:14px}.cnt-g button b{font-size:25px}}
 .pho{object-fit:contain;display:block;border-radius:12px;-webkit-user-drag:none;user-select:none}.crd>.pho,.slot .pho,.cho>.pho{width:100%}.slot .in .pho{height:auto}.act .bigp.hintring .pho{animation:shk 1s ease-in-out infinite}.cho.bigp>.pho{max-height:100%}
 .pgrid{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(8px,1.4vh,16px)}
@@ -551,7 +556,7 @@ var ClockLogic=(function(){
   var BEFORE=[35,40,45,50,55];
   /* grp: 쉬움의 두 묶음. 'half' = 몇 시 30분, 그 밖에는 몇 시(정각) */
   function minutesPool(level,unit,grp){
-    if(level==='easy'){return (unit>=2&&unit<=4)||unit===7?(grp==='half'?[30]:[0]):[0,30];}
+    if(level==='easy'){return (unit>=2&&unit<=4)||unit===7?(grp==='half'?[30]:(grp==='both'?[0,30]:[0])):[0,30];}
     if(level==='normal'){return unit===2||unit===3||unit===7?TENS:FIVES;}
     if(unit===2||unit===6||unit===7)return FIVES;
     return ONES;
@@ -596,20 +601,28 @@ var ClockLogic=(function(){
     return out.map(function(o){return {id:key(o),h:o.h,m:o.m,ok:!!o.ok};});
   }
   function numBat(n){var d=n%10;return d===1||d===3||d===6||d===7||d===8||(n===10);}
-  function setQuestion(r,unit,level,t,text,opt){
+  /* 점점 어려워지기: 0 처음 셋 중 하나, 1 가운데, 2 끝. all 은 처음부터 2 */
+  function mixLv(opt,idx){return !opt||!opt.mix||opt.mix==='off'?0:(opt.mix==='all'?2:Math.min(2,Math.floor(idx*3/(opt.n||5))));}
+  function setQuestion(r,unit,level,t,text,opt,idx){
     /* 11번: 오른쪽으로만 돌리므로 긴바늘은 늘 맞출 자리보다 앞에서 시작해요 */
     var st,g=0;
     do{st={h:1+Math.floor(r()*12),m:level==='easy'||t.m<15?0:pick(r,[0,15,30,45].filter(function(x){return x<=t.m;}))};}while(st.h===t.h&&g++<40);
+    /* 분바늘 흐트러뜨리기: 긴바늘이 12가 아닌 5분 자리에서 시작해요. 오른쪽으로 돌려 12를 지나면 시도 넘어가므로 분을 먼저 맞춰요 */
+    var mv=opt&&opt.fix?0:mixLv(opt,idx||0),mf=false;
+    if(mv&&t.m===0){st.m=pick(r,mv===1?[45,50,55]:[5,10,15,20,25,30,35,40,45,50,55]);mf=true;g=0;while((st.h===t.h||norm12(st.h+1)===norm12(t.h))&&g++<60)st.h=1+Math.floor(r()*12);}
+    else if(mv&&t.m===30)st.m=pick(r,mv===1?[15,20,25]:[5,10,15,20,25]);
     /* 분바늘 고정: 긴바늘은 처음부터 맞는 자리에 멈춰 있고 짧은바늘만 움직여요 */
     var fix=!!(opt&&opt.fix);if(fix)st.m=t.m;
-    return {type:'set',unit:unit,level:level,h:t.h,m:t.m,start:st,step:stepOf(level,3),text:!!text,fix:fix,show:opt&&opt.show||'',answer:key(t),say:(fix?'짧은바늘만 돌려요. ':(text?'바늘을 돌려 만들어요. ':'전자시계처럼 바늘을 맞춰요. '))+say(t.h,t.m)+'.'};
+    return {type:'set',unit:unit,level:level,h:t.h,m:t.m,start:st,step:mv?5:stepOf(level,3),text:!!text,fix:fix,mf:mf,show:opt&&opt.show||'',answer:key(t),say:(fix?'짧은바늘만 돌려요. ':(text?'바늘을 돌려 만들어요. ':'전자시계처럼 바늘을 맞춰요. '))+say(t.h,t.m)+'.'};
   }
   /* opt.grp: 쉬움 묶음, opt.help: 0이면 쉬움 읽기를 보기 없이 바늘로 답해요 */
   function makeQuestion(unit,level,r,idx,used,opt){
     var t,grp=opt&&opt.grp;
-    if(grp==='half'&&idx%5===3)grp='oclock';
+    /* 점점 늘리기: 처음은 쉬운 보기 두 개, 갈수록 여러 개 */
+    var third=Math.min(2,Math.floor(idx*3/(opt&&opt.n||5))),grow=!!(opt&&opt.grow&&level==='easy'&&!opt.cnt),cn=grow?[[3,4,6],[2,3,4],[2,2,3]][opt.help][third]:(opt&&opt.cnt||0);
+    function near(){return shuffle(r,[1,11,6].map(function(d){return {h:norm12(t.h+d),m:t.m};}));}
     /* 1시부터 12시까지: 시는 차례표(opt.hours)에서 가져와요 */
-    function tm(){var x=randTime(r,level,unit,opt&&opt.hours?null:used,grp);if(opt&&opt.hours)x.h=opt.hours[idx];return x;}
+    function tm(){var x=randTime(r,level,unit,opt&&opt.hours?null:used,grp);if(opt&&opt.hours)x.h=opt.hours[idx];if(opt&&opt.mins)x.m=opt.mins[idx];return x;}
     if(unit===1){
       var seq=['hour','minute','dir','hour','minute'];
       var w=seq[idx%5];
@@ -621,31 +634,38 @@ var ClockLogic=(function(){
     if(unit===2){
       t=tm();
       var an=opt&&opt.ans||(level==='easy'&&opt&&opt.help===0?'turn':'han');
-      if(an==='turn')return setQuestion(r,unit,level,t,true,opt);
+      if(an==='turn')return setQuestion(r,unit,level,t,true,opt,idx);
       if(an==='both')an=idx%2?'digi':'han';
-      var o=uniqOpts(t,readCands(t.h,t.m,level,r),r,opt&&opt.cnt||optCount(level),function(){return randTime(r,level,2,null,grp);});
-      return {type:'read',unit:unit,level:level,ans:an,cnt:opt&&opt.cnt||0,h:t.h,m:t.m,options:o,answer:key(t),say:an==='digi'?'시계를 읽어요. 같은 전자시계를 골라요.':'시계를 읽어요. 몇 시일까요?'};
+      var solo=!!(opt&&opt.solo),c2=solo||(grow&&third===0)?near():readCands(t.h,t.m,level,r);
+      if(grp==='both')c2=shuffle(r,[{h:t.h,m:30-t.m},{h:norm12(t.h+1),m:t.m}]).concat(c2);
+      var o=uniqOpts(t,c2,r,cn||optCount(level),function(){return randTime(r,level,2,null,grp);});
+      return {type:'read',unit:unit,level:level,ans:an,cnt:cn,solo:solo,h:t.h,m:t.m,options:o,answer:key(t),say:solo?'짧은바늘이 어느 숫자를 가리키나요? 몇 시일까요?':an==='digi'?'시계를 읽어요. 같은 전자시계를 골라요.':'시계를 읽어요. 몇 시일까요?'};
     }
     if(unit===7){
       /* 같은 시각 바늘 시계 찾기: 시계마다 모양(look)이 달라요. 오답은 가까운 시각과 두 바늘이 바뀐 시각이에요 */
       t=tm();
       var sw={h:t.m/5||12,m:norm12(t.h)%12*5},sc7=t.m%30?readCands(t.h,t.m,level,r).filter(function(x){return x.m%5===0;}):shuffle(r,[{h:norm12(t.h+1),m:t.m},{h:norm12(t.h+11),m:t.m},{h:norm12(t.h+6),m:t.m},{h:norm12(t.h+3),m:t.m}]).concat(level==='easy'?[]:[sw]);
-      var o7=uniqOpts(t,sc7,r,opt&&opt.cnt||optCount(level),function(){return randTime(r,level,7,null,grp);}),lk=shuffle(r,[0,1,2,3,4,5,6,7,8,9]);
+      if(grp==='both')sc7=shuffle(r,[{h:t.h,m:30-t.m},{h:norm12(t.h+1),m:t.m}]).concat(sc7);
+      var o7=uniqOpts(t,sc7,r,cn||optCount(level),function(){return randTime(r,level,7,null,grp);}),lk=shuffle(r,[0,1,2,3,4,5,6,7,8,9]);
       o7.forEach(function(x,i){x.look=lk[i];});
-      return {type:'same',unit:unit,level:level,cnt:opt&&opt.cnt||0,h:t.h,m:t.m,options:o7,answer:key(t),say:'이 시계와 같은 시각인 시계를 찾아요.'};
+      return {type:'same',unit:unit,level:level,cnt:cn,h:t.h,m:t.m,options:o7,answer:key(t),say:'이 시계와 같은 시각인 시계를 찾아요.'};
     }
-    if(unit===3)return setQuestion(r,unit,level,tm(),false,opt);
+    if(unit===3)return setQuestion(r,unit,level,tm(),false,opt,idx);
     if(unit===4){
       t=tm();
-      return {type:'write',unit:unit,level:level,h:t.h,m:t.m,pad:padKind(level,4),answer:key(t),say:'바늘 시계를 보고 전자시계 숫자를 눌러요.'};
+      /* 분 답: 00·30 두 개 → 네 개 → 5분 단위 열두 개를 섞어서 */
+      var pv=padKind(level,4)==='half'?mixLv(opt,idx):0,pads=null;
+      if(pv)pads=shuffle(r,pv===1?[0,30].concat(shuffle(r,[5,10,15,20,25,35,40,45,50,55]).slice(0,2)):[0,5,10,15,20,25,30,35,40,45,50,55]);
+      return {type:'write',unit:unit,level:level,h:t.h,m:t.m,pads:pads,pad:padKind(level,4),answer:key(t),say:'바늘 시계를 보고 전자시계 숫자를 눌러요.'};
     }
     if(unit===5){
-      var ts=[],n=pairCount(level);
-      for(var i=0;i<n;i++)ts.push(randTime(r,level,5,null));
-      var seen={};ts=ts.filter(function(x){var k=key(x);if(seen[k])return false;seen[k]=1;return true;});
-      while(ts.length<n){var x=randTime(r,level,5,null);if(!seen[key(x)]){seen[key(x)]=1;ts.push(x);}}
-      var right=shuffle(r,ts.map(function(_,i){return i;}));
-      var mode=idx%3===2?'d2h':'a2d';
+      /* 짝 찾기: hours 차례표에서 한 쪽에 n개씩. 시가 모두 달라서 헷갈리지 않아요 */
+      var ts=[],n=opt&&opt.pn||pairCount(level),pg=opt&&opt.pt,seen={},x,k;
+      if(pg==='step')pg=['oclock','half','both'][third];
+      if(opt&&opt.hours)for(var i=0;i<n;i++){x=randTime(r,level,5,null);if(level==='easy'&&pg)x.m=pg==='oclock'?0:(pg==='half'?30:x.m);x.h=opt.hours[(idx*n+i)%12];ts.push(x);}
+      while(ts.length<n){x=randTime(r,level,5,null);k=key(x);if(!seen[k]){seen[k]=1;ts.push(x);}}
+      var right,al=0;do{right=shuffle(r,ts.map(function(_,i){return i;}));}while(ts.length>1&&right.every(function(v,i){return v===i;})&&al++<20);
+      var mode=opt&&(opt.pm==='a2d'||opt.pm==='d2h')?opt.pm:(idx%3===2?'d2h':'a2d');
       return {type:'pair',mode:mode,unit:unit,level:level,pairs:ts,right:right,answer:'all',say:mode==='a2d'?'바늘 시계와 같은 전자시계를 찾아요.':'전자시계와 같은 한글 시각을 찾아요.'};
     }
     var kind=level==='hard'?['before','pickClock','before','pickClock','life'][idx%5]:'life';
@@ -681,7 +701,7 @@ var ClockLogic=(function(){
   }
   function makeRound(unit,level,seed,opt){
     var r=rng(seed),n=opt&&opt.n?Math.max(1,Math.min(12,Math.round(opt.n))):(unit===5?3:5),out=[],used={};
-    if(opt&&opt.ord){var o2={};for(var k in opt)o2[k]=opt[k];o2.hours=hourList(opt.ord,n,seed);opt=o2;}
+    if(opt&&opt.ord){var o2={};for(var k in opt)o2[k]=opt[k];o2.n=n;o2.hours=hourList(opt.ord,unit===5?12:n,seed);if(o2.grp==='both'){o2.mins=[];for(var z=0;z<n;z++)o2.mins.push(z%2?30:0);o2.mins=shuffle(r,o2.mins);}opt=o2;}
     for(var i=0;i<n;i++)out.push(makeQuestion(unit,level,r,i,used,opt));
     return out;
   }
@@ -713,6 +733,15 @@ var ClockLogic=(function(){
     if(kind==='hour'||kind==='both')return '빨간 짧은바늘을 다시 봐요. '+(M===0?'어떤 숫자를 가리키나요?':'어떤 숫자를 막 지났나요?');
     if(kind==='minute')return '시는 맞았어요! 이제 파란 긴바늘을 다시 봐요.';
     return '';
+  }
+  /* 빨간 시 힌트와 파란 분 힌트를 따로 말해요 */
+  function hmLines(q){
+    var nh=norm12(q.h),m=q.m,eH=numBat(nh)?'을':'를',wH=numBat(nh)?'과':'와',set=q.type==='set';
+    return [m===0?'빨간 짧은바늘'+(set?'을 숫자 '+nh+'에 맞춰요. ':'이 숫자 '+nh+eH+' 가리켜요. ')+nh+'시예요!'
+        :'빨간 짧은바늘'+(set?'을 ':'이 ')+nh+wH+' '+norm12(nh+1)+' 사이에 '+(set?'맞춰요. ':'있어요. 지나온 숫자는 '+nh+'. ')+nh+'시예요!',
+      '파란 긴바늘'+(set?'을 ':'이 ')+(m===0?'맨 위 12'+(set?'에 맞춰요. ':'에 있어요. ')+'둘레의 파란 숫자 00을 봐요. 00분, 정각이에요!'
+        :(m%5===0?'숫자 '+m/5+(set?'에 맞춰요. ':'에 있어요. ')+'둘레의 파란 숫자를 5씩 세면 '+m+'분이에요!'
+        :'파란 숫자 '+pad(m-m%5)+'에서 작은 눈금 '+m%5+'칸 더'+(set?' 가게 맞춰요. ':' 갔어요. ')+m+'분이에요!'))];
   }
   function hintLines(q){
     var h=q.h,m=q.m,big,ex,l1,l2;
@@ -748,7 +777,7 @@ var ClockLogic=(function(){
     }
     return ['천천히 같이 봐요!','반짝이는 곳을 눌러 보세요.'];
   }
-  return {pad:pad,norm12:norm12,mod60:mod60,minuteAngle:minuteAngle,hourAngle:hourAngle,digital:digital,say:say,sayBefore:sayBefore,minuteFromAngle:minuteFromAngle,hourFromAngle:hourFromAngle,rng:rng,shuffle:shuffle,minutesPool:minutesPool,stepOf:stepOf,padKind:padKind,optCount:optCount,makeQuestion:makeQuestion,makeRound:makeRound,hourList:hourList,judgeChoice:judgeChoice,judgeSet:judgeSet,judgeWrite:judgeWrite,judgePair:judgePair,hintLines:hintLines,diagnose:diagnose,whyLine:whyLine,numBat:numBat,pick:pick,hangul:hangul,sino:sino,LEVELS:LEVELS,LEVEL_NAME:LEVEL_NAME,SCENES:SCENES,key:key};
+  return {pad:pad,norm12:norm12,mod60:mod60,minuteAngle:minuteAngle,hourAngle:hourAngle,digital:digital,say:say,sayBefore:sayBefore,minuteFromAngle:minuteFromAngle,hourFromAngle:hourFromAngle,rng:rng,shuffle:shuffle,minutesPool:minutesPool,stepOf:stepOf,padKind:padKind,optCount:optCount,pairCount:pairCount,makeQuestion:makeQuestion,makeRound:makeRound,hourList:hourList,hmLines:hmLines,judgeChoice:judgeChoice,judgeSet:judgeSet,judgeWrite:judgeWrite,judgePair:judgePair,hintLines:hintLines,diagnose:diagnose,whyLine:whyLine,numBat:numBat,pick:pick,hangul:hangul,sino:sino,LEVELS:LEVELS,LEVEL_NAME:LEVEL_NAME,SCENES:SCENES,key:key};
 })();
 /*LOGIC-END*/
 </script>
@@ -778,7 +807,8 @@ var LVINFO={
 var S={
  num:0,numL:{},blank:0,rHelp:2,hintOn:false,base:['',''],
  /* 이 창의 설정: ord 문제 차례, ans 답 모양, cnt 답 개수, fix 분바늘 고정, show 목표 시각 모양 */
- rd:{ord:'seq',ans:'',cnt:0,fix:0,show:'',look:'many',hand:''},
+ rd:{ord:'',ans:'',cnt:0,fix:0,show:'',look:'many',hand:'',mix:'step',pn:0,pm:'',pt:''},
+ hk:{h:0,m:0},hs:{h:0,m:0},
  screen:'home',prevScreen:'home',level:null,unit:null,round:[],qi:0,stars:0,help:1,streak:0,sloppy:0,wrong:0,hintStage:0,
  tab:'p1',grp:'',item:'u1',act:'',hc:false,err:{},chk:[],talkN:0,
  cfg:{vol:1,toilet:[{n:'학교에 온 뒤',h:9,m:0},{n:'점심 먹은 뒤',h:12,m:30}],meal:{morning:{h:8,m:0},lunch:{h:12,m:0},dinner:{h:6,m:0}}},
@@ -1111,7 +1141,7 @@ function clockSVG(o){
   /* 유령 가이드 바늘 레이어 (바늘 맞추기 2단계 힌트 시 표시) */
   s+='<g data-part="ghostLayer" style="display:none;pointer-events:none"></g>';
   /* 5씩 뛰어 세기 빛구슬 애니메이션 레이어 */
-  s+='<g data-part="minLayer" style="pointer-events:none"></g><g data-part="skipLayer" style="pointer-events:none"></g>';
+  s+='<g data-part="hrLayer" style="pointer-events:none"></g><g data-part="minLayer" style="pointer-events:none"></g><g data-part="skipLayer" style="pointer-events:none"></g>';
 
   /* 시 바늘 (실체 rect — 모든 브라우저·필터에서 100% 선명!) */
   if(o.noH)s+='<g style="display:none">';
@@ -1219,9 +1249,23 @@ function minRing(svg,at){
     s+='<g class="mnum" data-min="'+v+'">'+(on?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="16" fill="#007AFF" stroke="#fff" stroke-width="2"/>':'')+'<text x="'+p[0]+'" y="'+(p[1]+6.5)+'" text-anchor="middle" font-size="18" font-weight="900" fill="'+(on?'#fff':c)+'"'+(on?'':' stroke="'+(hc?'#0B1220':'#fff')+'" stroke-width="4" paint-order="stroke" stroke-linejoin="round"')+'>'+L.pad(v)+'</text></g>';}
   l.innerHTML=s;svg.classList.add('mins');
 }
-function clearHintLayers(svg){
-  ['minLayer','skipLayer','ghostLayer'].forEach(function(k){var l=svg.querySelector('[data-part="'+k+'"]');if(l){l.innerHTML='';if(k==='ghostLayer')l.style.display='none';}});
-  svg.classList.remove('mins');
+function clearHintLayers(svg,k){
+  (k==='h'?['hrLayer']:k==='m'?['minLayer','skipLayer','ghostLayer']:['hrLayer','minLayer','skipLayer','ghostLayer']).forEach(function(k){var l=svg.querySelector('[data-part="'+k+'"]');if(l){l.innerHTML='';if(k==='ghostLayer')l.style.display='none';}});
+  if(k!=='h')svg.classList.remove('mins');if(k!=='m')svg.classList.remove('hrs');
+}
+/* 빨간 시 힌트: 1~12가 빨개지고, 읽을 숫자에 동그라미. 맞추기에서는 시바늘이 갈 자리도 보여요 */
+function hourHint(svg,q){
+  var l=svg&&svg.querySelector('[data-part="hrLayer"]');if(!l)return;
+  var n=L.norm12(q.h),p=polar(115,n*30),a=L.hourAngle(q.h,q.m);
+  l.innerHTML=(q.type==='set'?'<g transform="rotate('+a+')"><rect x="-8" y="-82" width="16" height="94" rx="8" fill="rgba(255,59,92,.18)" stroke="#FF3B5C" stroke-width="2.5" stroke-dasharray="6 4"/></g>':'<path transform="rotate('+a+')" d="M0 0V-80" stroke="#F59E0B" stroke-opacity=".5" stroke-width="34" stroke-linecap="round"/>')+
+    '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="22" fill="#FF3B5C" stroke="#fff" stroke-width="3"/><text x="'+p[0]+'" y="'+(p[1]+10)+'" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">'+n+'</text>';
+  svg.classList.add('hrs');tone(SCALE[2],0,.22,.12,'triangle');
+}
+/* 파란 분 힌트: 둘레에 5분 단위 숫자 */
+function minHint(svg,q){
+  if(!svg||q.solo)return;var st=q.type==='set';
+  if(q.level==='easy')runEasyHint(svg,q.h,q.m,st);else runSkipCountHint(svg,q.h,q.m,st);
+  var g=svg.querySelector('[data-part="ghostLayer"]');if(g&&g.children[0])g.children[0].style.display='none';
 }
 function runEasyHint(svg,h,m,ghost){
   runSkipCountHint(svg,h,0,ghost);clearSkipAnim();
@@ -1350,20 +1394,28 @@ function footHTML(right){
 /* === 활동 목록: 시작 전 → 만나요 → 해 봐요 → 생활에 써요 → 더 배워요 === */
 var TABS=[
  {k:'pre',t:'시작 전',d:'숫자를 몰라도 할 수 있어요',a:['a1','a31','a2','a25','a3','a22']},
- {k:'p1',t:'1단계 만나요',d:'시계와 친해져요',a:['a4','a27','u1','a30','a5','a7','a28','a29']},
+ {k:'p1',t:'1단계 만나요',d:'시계와 친해져요',a:['a4','a27','u1','a30','a5','a12','a7','a28','a29']},
  {k:'p2',t:'2단계 해 봐요',d:'읽고, 맞추고, 써요',a:[]},
- {k:'p3',t:'3단계 생활에 써요',d:'하루와 약속',a:['a23','a38','u6','a16','a24','a26','a37','a36','a35','a39','a13','a34','a33','a14']},
+ {k:'p3',t:'3단계 생활에 써요',d:'하루와 약속',a:['a23','a38','u6','a16','a24','a26','a37','a36','a35','a39','a13','a34','a40','a33','a14']},
  {k:'more',t:'놀이와 더 배우기',d:'놀이, 확인, 다음 단계',a:['a15a','a15b','a15c','a17','a19','a20','a32']}
 ];
-var P2={easy:['u2o','u7o','u3o','u4o','a9','u2h','u7h','u3h','u4h','a12','a40','u5'],etc:['u2','u7','u3','u4','u5','a9','a12','a40']};
+var P2={etc:['a9','u2','u7','u3','u4','u5'],
+ /* 쉬움 2단계: 시만 → 몇 시 → 30분 → 섞어서. 한 줄 안에서는 읽기 → 찾기 → 맞추기 → 쓰기 */
+ rows:[{t:'① 몇 시',d:'긴바늘이 12',a:['u2s','u2o','u7o','u3o','u4o']},{t:'② 몇 시 30분',d:'긴바늘이 6',a:['a9','u2h','u3h','u4h']},{t:'③ 섞어서',d:'정각일까, 30분일까',a:['u2m','u7m','u5']}]};
 var UIC={1:'@w2',2:'@w2',3:'@al2',4:'@d3',5:'cards',6:'play',7:'@w5'};
 /* 목록 그림: 읽기는 답 고르기, 찾기는 여러 시계, 맞추기는 손으로 돌리기, 쓰기는 숫자 누르기. 그림만 봐도 하는 일이 달라요 */
 function itemPic(k){
-  var n=+k.charAt(1),i=itemInfo(k);if(k.charAt(0)!=='u'||[2,3,4,7].indexOf(n)<0)return P(i.ic);
+  var n=+k.charAt(1),i=itemInfo(k);if(k.charAt(0)!=='u'||[2,3,4,5,7].indexOf(n)<0)return P(i.ic);
+  var sx=k.charAt(2);
   var m=k.charAt(2)==='h'?30:(k.charAt(2)==='o'||S.level==='easy'?0:(S.level==='normal'?20:25)),h=3,s='',mm=L.pad(m);
   var chip=function(y,t,ok){return gR(88,y,68,28,9,ok?'#ECFDF5':'#fff',' stroke="'+(ok?'#059669':'#CBD5E1')+'" stroke-width="'+(ok?3.5:2)+'"')+'<text x="122" y="'+(y+19.5)+'" text-anchor="middle" font-size="'+(t.length>4?13:17)+'" font-weight="900" fill="#172033">'+t+'</text>';};
   var tx=function(x){return x+'시'+(m?' '+m+'분':'');};
-  if(n===2)s=face(43,50,40,h,m,{})+chip(17,tx(3),true)+chip(55,tx(4))+gC(154,18,8,'#059669')+gL('M150 18l3 3 5-6','#fff',2.6);
+  if(n===5)s=gR(3,4,70,42,10,'#FFF4E0',' stroke="#D97706" stroke-width="3"')+gR(87,4,70,42,10,'#FFF4E0',' stroke="#D97706" stroke-width="3"')+gL('M75 25h10','#D97706',6)+face(38,25,18,3,0,{num:'four'})+gR(93,12,58,26,7,'#172033')+'<text x="122" y="32" text-anchor="middle" font-size="19" font-weight="900" fill="#FF6B81">3<tspan fill="#60C5FF">:00</tspan></text>'+
+    gR(3,54,70,42,10,'#F1EAFE',' stroke="#7C3AED" stroke-width="3"')+gR(87,54,70,42,10,'#F1EAFE',' stroke="#7C3AED" stroke-width="3"')+gL('M75 75h10','#7C3AED',6)+face(38,75,18,7,0,{num:'four'})+gR(93,62,58,26,7,'#172033')+'<text x="122" y="82" text-anchor="middle" font-size="19" font-weight="900" fill="#FF6B81">7<tspan fill="#60C5FF">:00</tspan></text>';
+  else if(sx==='s')s=face(80,50,46,3,0,{noM:true})+gC(122,50,0,'none');
+  else if(sx==='m'&&n===2)s=face(40,38,34,3,0,{})+face(120,38,34,3,30,{})+'<text x="40" y="93" text-anchor="middle" font-size="18" font-weight="900" fill="#172033">3시</text><text x="120" y="93" text-anchor="middle" font-size="18" font-weight="900" fill="#0052CC">3시 30분</text>';
+  else if(sx==='m')s=gR(3,12,66,76,12,'#E8F2FF',' stroke="#007AFF" stroke-width="3"')+face(36,50,29,3,30,{})+lookAt(74,2,46,3,0,5)+lookAt(114,2,44,3,30,9)+lookAt(74,51,46,9,30,8)+lookAt(114,51,44,9,0,2)+'<rect x="115" y="1" width="42" height="48" rx="9" fill="none" stroke="#059669" stroke-width="3.5"/>';
+  else if(n===2)s=face(43,50,40,h,m,{})+chip(17,tx(3),true)+chip(55,tx(4))+gC(154,18,8,'#059669')+gL('M150 18l3 3 5-6','#fff',2.6);
   else if(n===7)s=gR(3,12,66,76,12,'#E8F2FF',' stroke="#007AFF" stroke-width="3"')+face(36,50,29,h,m,{})+lookAt(74,2,46,h,m,2)+lookAt(114,2,44,6,m,3)+lookAt(74,51,46,9,m,1)+lookAt(114,51,44,12,m,7)+'<rect x="75" y="1" width="42" height="48" rx="9" fill="none" stroke="#059669" stroke-width="3.5"/>';
   else if(n===3)s=face(80,50,44,h,m,{noH:true})+gL('M95 12A42 42 0 0 1 117 34','#10B981',5)+gP('M112 36l11-3-3 11z','#10B981')+
     '<g transform="translate(80 50)"><g class="go turnh"><path d="M0 4V-21" stroke="#FF3B5C" stroke-width="7" stroke-linecap="round"/><circle cy="-22" r="6.5" fill="#FF3B5C" stroke="#fff" stroke-width="2"/><g transform="translate(1 -21) rotate(-20)"><rect x="-4.5" y="0" width="9" height="24" rx="4.5" fill="#FFD9B8" stroke="#8B5E3C" stroke-width="1.6"/><rect x="-5" y="15" width="24" height="20" rx="8" fill="#FFD9B8" stroke="#8B5E3C" stroke-width="1.6"/><rect x="-3.4" y="13" width="7" height="12" fill="#FFD9B8"/></g></g></g>'+gC(80,50,4,'#172033');
@@ -1378,7 +1430,8 @@ function face(x,y,r,h,m,o){
   if(nm!=='none')for(i=1;i<=12;i++){if(nm==='four'&&i%3)continue;p=polar(nm==='four'?31:33.5,i*30);s+='<text x="'+p[0]+'" y="'+(p[1]+(nm==='four'?5.8:4.3))+'" text-anchor="middle" font-size="'+(nm==='four'?16:11.5)+'" font-weight="900" fill="#172033">'+i+'</text>';}
   var K='#1E293B',H=o.real?K:'#FF3B5C',M=o.real?K:'#007AFF';
   if(!o.noH)s+='<path transform="rotate('+L.hourAngle(h,m)+')" d="M0 6V-22" stroke="'+H+'" stroke-width="6.6" stroke-linecap="round"/>';
-  s+='<path transform="rotate('+L.minuteAngle(m)+')" d="M0 8V-38" stroke="'+M+'" stroke-width="4" stroke-linecap="round"/><circle r="4" fill="'+(o.real?'#B45309':'#172033')+'"/>';
+  if(!o.noM)s+='<path transform="rotate('+L.minuteAngle(m)+')" d="M0 8V-38" stroke="'+M+'" stroke-width="4" stroke-linecap="round"/>';
+  s+='<circle r="4" fill="'+(o.real?'#B45309':'#172033')+'"/>';
   return s+'</g>';
 }
 var LOOKS=['나무 벽시계','네모 시계','알람 시계','손목시계','추시계','주머니 시계','교실 시계','고양이 시계','여덟모 시계','뻐꾸기 시계'];
@@ -1399,10 +1452,12 @@ function lookG(k,h,m,num,real){
 }
 function lookSVG(k,h,m,num,real){return '<svg class="lk" viewBox="0 0 100 110" role="img" aria-label="'+LOOKS[k]+'">'+LKG+lookG(k,h,m,num,real)+'</svg>';}
 function lookAt(x,y,w,h,m,k){return '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="46" viewBox="0 0 100 110">'+LKG+lookG(k,h,m)+'</svg>';}
-function tabItems(k){return k==='p2'?(S.level==='easy'?P2.easy:P2.etc):TABS.filter(function(t){return t.k===k;})[0].a;}
+function tabItems(k){return k==='p2'?(S.level==='easy'?[].concat.apply([],P2.rows.map(function(r){return r.a;})):P2.etc):TABS.filter(function(t){return t.k===k;})[0].a;}
 function itemInfo(k){
   if(k.charAt(0)==='a')return ACTS[k];
   var u=UNITS[+k.charAt(1)-1],g=k.charAt(2),nm=g==='o'?'몇 시':'몇 시 30분';
+  if(g==='s')return {t:'짧은바늘만 읽기',d:'긴바늘은 잠깐 쉬어요',ic:UIC[2],u:u};
+  if(g==='m')return {t:u.n===7?'섞어서 같은 시각 찾기':'몇 시? 30분?',d:u.n===7?'정각과 30분 시계 가운데서':'긴바늘을 보고 가려 읽어요',ic:UIC[u.n],u:u};
   return {t:g?(u.n===7?'같은 시각 찾기'+(g==='h'?' (30분)':''):nm+' '+['','','읽기','맞추기','쓰기'][u.n]):u.t,d:g?(u.n===7?u.d:u.n===2?'바늘을 보고 골라요':(u.n===3?'바늘을 돌려요':'숫자를 눌러요')):u.d,ic:UIC[u.n],u:u};
 }
 function nextItem(k){var a=tabItems(S.tab),x=a.indexOf(k);return x>=0&&x<a.length-1?a[x+1]:null;}
@@ -1411,7 +1466,7 @@ function goItem(k){
   TABS.forEach(function(t){if(tabItems(t.k).indexOf(k)>=0)S.tab=t.k;});
   if(k==='u2'&&S.level==='easy')k='u2o';
   if(k.charAt(0)==='a'){startAct(k);return;}
-  S.unit=+k.charAt(1);S.grp=k.charAt(2)==='h'?'half':(k.charAt(2)==='o'?'oclock':'');S.item=k;S.screen='intro';renderIntro();
+  S.unit=+k.charAt(1);S.grp={h:'half',o:'oclock',s:'oclock',m:'both'}[k.charAt(2)]||'';S.solo=k.charAt(2)==='s';S.item=k;S.screen='intro';renderIntro();
 }
 function demoTime(u){
   if(S.level==='easy')return {h:u.n===3||u.n===4?4:3,m:S.grp==='half'?30:0};
@@ -1438,12 +1493,12 @@ function renderHome(){
 }
 function renderMap(){
   leave();
-  var T=TABS.filter(function(t){return t.k===S.tab;})[0],it=tabItems(S.tab);
+  var T=TABS.filter(function(t){return t.k===S.tab;})[0],it=tabItems(S.tab),rw=S.tab==='p2'&&S.level==='easy'?P2.rows:null,card=function(k,x){var i=itemInfo(k),dn=S.done[S.level][k];return '<button class="it" data-act="go" data-v="'+k+'"><span class="it-n">'+(x+1)+'</span>'+(dn?'<span class="it-s">★</span>':'')+
+      (k==='u1'?'<span class="it-c">'+clockSVG({h:10,m:10,labels:true})+'</span>':itemPic(k))+'<span class="it-t"><b>'+i.t+'</b><small>'+i.d+'</small></span></button>';};
   var h=navHTML('home','시계 친구 · '+L.LEVEL_NAME[S.level],LVINFO[S.level].d);
   h+='<main class="stage-wrap"><div class="tabs" role="tablist">'+TABS.map(function(t){return '<button role="tab" class="tab '+t.k+'" data-act="tab" data-v="'+t.k+'" aria-selected="'+(t.k===S.tab)+'">'+t.t+'</button>';}).join('')+'</div>'+
-    '<div class="tab-d"><b>'+T.d+'</b>'+cntBtn().replace('btn cntb','pill-btn cntb')+'<button class="pill-btn dark" data-act="lab">'+IC.lab+'<span>자유 시계 실험실</span></button></div>'+
-    '<div class="it-grid '+S.tab+' n'+it.length+'">'+it.map(function(k,x){var i=itemInfo(k),dn=S.done[S.level][k];return '<button class="it" data-act="go" data-v="'+k+'"><span class="it-n">'+(x+1)+'</span>'+(dn?'<span class="it-s">★</span>':'')+
-      (k==='u1'?'<span class="it-c">'+clockSVG({h:10,m:10,labels:true})+'</span>':itemPic(k))+'<span class="it-t"><b>'+i.t+'</b><small>'+i.d+'</small></span></button>';}).join('')+'</div></main>'+footHTML('1번부터 차례대로 하면 더 쉬워요');
+    '<div class="tab-d"><b>'+T.d+'</b>'+(rw&&!S.num?cntBtn().replace(/문제 \d+개</,'문제 수 고르기<'):cntBtn()).replace('btn cntb','pill-btn cntb')+'<button class="pill-btn dark" data-act="lab">'+IC.lab+'<span>자유 시계 실험실</span></button></div>'+
+'<div class="'+(rw?'it-rows':'it-grid '+S.tab+' n'+it.length)+'">'+(rw?rw.map(function(r){return '<section class="it-r"><h2>'+r.t+'<small>'+r.d+'</small></h2><div class="it-c5">'+r.a.map(function(k){return card(k,it.indexOf(k));}).join('')+'</div></section>';}).join(''):it.map(card).join(''))+'</div></main>'+footHTML('1번부터 차례대로 하면 더 쉬워요');
   app.innerHTML=h;
 }
 
@@ -1452,7 +1507,7 @@ var STEP=[
  {t:'지금, 곧',w:'「지금은 밥 먹는 시간」을 알아요',s:'해와 달을 보고 낮과 밤을 말해요',a:['a1','a31']},
  {t:'먼저, 나중',w:'「손 씻고 밥 먹자」를 알아요',s:'모래시계를 보며 기다려요',a:['a3','a2']},
  {t:'처음, 끝',w:'하루 차례를 말해요',s:'아침부터 밤까지 차례대로 놓아요',a:['a25','a23']},
- {t:'몇 시',w:'숫자 12까지 알아요',s:'시계 자리를 익히고 「몇 시」를 읽어요',a:['a5','u1','u2o']},
+ {t:'몇 시',w:'숫자 12까지 알아요',s:'시계 자리를 익히고 「몇 시」를 읽어요',a:['a5','u1','u2s']},
  {t:'오전, 오후, 약속',w:'「세 시에 만나자」를 알아요',s:'시각에 맞춰 약속한 일을 해요',a:['a22','a16','a36']}
 ];
 function renderGuide(){
@@ -1483,6 +1538,8 @@ function cfgT(v){
 
 /* === ③ 소개 === */
 function unitTip(u){
+  if(S.solo&&u.n===2)return '짧은바늘은 시예요. 짧은바늘이 가리키는 숫자만 읽으면 「몇 시」예요.';
+  if(S.grp==='both'&&u.n===2)return '긴바늘을 먼저 봐요. 12에 있으면 몇 시, 6에 있으면 몇 시 30분이에요.';
   if(u.n===7)return u.tip;
   if(S.level==='easy'&&S.grp==='half')return u.n===2?'긴바늘이 6에 있으면 30분이에요. 짧은바늘은 두 숫자 가운데 있어요. 지나온 숫자를 읽어요.':(u.n===3?'짧은바늘을 두 숫자 사이로, 긴바늘을 6으로 돌려요.':'긴바늘이 6에 있으면 30분을 눌러요.');
   if(S.level==='easy'&&u.n===2)return '긴바늘이 12에 있으면 「몇 시」예요. 짧은바늘이 가리키는 숫자를 읽어요.';
@@ -1567,7 +1624,7 @@ function renderPlay(){
   h+='<div class="workspace"><div class="clock-stage" id="stage"></div><div class="ctrl-col" id="panel"></div></div></main>'+
     footHTML('힌트를 누르면 째깍이가 시계 위에서 보여 줘요');
   app.innerHTML=h;
-  S.pairSel=null;S.pairOk={};S.hintStage=0;S.wrong=0;S.answered=false;
+  S.pairSel=null;S.pairOk={};S.hintStage=0;S.hs={h:0,m:0};S.wrong=0;S.answered=false;
   buildQ(q);
   speak(q.say);
 }
@@ -1576,15 +1633,15 @@ function mascotHead(qTxt,subTxt){
 }
 function actRow(extra,withLoupe){
   return '<div class="acts">'+(extra||'')+
-    (withLoupe?'<button class="btn" data-act="loupe" data-v="hour">'+IC.zoom+'<span>돋보기</span></button>':'')+
-    '<button class="btn amber" data-act="hint" aria-pressed="false">'+IC.hint+'<span>시각 힌트</span></button>'+
+    (withLoupe?'<button class="btn" data-act="loupe" data-v="hour" aria-label="돋보기">'+IC.zoom+'<span>돋보기</span></button>':'')+
+    (hmType(curQ())?'<button class="btn soft-h hb" data-act="hintH" aria-pressed="false">'+IC.hint+'<span>시 힌트</span></button>'+(curQ().solo?'':'<button class="btn soft-m hb" data-act="hintM" aria-pressed="false">'+IC.hint+'<span>분 힌트</span></button>'):'<button class="btn amber" data-act="hint" aria-pressed="false">'+IC.hint+'<span>시각 힌트</span></button>')+
     '<button class="btn" data-act="helpcycle">도움: '+helpName()+'</button>'+(rdHas()?'<button class="btn" data-act="rd">'+IC.gear+'<span>설정</span></button>':cntBtn())+
     '<span class="sp"></span>'+
     '<button class="btn green" data-act="next" id="nextBtn" style="display:none"><span>다음</span>'+IC.next+'</button></div>';
 }
 
 function buildQ(q){
-  S.hintOn=false;clearSkipAnim();buildQ1(q);var f=document.getElementById('fb');S.base=['',f?f.textContent:''];
+  S.hintOn=false;S.hk={h:0,m:0};clearSkipAnim();buildQ1(q);var f=document.getElementById('fb');S.base=['',f?f.textContent:''];
 }
 function buildQ1(q){
   var st=document.getElementById('stage'),pn=document.getElementById('panel'),i;
@@ -1607,9 +1664,9 @@ function buildQ1(q){
       '<button class="opt" data-act="choice" data-v="ccw">'+arc(false)+'<span class="han-b">왼쪽</span></button></div>'+
       actRow('',true);
   }else if(q.type==='read'||q.type==='readBefore'){
-    st.innerHTML=(q.scene?'<div class="stage-sub scene-sub"><span class="scene-pic">'+P(q.scene.k)+'</span><span class="sky-pill '+q.scene.sky+'">'+q.scene.t+'</span></div>':'')+'<div class="clock-box">'+clockSVG(ck({}))+'</div>';
-    var ptxt=q.type==='readBefore'?'시계를 <b>몇 시 몇 분 전</b>으로 읽어요.':(q.scene?'<b>'+q.scene.t+'.</b> 몇 시일까요?':(q.ans==='digi'?'시계를 읽어요. 같은 <b>전자시계</b>는 어느 것일까요?':'시계를 읽어요. <b>몇 시</b>일까요?'));
-    pn.innerHTML=mascotHead(ptxt,(S.level==='easy'?'어려우면 「시각 힌트」를 눌러요. 째깍이가 보여 줘요!':'어려우면 「시각 힌트」를 눌러 5씩 빛구슬로 세어 봐요!'))+
+    st.innerHTML=(q.scene?'<div class="stage-sub scene-sub"><span class="scene-pic">'+P(q.scene.k)+'</span><span class="sky-pill '+q.scene.sky+'">'+q.scene.t+'</span></div>':'')+'<div class="clock-box">'+clockSVG(ck({noM:q.solo,cls:q.solo?'solo':''}))+'</div>';
+    var ptxt=q.type==='readBefore'?'시계를 <b>몇 시 몇 분 전</b>으로 읽어요.':(q.scene?'<b>'+q.scene.t+'.</b> 몇 시일까요?':(q.solo?'<span class="ch">짧은바늘</span>이 어느 숫자를 가리키나요? <b>몇 시</b>일까요?':q.ans==='digi'?'시계를 읽어요. 같은 <b>전자시계</b>는 어느 것일까요?':'시계를 읽어요. <b>몇 시</b>일까요?'));
+    pn.innerHTML=mascotHead(ptxt,(q.solo?'긴바늘은 잠깐 쉬어요. 짧은바늘만 봐요.':S.level==='easy'?'어려우면 빨간 「시 힌트」나 파란 「분 힌트」를 눌러요.':'어려우면 파란 「분 힌트」를 눌러 5씩 세어 봐요!'))+
       '<div class="opts'+(q.cnt>4?' c3':'')+'" id="opts">'+easyOpts(q).map(function(o){return '<button class="opt" data-act="choice" data-v="'+o.id+'">'+(q.type==='readBefore'?'<div class="han-b">'+o.label+'</div>':(q.ans==='digi'?digitalHTML(o.h,o.m,q.cnt>4?'md':'xl'):hanCard(o.h,o.m)))+'</button>';}).join('')+'</div>'+
       actRow('',true);
   }else if(q.type==='same'){
@@ -1626,25 +1683,25 @@ function buildQ1(q){
       actRow();
     pn.querySelectorAll('.opt svg').forEach(function(s){s.style.width='min(100%,126px)';s.style.height='auto';});
   }else if(q.type==='set'){
-    S.cur={h:q.start.h,m:q.start.m};S.sel='hour';
+    S.cur={h:q.start.h,m:q.start.m};S.sel=q.mf?'minute':'hour';
     st.innerHTML='<div class="clock-box" id="setHost">'+
       clockSVG({id:'setSvg',h:S.cur.h,m:S.cur.m,interactive:true,numTaps:true,sel:S.sel,labels:labelsOn(),ring:ringOn(),sector:sectorOn(),mArc:sectorOn(),cwArrow:S.help>=1,aria:'내 시계'})+
       '</div><div class="stage-sub"><span class="live-pill" id="liveRead"></span></div>';
     var mStep=q.step===30?30:(q.step===1?1:5);
-    pn.innerHTML=mascotHead(q.text?'바늘을 돌려 <b>'+L.say(q.h,q.m)+'</b>를 만들어요!'.replace('분</b>를','분</b>을'):'전자시계처럼 <b>바늘을 맞춰요!</b>',q.fix?'빨간 시바늘만 움직여요. 파란 분바늘은 '+L.pad(q.m)+'분에 멈춰 있어요.':'빨간 시바늘을 먼저, 파란 분바늘을 다음에 맞춰요. 바늘은 오른쪽으로 돌아요.')+
+    pn.innerHTML=mascotHead(q.text?'바늘을 돌려 <b>'+L.say(q.h,q.m)+'</b>를 만들어요!'.replace('분</b>를','분</b>을'):'전자시계처럼 <b>바늘을 맞춰요!</b>',q.mf?'파란 분바늘을 먼저 00분(숫자 12)에 맞추고, 빨간 시바늘을 맞춰요.':q.fix?'빨간 시바늘만 움직여요. 파란 분바늘은 '+L.pad(q.m)+'분에 멈춰 있어요.':'빨간 시바늘을 먼저, 파란 분바늘을 다음에 맞춰요. 바늘은 오른쪽으로 돌아요.')+
       '<div class="dial-panel">'+
         '<div class="compare-card"><span class="cmp-lbl">맞춰야 할 목표 시각</span>'+((q.show?q.show==='han':q.text)?'':digitalHTML(q.h,q.m,'hero'))+(q.show==='digi'?'':'<div class="cmp-han">'+hanColored(q.h,q.m)+'</div><div class="cmp-sub">'+L.say(q.h,q.m)+'</div>')+'</div>'+
         '<div class="jog-grid">'+
-          '<div class="jog-box"><div class="jog-hd h"><span>① 빨간 시바늘</span><button class="btn soft-h" style="min-height:26px;padding:0 10px;font-size:11px;box-shadow:none" data-act="selh" id="selh" aria-pressed="true">선택됨</button></div><div class="jog-btns">'+
+          '<div class="jog-box"><div class="jog-hd h"><span>'+(q.mf?'②':'①')+' 빨간 시바늘</span><button class="btn soft-h" style="min-height:26px;padding:0 10px;font-size:11px;box-shadow:none" data-act="selh" id="selh" aria-pressed="true">선택됨</button></div><div class="jog-btns">'+
             '<button class="btn soft-h" data-act="adjH" data-v="1">+1시간</button>'+
           '</div></div>'+
-          (q.fix?'<div class="jog-box"><div class="jog-hd m"><span>② 파란 분바늘</span></div><div class="jog-btns"><div class="fixm">'+L.pad(q.m)+'분에 고정</div></div></div>':'<div class="jog-box"><div class="jog-hd m"><span>② 파란 분바늘</span><button class="btn soft-m" style="min-height:26px;padding:0 10px;font-size:11px;box-shadow:none" data-act="selm" id="selm" aria-pressed="false">선택</button></div><div class="jog-btns">'+
+          (q.fix?'<div class="jog-box"><div class="jog-hd m"><span>② 파란 분바늘</span></div><div class="jog-btns"><div class="fixm">'+L.pad(q.m)+'분에 고정</div></div></div>':'<div class="jog-box"><div class="jog-hd m"><span>'+(q.mf?'①':'②')+' 파란 분바늘</span><button class="btn soft-m" style="min-height:26px;padding:0 10px;font-size:11px;box-shadow:none" data-act="selm" id="selm" aria-pressed="false">선택</button></div><div class="jog-btns">'+
             (q.step===1?'<button class="btn soft-m" data-act="adjM" data-v="1">+1분</button><button class="btn soft-m" data-act="adjM" data-v="5">+5분</button>':
             '<button class="btn soft-m" data-act="adjM" data-v="'+mStep+'">+'+mStep+'분</button>')+
           '</div></div>')+
         '</div>'+
       '</div>'+
-      actRow('<button class="btn blue" data-act="submit">'+IC.check+'<span>다 됐어요</span></button><button class="btn" data-act="setReset">'+IC.redo+'<span>처음부터</span></button>',true);
+      actRow('<button class="btn blue" data-act="submit">'+IC.check+'<span>다 됐어요</span></button><button class="btn" data-act="setReset" aria-label="처음부터">'+IC.redo+'<span>처음부터</span></button>',true);
     syncSetView();
     bindDialDrag(document.getElementById('setSvg'),setCtl());
   }else if(q.type==='write'){
@@ -1653,18 +1710,19 @@ function buildQ1(q){
     var pd='<div class="pad-wrap"><div class="pad-sec"><div class="pad-title h"><span>① 빨간 시 (짧은바늘)</span></div><div class="pgrid c6">';
     for(i=1;i<=12;i++)pd+='<button class="kbtn h" data-act="wh" data-v="'+i+'">'+i+'</button>';
     pd+='</div></div><div class="pad-sec"><div class="pad-title m"><span>② 파란 분 (긴바늘)</span>'+(q.pad==='one'?'<span>십의 자리 · 일의 자리</span>':'')+'</div>';
-    if(q.pad==='half')pd+='<div class="pgrid c2"><button class="kbtn m" data-act="wm" data-v="0">00분 (정각)</button><button class="kbtn m" data-act="wm" data-v="30">30분</button></div>';
+    if(q.pads)pd+='<div class="pgrid '+(q.pads.length>4?'c6':'c2')+'">'+q.pads.map(function(v){return '<button class="kbtn m" data-act="wm" data-v="'+v+'">'+L.pad(v)+(q.pads.length>4?'':'분')+'</button>';}).join('')+'</div>';
+    else if(q.pad==='half')pd+='<div class="pgrid c2"><button class="kbtn m" data-act="wm" data-v="0">00분 (정각)</button><button class="kbtn m" data-act="wm" data-v="30">30분</button></div>';
     else if(q.pad==='five'){pd+='<div class="pgrid c6">';[0,5,10,15,20,25,30,35,40,45,50,55].forEach(function(v){pd+='<button class="kbtn m" data-act="wm" data-v="'+v+'">'+L.pad(v)+'</button>';});pd+='</div>';}
     else{pd+='<div class="pgrid c6">';for(i=0;i<6;i++)pd+='<button class="kbtn m" data-act="wt" data-v="'+i+'">'+i+'0</button>';pd+='</div><div class="pgrid c5">';for(i=0;i<10;i++)pd+='<button class="kbtn m" data-act="wo" data-v="'+i+'">'+i+'</button>';pd+='</div>';}
     pd+='</div></div>';
-    pn.innerHTML=mascotHead('시계를 보고 <b>전자시계 숫자</b>를 눌러요!','시와 분을 고른 뒤 「다 됐어요」를 눌러요. 힌트를 누르면 빛구슬이 세어 줘요!')+pd+
+    pn.innerHTML=mascotHead('시계를 보고 <b>전자시계 숫자</b>를 눌러요!','시와 분을 고른 뒤 「다 됐어요」를 눌러요. 빨간 「시 힌트」와 파란 「분 힌트」가 도와줘요.')+pd+
       actRow('<button class="btn blue" data-act="submit">'+IC.check+'<span>다 됐어요</span></button>',true);
     drawWrite();
   }else if(q.type==='pair'){
     var left='<div class="pcol">',right='<div class="pcol">',d2h=q.mode==='d2h';
-    q.pairs.forEach(function(p,idx){left+='<button class="pcard" data-act="pl" data-i="'+idx+'">'+(d2h?digitalHTML(p.h,p.m,'sm'):clockSVG({h:p.h,m:p.m,mini:true,sector:false,mArc:false}))+'</button>';});
+    q.pairs.forEach(function(p,idx){left+='<button class="pcard" data-act="pl" data-i="'+idx+'" style="--pc:'+PCOL[idx]+'">'+(d2h?digitalHTML(p.h,p.m,'sm'):clockSVG({h:p.h,m:p.m,mini:true,sector:false,mArc:false}))+'</button>';});
     q.right.forEach(function(li,j){var p=q.pairs[li];right+='<button class="pcard" data-act="pr" data-j="'+j+'">'+(d2h?'<div style="text-align:center">'+hanCard(p.h,p.m)+'</div>':digitalHTML(p.h,p.m,'sm'))+'</button>';});
-    st.innerHTML='<div class="pairs">'+left+'</div>'+right+'</div></div>';
+    st.innerHTML='<div class="pairs p'+q.pairs.length+'">'+left+'</div>'+right+'</div></div>';
     pn.innerHTML=mascotHead(d2h?'왼쪽 <b>전자시계</b>와 같은 <b>한글 시각</b>을 찾아요!':'왼쪽 <b>바늘 시계</b>와 같은 <b>전자시계</b>를 찾아요!','왼쪽 카드를 먼저 누르고, 같은 시각의 오른쪽 카드를 눌러요.')+actRow();
   }
 }
@@ -1784,18 +1842,18 @@ function markCorrect(){
 }
 function markWrong(given){
   S.wrong++;chimeSoft();
-  var q=curQ(),h=L.hintLines(q),kind=L.diagnose(q,given),why=L.whyLine(kind,q),n=S.wrong+(S.help>=2?1:(S.help===0?-1:0)),txt;
+  var q=curQ(),h=L.hintLines(q),kind=L.diagnose(q,given),why=L.whyLine(kind,q),n=S.wrong+(S.help>=2?1:(S.help===0?-1:0)),txt,vis=!hmType(q);
   if(kind)S.err[kind]=(S.err[kind]||0)+1;
   if(n<=0)txt='천천히 한 번 더 봐요. 할 수 있어요!';
   else{
     S.hintStage=Math.max(S.hintStage,n>=2?2:1);
     S.hintOn=true;if(q.unit<3&&S.help===0)rerenderClockOnly();
     txt=why||h[Math.min(n,2)-1];
-    if(n>=2||!why){if(!whyScene(q.type==='set'?'':kind,document.querySelector('#stage svg.clock'),q))triggerVisualHint(Math.min(n,2));}
+    if(n>=2||!why){vis=true;document.querySelectorAll('#stage svg.clock').forEach(function(x){clearHintLayers(x);});if(!whyScene(q.type==='set'?'':kind,document.querySelector('#stage svg.clock'),q))triggerVisualHint(Math.min(n,2));}
   }
   setMascotState('hint',txt);
   if(S.wrong>=2)ringAnswer();
-  hintMark(n>0||S.wrong>=2);
+  if((n>0&&vis)||S.wrong>=2)hintMark(true);else if(!vis&&!S.hk.h&&!S.hk.m)S.hintOn=false;
   speak(txt);
 }
 function triggerVisualHint(level){
@@ -1822,22 +1880,9 @@ function triggerVisualHint(level){
         document.querySelectorAll('[data-act=pr]').forEach(function(b){b.classList.toggle('hintring',+b.dataset.j===rj);});
       }
     }
-  }else if(q.level==='easy'&&(q.type==='set'||q.type==='read'||q.type==='same')){
-    runEasyHint(svg,q.h,q.m,q.type==='set');
-  }else if(q.type==='set'){
-    runSkipCountHint(svg,q.h,q.m,level>=1);
-  }else if(q.type==='read'||q.type==='same'||q.type==='readBefore'||q.type==='write'){
-    if(q.level==='easy')runEasyHint(svg,q.h,q.m,false);else runSkipCountHint(svg,q.h,q.m,false);
-    if(q.type==='write'&&level>=2){
-      document.querySelectorAll('.kbtn.hintglow').forEach(function(el){el.classList.remove('hintglow');});
-      var hb=document.querySelector('[data-act=wh][data-v="'+L.norm12(q.h)+'"]');if(hb)hb.classList.add('hintglow');
-      if(q.pad==='one'){
-        var tb=document.querySelector('[data-act=wt][data-v="'+Math.floor(q.m/10)+'"]');if(tb)tb.classList.add('hintglow');
-        var ob=document.querySelector('[data-act=wo][data-v="'+(q.m%10)+'"]');if(ob)ob.classList.add('hintglow');
-      }else{
-        var mb=document.querySelector('[data-act=wm][data-v="'+q.m+'"]');if(mb)mb.classList.add('hintglow');
-      }
-    }
+  }else if(hmType(q)){
+    hourHint(svg,q);minHint(svg,q);
+    if(q.type==='write'&&level>=2){padGlow(q,'h');padGlow(q,'m');}
   }
 }
 function ringAnswer(){
@@ -1883,9 +1928,9 @@ function pairClick(side,idx){
   if(S.pairOk['r'+idx])return;
   if(S.pairSel==null){setMascotState('hint','먼저 왼쪽 카드를 눌러 주세요!');return;}
   if(L.judgePair(q,S.pairSel,idx)){
-    S.pairOk['l'+S.pairSel]=1;S.pairOk['r'+idx]=1;S.pairSel=null;chimeOk();
+    var pw=q.pairs[S.pairSel];S.pairOk['l'+S.pairSel]=1;S.pairOk['r'+idx]=1;joinPair(S.pairSel,idx);S.pairSel=null;chimeOk();
     var done=Object.keys(S.pairOk).length===q.pairs.length*2;refreshPairs();hintMark(false);
-    if(done)markCorrect();else setMascotState('ok','✓ 짝이 맞아요! 다음 짝도 찾아보세요.');
+    if(done)markCorrect();else {setMascotState('ok','✓ '+L.say(pw.h,pw.m)+' 짝이 맞아요! 다음 짝도 찾아보세요.');speak(L.hangul(pw.h,pw.m)+'. 짝이 맞아요.');}
   }else{
     S.wrong++;chimeSoft();var li2=S.pairSel;S.hintStage=S.wrong>=2?2:1;
     setMascotState('hint','괜찮아요! '+L.hintLines(q)[0]);
@@ -1893,18 +1938,54 @@ function pairClick(side,idx){
     S.pairSel=null;refreshPairs();hintMark(true);
   }
 }
+/* 맞힌 짝은 같은 줄로 옮겨 나란히 놓고, 짝마다 다른 색으로 이어요 */
+var PCOL=['#D97706','#7C3AED','#0D9488','#DB2777'];
+function joinPair(i,j){
+  var a=document.querySelector('[data-act=pr][data-j="'+j+'"]'),c=a.parentNode,b=c.children[i],o=[a,b].map(function(e){return e.getBoundingClientRect().top;}),m;
+  a.style.setProperty('--pc',PCOL[i]);a.blur();
+  if(a!==b){m=document.createElement('i');c.insertBefore(m,a);c.insertBefore(a,b);c.insertBefore(b,m);m.remove();
+    if(!lessMotion()&&a.animate)[a,b].forEach(function(e,x){e.animate([{transform:'translateY('+(o[x]-e.getBoundingClientRect().top)+'px)'},{transform:'none'}],{duration:600,easing:'ease-in-out'});});}
+}
 function refreshPairs(){
   document.querySelectorAll('[data-act=pl]').forEach(function(b){var i=+b.dataset.i;b.classList.toggle('sel',S.pairSel===i);b.classList.toggle('ok',!!S.pairOk['l'+i]);});
   document.querySelectorAll('[data-act=pr]').forEach(function(b){var j=+b.dataset.j;b.classList.toggle('ok',!!S.pairOk['r'+j]);if(S.pairOk['r'+j])b.classList.remove('hintring');});
 }
 /* 힌트 단추: 켜져 있으면 「힌트 끄기」가 돼요 */
 function hintMark(on){
-  S.hintOn=on;var b=document.querySelector('[data-act=hint]');if(!b)return;
-  b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'힌트 끄기':'시각 힌트';
+  S.hintOn=on;S.hk.h=S.hk.m=on?1:0;hintBtns();
+}
+/* 시와 분을 따로 보는 문제인가요? */
+function hmType(q){return /^(read|same|readBefore|set|write)$/.test(q.type);}
+function hintBtns(){
+  [['hint',S.hintOn,'시각 힌트','힌트 끄기'],['hintH',S.hk.h,'시 힌트','시 힌트 끄기'],['hintM',S.hk.m,'분 힌트','분 힌트 끄기']].forEach(function(x){
+    var b=document.querySelector('[data-act='+x[0]+']');if(b){b.setAttribute('aria-pressed',!!x[1]);b.querySelector('span').textContent=x[1]?x[3]:x[2];}
+  });
+}
+/* 쓰기: 두 번째 힌트부터 눌러야 할 숫자도 반짝여요 */
+function padGlow(q,k){
+  var f=function(a,v){var b=document.querySelector('[data-act='+a+'][data-v="'+v+'"]');if(b)b.classList.add('hintglow');};
+  if(k==='h')f('wh',L.norm12(q.h));else if(q.pad==='one'){f('wt',Math.floor(q.m/10));f('wo',q.m%10);}else f('wm',q.m);
+}
+/* 빨간 시 힌트(k=h)와 파란 분 힌트(k=m)를 따로 켜고 꺼요 */
+function showHM(k){
+  var q=curQ(),o=k==='h'?'m':'h',ln=L.hmLines(q),was=S.hintOn,svg;
+  if(S.hk[k]){
+    if(!S.hk[o]){hideHint();return;}
+    S.hk[k]=0;stopSpeak();if(k==='m')clearSkipAnim();clearHintLayers(document.querySelector('#stage svg.clock'),k);
+    document.querySelectorAll(k==='h'?'.kbtn.h':'.kbtn.m').forEach(function(e){e.classList.remove('hintglow');});
+    if(!S.answered)setMascotState('hint','💡 '+ln[o==='h'?0:1]);
+    hintBtns();return;
+  }
+  S.hk[k]=1;S.hs[k]++;S.hintStage=Math.min(2,S.hintStage+1);S.hintOn=true;
+  if(!was&&q.unit<3&&S.help===0)rerenderClockOnly();
+  svg=document.querySelector('#stage svg.clock');
+  if(k==='h')hourHint(svg,q);else minHint(svg,q);
+  if(S.hs[k]>1){if(q.type==='write')padGlow(q,k);else ringAnswer();}
+  setMascotState('hint','💡 '+ln[k==='h'?0:1]);speak(ln[k==='h'?0:1]);hintBtns();
 }
 function hideHint(){
   var q=curQ();hintMark(false);stopSpeak();clearSkipAnim();closeLoupe(true);
-  document.querySelectorAll('#stage svg.clock').forEach(clearHintLayers);
+  document.querySelectorAll('#stage svg.clock').forEach(function(x){clearHintLayers(x);});
   if(!S.answered)rerenderClockOnly();
   document.querySelectorAll('.workspace .hintring,.workspace .hintglow').forEach(function(e){e.classList.remove('hintring','hintglow');});
   if(q.type==='pair'&&!S.answered){S.pairSel=null;refreshPairs();}
@@ -1951,7 +2032,7 @@ function rerenderClockOnly(){
   if(q.type==='pair'||q.type==='pickClock'||q.type==='dir')return;
   var svg=document.querySelector('#stage svg.clock');if(!svg)return;
   var wrap=svg.parentNode;
-  wrap.innerHTML=clockSVG({h:q.h,m:q.m,gray:grayOn(),labels:labelsOn(),ring:ringOn(),sector:q.type!=='tapHand'&&sectorOn(),mArc:q.type!=='tapHand'&&sectorOn(),tapHands:q.type==='tapHand'});
+  wrap.innerHTML=clockSVG({noM:q.solo,h:q.h,m:q.m,gray:grayOn(),labels:labelsOn(),ring:ringOn(),sector:q.type!=='tapHand'&&sectorOn(),mArc:q.type!=='tapHand'&&sectorOn(),tapHands:q.type==='tapHand'});
   if(q.type==='tapHand')bindTapHand(wrap.querySelector('svg.clock'));
 }
 
@@ -2171,7 +2252,7 @@ function startAct(id,keep){
    한 번이 긴 활동(long)은 그 활동에만 따로 써요. 저장하지 않아요. */
 function cntKey(){return S.screen==='act'||S.screen==='actend'?S.act:'';}
 function cntDef(){
-  var k=cntKey();if(hourKey())return 12;if(!k)return S.screen!=='map'&&S.unit===5?3:5;
+  var k=cntKey();if(hourKey())return 12;if(!k)return S.screen!=='map'&&S.unit===5?Math.ceil(12/pairN()):5;
   var a=ACTS[k];return a.long?a.n[S.help]:Math.max(5,a.n[S.help]);
 }
 /* 「몇 시」·「몇 시 30분」 읽기·맞추기·쓰기는 1시부터 12시까지라 문제 수를 12개까지 따로 써요 */
@@ -2185,6 +2266,8 @@ function openCnt(){
     '<div class="cf-r"><button class="btn" data-act="cntV" data-v="0" aria-pressed="'+!v+'">기본 ('+cntDef()+'개)</button></div>'+
     '<p>'+(u?'12개를 고르면 1시부터 12시까지 한 번씩 나와요. 이 활동에만 써요.':l?'이 활동은 한 번이 길어서, 고른 수를 이 활동에만 써요.':'고른 수는 다른 활동에도 같이 써요.')+' 창을 닫으면 기본으로 돌아가요.</p>');
 }
+/* 한 번에 나오는 짝: 쉬움은 도움 많이 2 · 조금 3 · 혼자 4. 문제 수 기본은 1시~12시가 모두 나올 만큼이에요 */
+function pairN(){return S.rd.pn||(S.level==='easy'?4-(S.screen==='play'?S.rHelp:S.help):L.pairCount(S.level));}
 function putCnt(v){var k=cntKey(),u=hourKey();if(u)S.numL[u]=v||12;else if(k&&ACTS[k].long)S.numL[k]=v;else S.num=v;}
 function setCnt(v){
   putCnt(v);closeOver();
@@ -2196,35 +2279,45 @@ function setCnt(v){
 function newRound(first){
   if(first||S.qi>=cntN()){S.qi=0;S.stars=0;}
   var d=S.rd,u=S.unit;
-  S.round=L.makeRound(u,S.level,S.seedN,{grp:S.grp,help:S.rHelp,n:cntN(),ord:S.grp?d.ord:'',ans:d.ans,cnt:d.cnt,fix:d.fix,show:d.show});renderPlay();
+  S.round=L.makeRound(u,S.level,S.seedN,{grp:S.grp,help:S.rHelp,n:cntN(),solo:!!S.solo,grow:u===2||u===7,ord:S.grp||u===5?rdOrd():'',mix:S.grp&&(u===2||u===3||u===4)?d.mix:'',pn:u===5?pairN():0,pm:d.pm,pt:d.pt||'step',ans:rdAns(),cnt:d.cnt,fix:d.fix,show:d.show});renderPlay();
 }
 /* 문제 푸는 창 안의 설정: 고르면 바로 바뀌어요 */
-function rdHas(){return S.unit===2||S.unit===3||S.unit===7||(S.unit===4&&!!S.grp);}
+/* 고르지 않았을 때: 섞어서 묶음은 무작위, 혼자 할 때의 답은 글자와 전자시계를 번갈아 */
+function rdOrd(){return S.rd.ord||(S.grp==='both'?'rand':'seq');}
+function rdAns(){return S.rd.ans||(S.rHelp===0&&S.level==='easy'&&!S.solo?'both':'han');}
+function rdHas(){return S.unit===2||S.unit===3||S.unit===5||S.unit===7||(S.unit===4&&!!S.grp);}
 function openRd(){
-  var d=S.rd,q=curQ(),turn=q.type==='set',N=[],x;
+  var d=S.rd,q=curQ(),turn=q.type==='set',ez=S.level==='easy',N=[],x;
   for(x=1;x<=(S.grp?12:10);x++)N.push([x,x]);
   function row(t,k,cur,list){return '<div class="rd-r"><b>'+t+'</b><div class="rd-c'+(k==='n'?' nn':'')+'" role="group" aria-label="'+t+'">'+list.map(function(o){return '<button data-act="rdV" data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(String(cur)===String(o[0]))+'">'+o[1]+'</button>';}).join('')+'</div></div>';}
   var h=row('문제 수','n',cntN(),N);
-  if(S.grp)h+=row('문제 차례','ord',d.ord,[['seq','1시부터 차례대로'],['mix','차례대로 하다가 무작위'],['rand','무작위']]);
+  if(S.grp||S.unit===5)h+=row('문제 차례','ord',rdOrd(),[['seq','1시부터 차례대로'],['mix','차례대로 하다가 무작위'],['rand','무작위']]);
   if(S.unit===2){
-    h+=row('답 모양','ans',d.ans||(turn?'turn':'han'),[['han','글자'],['digi','전자시계'],['both','섞어서'],['turn','바늘 돌리기']]);
-    if(!turn)h+=row('답 개수','cnt',d.cnt||easyOpts(q).length,[[2,'2개'],[3,'3개'],[4,'4개'],[6,'6개']]);
+    h+=row('답 모양','ans',rdAns(),[['han','글자'],['digi','전자시계'],['both','번갈아'],['turn','바늘 돌리기']]);
+    if(!turn)h+=row('답 개수','cnt',ez?d.cnt:d.cnt||q.options.length,(ez?[[0,'점점 늘리기']]:[]).concat([[2,'2개'],[3,'3개'],[4,'4개'],[6,'6개']]));
   }
+  if(S.unit===5){
+    h+=row('한 번에 나오는 짝','pn',q.pairs.length,[[2,'2쌍'],[3,'3쌍'],[4,'4쌍']]);
+    if(S.level==='easy')h+=row('시각','pt',d.pt||'step',[['step','점점 어렵게'],['oclock','몇 시만'],['half','30분만'],['both','섞어서']]);
+    h+=row('짝 모양','pm',d.pm||'both',[['a2d','바늘 시계와 전자시계'],['d2h','전자시계와 글자'],['both','번갈아']]);
+  }
+  if(S.unit===4&&S.grp)h+=row('분 답','mix',d.mix,[['step','점점 많이, 섞어서'],['off','00분과 30분만'],['all','처음부터 12개 섞어서']]);
   if(S.unit===7){
-    h+=row('시계 개수','cnt',d.cnt||easyOpts(q).length,[[2,'2개'],[3,'3개'],[4,'4개'],[6,'6개']]);
+    h+=row('시계 개수','cnt',ez?d.cnt:d.cnt||q.options.length,(ez?[[0,'점점 늘리기']]:[]).concat([[2,'2개'],[3,'3개'],[4,'4개'],[6,'6개']]));
     h+=row('시계 모양','look',d.look,[['many','여러 모양'],['one','한 가지 모양']]);
     h+=row('바늘 색','hand',d.hand||(S.rHelp===0?'real':'color'),[['color','빨강·파랑'],['real','진짜 시계처럼 검정']]);
   }
   if(turn){
     h+=row('움직일 바늘','fix',+d.fix,[[0,'두 바늘 모두'],[1,'시바늘만 (분바늘 고정)']]);
+    if(S.grp&&!d.fix)h+=row('분바늘 시작 자리','mix',d.mix,[['step','점점 흐트러뜨리기'],['off','늘 12에서'],['all','처음부터 흐트러뜨리기']]);
     h+=row('목표 시각','show',d.show||(q.text?'han':'both'),[['both','전자시계와 글자'],['digi','전자시계만'],['han','글자만']]);
   }
   over('<div class="ov-h"><b>'+itemInfo(S.item).t+' 설정</b><button class="pill-btn" data-act="overX">닫기</button></div>'+h+'<p>누르면 바로 바뀌어요. 창을 새로 열면 처음 설정으로 돌아가요.</p>');
 }
 function setRd(k,v){
   /* 답 모양을 아직 고르지 않았다면 지금 모양을 그대로 지켜요 */
-  if(k==='n')putCnt(+v);else S.rd[k]=k==='cnt'||k==='fix'?+v:v;
-  newRound(k==='ord');stopSpeak();openRd();
+  if(k==='n')putCnt(+v);else S.rd[k]=k==='cnt'||k==='fix'||k==='pn'?+v:v;
+  newRound(k==='ord'||k==='pn');stopSpeak();openRd();
 }
 function renderAct(){
   leave();stopSpeak();
@@ -2280,7 +2373,7 @@ function actHint(){
   if(A.done)return;
   if(hintSeen()){
     A.hNo=true;stopSpeak();var g=$('stg');
-    if(g.querySelector('[data-part="minLayer"] *')){clearSkipAnim();g.querySelectorAll('svg.clock').forEach(clearHintLayers);}
+    if(g.querySelector('[data-part="minLayer"] *')){clearSkipAnim();g.querySelectorAll('svg.clock').forEach(function(x){clearHintLayers(x);});}
     ['hintring','glow','point','dimmed'].forEach(function(c){g.querySelectorAll('.'+c).forEach(function(e){e.classList.remove(c);});});
     if(A.hTxt&&$('fb').textContent===A.hTxt)setMascotState('',A.hTxt0);A.hTxt='';
   }else{
@@ -2601,7 +2694,7 @@ ACTS.a7={t:'전자시계 앞 숫자, 뒤 숫자',d:'앞은 시, 뒤는 분',ic:'
 }};
 /* 9 긴바늘이 6으로 가면 */
 ACTS.a9={t:'긴바늘이 6으로 가면?',d:'짧은바늘은 가운데로',ic:'@w3',n:[3,2,2],run:function(i,h,g){
-  var H=[11,3,8,1,5,9,2,7,10,4][i%10],N=L.norm12(H+1),end=hs(H,30)+'이에요. 짧은바늘이 '+jo(''+H,'과','와')+' '+N+' 가운데 있어요. 아직 '+N+'시가 아니에요.';
+  var H=i%12+1,N=L.norm12(H+1),end=hs(H,30)+'이에요. 짧은바늘이 '+jo(''+H,'과','와')+' '+N+' 가운데 있어요. 아직 '+N+'시가 아니에요.';
   function trail(svg){var n=svg.querySelector('[data-n="'+H+'"]');if(n)n.setAttribute('fill','#FF3B5C');}
   function run(svg,fn){trail(svg);tween(4200,function(k){updateClockLive(svg,H,k*30,{sector:true,mArc:true});},function(){bead(svg,180,'30분','#007AFF');good(end);if(fn)fn();});}
   if(h===2){
@@ -2622,7 +2715,7 @@ ACTS.a9={t:'긴바늘이 6으로 가면?',d:'짧은바늘은 가운데로',ic:'@
 }};
 /* 12 떼었다 붙이는 바늘 */
 ACTS.a12={t:'바늘 붙이기',d:'바늘을 골라 시계에 톡',ic:'puzzle',n:[3,3,3],run:function(i,h,g){
-  var t=someTime();if(h===2)t.m=0;
+  var t=someTime();t.h=i%12+1;if(h===2||S.level==='easy')t.m=0;
   var hand=function(b){return '<svg class="handp" viewBox="0 0 160 40"><rect x="'+(b?30:14)+'" y="'+(b?9:13)+'" width="'+(b?90:128)+'" height="'+(b?22:14)+'" rx="'+(b?11:7)+'" fill="'+(b?'#FF3B5C':'#007AFF')+'"/>'+(b?'':'<path d="M138 6l20 14-20 14z" fill="#007AFF"/>')+'</svg><span class="cap">'+(b?'짧은바늘 (시)':'긴바늘 (분)')+'</span>';};
   var cards=[{id:'h',h:hand(1),say:'짧은바늘, 시',put:' '}];if(h<2)cards.push({id:'m',h:hand(0),say:'긴바늘, 분',put:' '});
   if(h===0)ask('소리를 잘 듣고 바늘을 붙여요. <b>몇 시였나요?</b>','스피커 단추를 누르면 다시 들려요.',hs(t.h,t.m)+'. 바늘을 붙여요.');
@@ -3154,7 +3247,7 @@ ACTS.a39={t:'손 씻기 30초, 이 닦기 3분',d:'순서대로 따라 하기',i
 }};
 /* 40 지금 몇 시예요? */
 ACTS.a40={t:'「지금 몇 시예요?」',d:'묻고, 듣고, 말하기',ic:'speaker',n:[3,3,3],run:function(i,h,g){
-  var t=someTime(),asked=false,ans='지금은 '+hs(t.h,t.m)+'입니다.';
+  var t=someTime();t.h=L.hourList('rand',12,S.seedN)[i%12];var asked=false,ans='지금은 '+hs(t.h,t.m)+'입니다.';
   ask('단추를 눌러 <b>물어봐요.</b> 「지금 몇 시예요?」','연습용 스피커예요. 진짜 스피커와 이어지지 않아요.');
   g.innerHTML='<div class="two"><div class="pane"><button class="scene" id="sp">'+P('speaker')+'<b>지금 몇 시예요?</b></button><div class="bubl" id="an" style="visibility:hidden"></div></div><div class="pane" id="x1"><div class="scene sm">'+P('talk')+'<b>먼저 물어봐요</b></div></div></div>';
   A.hint=function(){$('sp').classList.add('hintring');};
@@ -3232,11 +3325,13 @@ document.addEventListener('click',function(e){
     case 'voice':S.voice=!S.voice;b.setAttribute('aria-pressed',S.voice);b.innerHTML=(S.voice?IC.voiceOn:IC.voiceOff)+'<span>'+(S.voice?'읽어 주기':'읽기 끔')+'</span>';if(!S.voice)stopSpeak();break;
     case 'choice':answerChoice(v);break;
     case 'hint':showHint();break;
+    case 'hintH':showHM('h');break;
+    case 'hintM':showHM('m');break;
     case 'helpcycle':
       S.help=(S.help+2)%3;b.textContent='도움: '+helpName();
       if(S.screen==='act'){renderAct();break;}
       if(S.hintOn)hideHint();
-      if((curQ().type==='same'||curQ().type==='read')&&S.level==='easy'&&!S.answered){buildQ(curQ());break;}
+      if((S.unit===2||S.unit===5||S.unit===7)&&S.level==='easy'&&!S.answered){S.rHelp=S.help;newRound(false);break;}
       rerenderClockOnly();break;
     case 'next':nextQ();break;
     case 'selm':S.sel='minute';syncSetView();break;
@@ -3245,7 +3340,7 @@ document.addEventListener('click',function(e){
       var dm=+v,nm=S.cur.m+dm;
       if(nm>=60||nm<0)S.cur.h=L.norm12(S.cur.h+Math.floor(nm/60));
       S.cur.m=L.mod60(nm);S.sel='minute';chimeTick(true);syncSetView();break;
-    case 'setReset':var sq=curQ();if(S.answered)break;S.cur={h:sq.start.h,m:sq.start.m};S.sel='hour';chimeTick();syncSetView();break;
+    case 'setReset':var sq=curQ();if(S.answered)break;S.cur={h:sq.start.h,m:sq.start.m};S.sel=sq.mf?'minute':'hour';chimeTick();syncSetView();break;
     case 'adjH':S.cur.h=L.norm12(S.cur.h+(+v));S.sel='hour';chimeTick(true);syncSetView();break;
     case 'submit':if(curQ().type==='set')submitSet();else submitWrite();break;
     case 'wh':S.wr.h=+v;chimeTick(true);drawWrite();break;

@@ -130,11 +130,11 @@ async function count(pg, fr, ids) {
 }
 // 문제 창 안의 설정과 힌트 끄기
 async function setup(pg, fr, ids) {
-  const open = (k, h, lv) => fr.evaluate(([k, h, lv]) => { const S = __t.S; S.num = 0; S.numL = {}; S.rd = { ord: 'seq', ans: '', cnt: 0, fix: 0, show: '' }; S.level = lv || 'easy'; S.help = h; S.voice = false; document.getElementById('over')?.remove(); __t.goItem(k); document.querySelector('[data-act=start]').click(); }, [k, h, lv]);
+  const open = (k, h, lv) => fr.evaluate(([k, h, lv]) => { const S = __t.S; S.num = 0; S.numL = {}; Object.assign(S.rd, { ord: '', ans: '', cnt: 0, fix: 0, show: '', look: 'many', hand: '', mix: 'step', pn: 0, pm: '', pt: '' }); S.level = lv || 'easy'; S.help = h; S.voice = false; document.getElementById('over')?.remove(); __t.goItem(k); document.querySelector('[data-act=start]').click(); }, [k, h, lv]);
   const rd = async (k, v) => { if (!await fr.$('#over')) await fr.click('[data-act=rd]'); await fr.click(`[data-act=rdV][data-k=${k}][data-v="${v}"]`); await adv(pg, 100); };
   const st = () => fr.evaluate(() => { const S = __t.S, q = S.round[S.qi]; return { hs: S.round.map(x => x.h).join(), n: document.querySelectorAll('.opt').length, digi: document.querySelectorAll('.opt .digi').length, type: q.type, pressed: document.querySelectorAll('#over [aria-pressed=true]').length }; });
   const S12 = '1,2,3,4,5,6,7,8,9,10,11,12';
-  for (const k of ['u2o', 'u2h', 'u7o', 'u7h', 'u3o', 'u3h', 'u4o', 'u4h']) {
+  for (const k of ['u2s', 'u2o', 'u2h', 'u7o', 'u3o', 'u3h', 'u4o', 'u4h']) {
     await open(k, 1); let s = await st(); check(s.hs === S12, k + ' 처음엔 1시부터 12시까지 ' + s.hs);
     await rd('ord', 'rand'); s = await st(); check(s.hs !== S12 && s.hs.split(',').sort((a, b) => a - b).join() === S12, k + ' 무작위 ' + s.hs);
     await rd('ord', 'mix'); s = await st(); check(s.hs.startsWith('1,2,3,4,5,6,'), k + ' 섞기 ' + s.hs);
@@ -159,18 +159,35 @@ async function setup(pg, fr, ids) {
   let f = await fr.evaluate(() => ({ m: __t.S.cur.m, bs: document.querySelectorAll('[data-act=adjM],[data-act=selm]').length })); check(f.m === 0 && !f.bs, '분바늘 고정 ' + JSON.stringify(f));
   check(await fr.evaluate(solveCore) === 'ok' && await fr.evaluate(() => __t.S.answered && __t.S.cur.m === 0), '시바늘만으로 풀기');
   // 힌트 켜고 끄기: 모든 차시. 끄면 처음 화면과 같아요
-  const look = () => fr.evaluate(() => { const c = document.querySelector('.workspace').cloneNode(true); c.querySelectorAll('.mascot-av,defs').forEach(e => e.remove()); return { x: c.innerHTML.replace(/ck\d+/g, 'ck').replace(/ (class|style)="[^"]*"/g, ''), t: document.getElementById('fb').textContent, v: document.querySelectorAll('.workspace .hintring,.workspace .hintglow,[data-part=hintAura],[data-part=minLayer] *,[data-part=skipLayer] *,[data-part=ghostLayer] *').length, r: [...document.querySelectorAll('[data-part=minLayer] text')].map(e => e.textContent).join(), b: document.querySelector('[data-act=hint] span').textContent }; });
+  const look = () => fr.evaluate(() => { const c = document.querySelector('.workspace').cloneNode(true); c.querySelectorAll('.mascot-av,defs').forEach(e => e.remove()); return { x: c.innerHTML.replace(/ck\d+/g, 'ck').replace(/ (class|style)="[^"]*"/g, ''), t: document.getElementById('fb').textContent, v: document.querySelectorAll('.workspace .hintring,.workspace .hintglow,[data-part=hintAura],[data-part=minLayer] *,[data-part=skipLayer] *,[data-part=ghostLayer] *,[data-part=hrLayer] *').length, hr: !!document.querySelector('[data-part=hrLayer] *'), r: [...document.querySelectorAll('[data-part=minLayer] text')].map(e => e.textContent).join(), b: [...document.querySelectorAll('[data-act=hint] span,[data-act=hintH] span,[data-act=hintM] span')].map(e => e.textContent) }; });
   for (const lv of ['easy', 'normal', 'hard']) for (const h of [2, 1, 0]) for (let u = 1; u <= 7; u++) {
     const nm = `${lv} ${u}차시 도움${h} 힌트`; await open('u' + u, h, lv); const a = await look(), ty = (await st()).type;
     for (const w of [1, 2]) {
-      await fr.click('[data-act=hint]'); await adv(pg, 4000); const on = await look(); check(on.b === '힌트 끄기' && on.t !== a.t, nm + ' 켜기' + w);
-      if (['read', 'same', 'readBefore', 'set', 'write'].includes(ty)) check(on.r === '00,05,10,15,20,25,30,35,40,45,50,55', nm + ' 5분 숫자 ' + on.r);
-      await fr.click('[data-act=hint]'); await adv(pg, 4000); const off = await look(); check(off.b === '시각 힌트' && !off.v && off.t === a.t && off.x === a.x, nm + ' 끄기' + w + ' ' + off.v);
+      // 시 힌트와 분 힌트를 따로 켜고 꺼요. 그 밖의 문제는 단추 하나
+      const hm = ['read', 'same', 'readBefore', 'set', 'write'].includes(ty), ks = hm ? ['hintH', 'hintM'] : ['hint'], R5 = '00,05,10,15,20,25,30,35,40,45,50,55';
+      for (const k of ks) {
+        await fr.click(`[data-act=${k}]`); await adv(pg, 4000); const on = await look(); check(on.b.filter(x => x.includes('끄기')).length === 1 && on.t !== a.t, nm + ' 켜기' + w + k);
+        if (hm) check(k === 'hintM' ? on.r === R5 && !on.hr : !on.r && on.hr, nm + ' 따로 보이기 ' + k + on.r);
+        await fr.click(`[data-act=${k}]`); await adv(pg, 4000); const off = await look(); check(!off.b.some(x => x.includes('끄기')) && !off.v && off.t === a.t && off.x === a.x, nm + ' 끄기' + w + k + off.v);
+      }
+      if (hm) { // 둘 다 켰다가 하나만 끄면 다른 하나는 남아요
+        for (const k of ks) await fr.click(`[data-act=${k}]`); await fr.click('[data-act=hintM]'); await adv(pg, 1000); let o = await look(); check(o.hr && !o.r, nm + ' 분만 끄기');
+        await fr.click('[data-act=hintM]'); await fr.click('[data-act=hintH]'); await adv(pg, 1000); o = await look(); check(!o.hr && o.r === R5, nm + ' 시만 끄기'); await fr.click('[data-act=hintM]'); await adv(pg, 1000); o = await look(); check(!o.v && o.x === a.x, nm + ' 모두 끄기');
+      }
     }
+  }
+  // 짧은바늘만 읽기: 긴바늘도 분 힌트도 없어요
+  await open('u2s', 1); check(await fr.evaluate(() => !document.querySelector('[data-act=hintM]') && document.querySelector('#stage [data-part=mHand]').getClientRects().length === 0), '짧은바늘만');
+  // 짝 찾기: 맞히면 같은 줄에 나란히, 짝마다 다른 색. 판마다 1시~12시가 모두 나와요
+  for (const n of [2, 3, 4]) {
+    await open('u5', 1); await rd('pn', n); await fr.click('[data-act=overX]');
+    const r = await fr.evaluate(n => { const S = __t.S, q = S.round[0], R = e => e.getBoundingClientRect(), o = []; for (let i = n - 1; i >= 0; i--) { document.querySelector(`[data-act=pl][data-i="${i}"]`).click(); document.querySelector(`[data-act=pr][data-j="${q.right.indexOf(i)}"]`).click(); document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} }); const a = document.querySelector(`[data-act=pl][data-i="${i}"]`), b = document.querySelector(`[data-act=pr][data-j="${q.right.indexOf(i)}"]`); o.push(Math.abs(R(a).top - R(b).top) < 2 && getComputedStyle(a).borderTopColor === getComputedStyle(b).borderTopColor && getComputedStyle(a).borderTopColor); }
+      return { ok: o.every(Boolean) && new Set(o).size === n, done: S.answered, hs: new Set(S.round.flatMap(q => q.pairs.map(p => p.h))).size, svg: R(document.querySelector('.pcard svg')).height / R(document.querySelector('.pcard')).height }; }, n);
+    check(r.ok && r.done && r.hs === 12 && r.svg > .75, `짝 ${n}쌍 ${JSON.stringify(r)}`);
   }
   // 틀려서 나온 힌트도 꺼져요
   await open('u2o', 1); await fr.evaluate(() => { for (let i = 0; i < 2; i++) [...document.querySelectorAll('.opt')].find(e => e.dataset.v !== __t.S.round[0].answer).click(); }); await adv(pg, 3000);
-  check((await look()).b === '힌트 끄기', '틀린 뒤 단추'); await fr.click('[data-act=hint]'); check(!(await look()).v, '틀린 뒤 끄기');
+  check((await look()).b.join() === '시 힌트 끄기,분 힌트 끄기', '틀린 뒤 단추'); await fr.click('[data-act=hintH]'); await fr.click('[data-act=hintM]'); check(!(await look()).v, '틀린 뒤 끄기');
   // 활동: 켜면 보이고, 다시 누르면 없어져요
   for (const id of ids) for (const h of [2, 1, 0]) {
     const r = await fr.evaluate(([id, h]) => { const S = __t.S, c = () => document.querySelector('[data-act=actHint]').click(), l = () => document.querySelector('[data-act=actHint] span').textContent, v = () => document.querySelectorAll('#stg .hintring,#stg .glow,#stg .point,#stg .dimmed,#stg [data-part=minLayer] *').length; S.level = 'easy'; S.help = h; __t.startAct(id); c(); const on = l(), n = v(), go = !on.includes('끄기'); if (!go) c(); return { on, n, off: l(), n2: v(), go }; }, [id, h]);

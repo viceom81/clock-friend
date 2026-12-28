@@ -70,8 +70,8 @@ for(const w of ['hour','minute']){const s=hint({type:'tapHand',which:w});ok(w===
 ok(!/빨간 (긴|분)|파란 (짧은|시바)/.test(html),'바늘 색 말이 뒤바뀐 곳 없음');
 // 「몇 시」·「몇 시 30분」 나누기
 ok(L.minutesPool('easy',2,'half').join()==='30'&&L.minutesPool('easy',2,'oclock').join()==='0','쉬움 묶음 나누기');
-// 「몇 시 30분」 묶음은 네 번째 문제만 정각(되짚기)이에요
-for(let s=1;s<=100;s++)for(const g of ['oclock','half'])L.makeRound(2,'easy',s,{grp:g}).forEach((q,i)=>ok(q.m===(g==='half'&&i!==3?30:0),'묶음 '+g+i));
+// 묶음 안에서는 정각과 30분을 섞지 않아요. 섞는 것은 「섞어서」 묶음(both)에서만
+for(let s=1;s<=100;s++)for(const g of ['oclock','half'])L.makeRound(2,'easy',s,{grp:g}).forEach((q,i)=>ok(q.m===(g==='half'?30:0),'묶음 '+g+i));
 // 바늘 맞추기는 오른쪽으로만: 시작이 목표 분을 지나 있지 않아요
 for(const lv of L.LEVELS)for(let s=1;s<=100;s++)L.makeRound(3,lv,s).forEach(q=>{if(q.type==='set')ok(q.start.m<=q.m,'시작 분 '+lv+' '+q.start.m+'>'+q.m);});
 // 1시부터 12시까지 12문제: 차례대로·섞기·무작위, 읽기·맞추기·쓰기
@@ -93,6 +93,19 @@ for(const lv of L.LEVELS)for(const g of lv==='easy'?['oclock','half']:[''])for(c
   L.makeRound(7,lv,s,{grp:g,help:1,n:10,ord:g?'rand':'',cnt:c}).forEach(q=>{const o=q.options,n=c||L.optCount(lv);
     ok(q.type==='same'&&o.length===n&&new Set(o.map(x=>x.id)).size===n&&new Set(o.map(x=>x.look)).size===n,'같은 시각 보기');
     ok(o.filter(x=>x.h===q.h&&x.m===q.m).length===1&&o.filter(x=>L.judgeChoice(q,x.id)).length===1&&o.every(x=>x.m%5===0),'같은 시각 답 하나');});
+// 섞어서: 12시간이 한 번씩, 정각과 30분이 모두 나오고 헷갈리는 짝(같은 시 정각/30분)도 보기로 나와요
+for(const u of [2,7]){let both=0,sw=0;for(let s=1;s<=60;s++){const R=L.makeRound(u,'easy',s,{grp:'both',help:1,n:12,ord:'rand',grow:1});ok(new Set(R.map(q=>q.h)).size===12,'섞어서 12시간');const M=new Set(R.map(q=>q.m));if(M.size===2)both++;ok([...M].every(m=>m===0||m===30),'섞어서 분');sw+=R.filter(q=>q.options.some(o=>o.h===q.h&&o.m===30-q.m)).length;}ok(both===60,'정각과 30분 '+both);ok(sw>300,'헷갈리는 짝 '+sw);}
+// 점점 늘리기
+for(const u of [2,7])for(const h of [2,1,0])for(let s=1;s<=30;s++){const n=L.makeRound(u,'easy',s,{grp:'oclock',help:h,n:12,ord:'seq',grow:1,ans:'han'}).map(q=>q.options.length).join('');ok(n===[ '333344446666','222233334444','222222223333'][h],'점점 늘리기 '+h+' '+n);}
+// 짧은바늘만: 보기는 모두 정각
+for(let s=1;s<=60;s++)L.makeRound(2,'easy',s,{grp:'oclock',solo:1,help:1,n:12,ord:'seq',cnt:4,ans:'han'}).forEach(q=>ok(q.solo&&q.options.every(o=>o.m===0),'짧은바늘만'));
+// 맞추기: 긴바늘이 점점 흐트러져요. 12를 지나면 시도 넘어가요
+for(const g of ['oclock','half'])for(let s=1;s<=60;s++){const A=L.makeRound(3,'easy',s,{grp:g,n:12,ord:'seq',mix:'step'});A.forEach((q,i)=>{ok(i<4?q.start.m===0&&!q.mf:q.start.m>0&&q.start.m%5===0&&q.start.m!==q.m,'흐트러뜨리기 '+i);ok(g==='half'?q.start.m<=30:(i<4||(q.mf&&q.start.h%12+1!==q.h)),'분 먼저');});
+  L.makeRound(3,'easy',s,{grp:g,n:12,ord:'seq',mix:'step',fix:1}).forEach(q=>ok(q.start.m===q.m&&!q.mf,'고정이면 흐트러지지 않음'));}
+// 쓰기: 분 답이 2 → 4 → 12개
+for(const g of ['oclock','half'])for(let s=1;s<=60;s++)L.makeRound(4,'easy',s,{grp:g,n:12,ord:'seq',mix:'step'}).forEach((q,i)=>ok(i<4?!q.pads:q.pads.length===(i<8?4:12)&&q.pads.includes(q.m)&&q.pads.includes(0)&&q.pads.includes(30)&&new Set(q.pads).size===q.pads.length,'분 답'));
+// 짝 찾기: 한 판에 1시~12시가 모두, 한 화면 안의 시는 서로 다르고, 처음부터 나란히 놓이지 않아요
+for(const n of [2,3,4])for(const pt of ['step','oclock','half','both'])for(let s=1;s<=40;s++){const R=L.makeRound(5,'easy',s,{n:12/n,pn:n,pt,ord:'rand'});ok(new Set(R.flatMap(q=>q.pairs.map(p=>p.h))).size===12,'짝 12시간');R.forEach((q,i)=>{ok(q.pairs.length===n&&!q.right.every((v,k)=>v===k),'짝 섞기');if(pt==='oclock'||pt==='half'||(pt==='step'&&i===0))ok(q.pairs.every(p=>p.m===(pt==='half'?30:0)),'짝 시각');});}
 // 분바늘 고정: 긴바늘은 처음부터 맞는 자리
 for(const lv of L.LEVELS)for(let s=1;s<=60;s++)L.makeRound(3,lv,s,{n:10,fix:1}).forEach(q=>ok(q.fix&&q.start.m===q.m&&q.start.h!==q.h,'분바늘 고정'));
 // 틀린 까닭 나누기
